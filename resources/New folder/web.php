@@ -1,0 +1,21 @@
+<?php
+
+use App\Http\Controllers\HRcontroller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'pages.auth.login')->name('home');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/HR/addEmp', [HRcontroller::class, 'dashboard'])
+        ->name('addEmp');
+});
+
+Route::get('/test-auth', function () {
+    return [
+        'logged_in' => Auth::check(),
+        'user' => Auth::user(),
+    ];
+});
+
+require __DIR__.'/settings.php';
