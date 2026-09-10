@@ -28,7 +28,28 @@ class Employee extends Authenticatable
         'idTeam',
         'manager_idEmployee',
     ];
+protected static function boot()
+{
+    parent::boot();
 
+    static::creating(function ($employee) {
+        DB::transaction(function () use ($employee) {
+            $latest = self::orderBy('idEmployee', 'desc')
+                ->lockForUpdate()
+                ->first();
+
+            if (!$latest) {
+                $newId = 'EMP001';
+            } else {
+                $number = (int) substr($latest->idEmployee, 3);
+                $newNumber = $number + 1;
+                $newId = 'EMP' . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
+            }
+
+            $employee->idEmployee = $newId;
+        });
+    });
+}
     protected $hidden = [
         'password',
         'remember_token',

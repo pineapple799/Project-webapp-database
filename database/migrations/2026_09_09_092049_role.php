@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('Role', function (Blueprint $table) {
-            $table->char('idRole', 6)->primary();
+            $table->char('idRole', 4)->primary();
             $table->string('role_name');
             $table->timestamps();
         });
