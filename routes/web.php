@@ -5,14 +5,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return Auth::check()
-        ? redirect()->route('addEmp')
-        : view('pages.auth.login');
-})->name('home');
+    return Auth::check() ? redirect()->route('addEmp') : view('pages.auth.login'); })->name('home');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/HR/addEmp', [HRcontroller::class, 'dashboard'])->name('addEmp');
 });
+
+Route::post('/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
 
 Route::get('/test-auth', function () {
     return [
