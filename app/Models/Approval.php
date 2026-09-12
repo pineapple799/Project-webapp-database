@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Approval extends Model
 {
@@ -26,6 +27,32 @@ class Approval extends Model
         return [
             'Decision_at' => 'datetime',
         ];
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($approval) {
+            if (!empty($approval->idApproval)) {
+                return;
+            }
+
+            DB::transaction(function () use ($approval) {
+                $latest = self::orderBy('idApproval', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'AP0001';
+                } else {
+                    $number = (int) substr($latest->idApproval, 2);
+                    $newId = 'AP' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                }
+
+                $approval->idApproval = $newId;
+            });
+        });
     }
 
     // พนักงานผู้อนุมัติ/พิจารณา

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Department extends Model
 {
@@ -16,6 +17,7 @@ class Department extends Model
         'idDepartment',
         'DepartmentName',
     ];
+
     protected static function boot()
     {
         parent::boot();
@@ -34,8 +36,7 @@ class Department extends Model
                     $newId = 'DEP001';
                 } else {
                     $number = (int) substr($latest->idDepartment, 3);
-                    $newNumber = $number + 1;
-                    $newId = 'DEP' . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
+                    $newId = 'DEP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $department->idDepartment = $newId;

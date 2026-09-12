@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class TypeLeave extends Model
 {
@@ -22,29 +23,30 @@ class TypeLeave extends Model
         'idtype_Leave',
         'Type_Leave_Name',
     ];
-protected static function boot()
+
+    protected static function boot()
     {
         parent::boot();
 
-        static::creating(function ($type_Leave) {
-            if (!empty($type_Leave->idtype_Leave)) {
+        static::creating(function ($typeLeave) {
+            if (!empty($typeLeave->idtype_Leave)) {
                 return;
             }
 
-            DB::transaction(function () use ($type_Leave) {
-                $latest = self::orderBy('idtype_Leave', 'desc')
+            DB::transaction(function () use ($typeLeave) {
+                $latest = self::withTrashed()
+                    ->orderBy('idtype_Leave', 'desc')
                     ->lockForUpdate()
                     ->first();
 
                 if (!$latest) {
-                    $newId = 'TL01';
+                    $newId = 'L01';
                 } else {
-                    $number = (int) substr($latest->idDepartment, 2);
-                    $newNumber = $number + 1;
-                    $newId = 'TL' . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
+                    $number = (int) substr($latest->idtype_Leave, 1);
+                    $newId = 'L' . str_pad($number + 1, 2, '0', STR_PAD_LEFT);
                 }
 
-                $type_Leave->idtype_Leave = $newId;
+                $typeLeave->idtype_Leave = $newId;
             });
         });
     }

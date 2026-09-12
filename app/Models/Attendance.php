@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Attendance extends Model
 {
@@ -31,6 +32,33 @@ class Attendance extends Model
         return [
             'Date' => 'date',
         ];
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($attendance) {
+            if (!empty($attendance->idAttendance)) {
+                return;
+            }
+
+            DB::transaction(function () use ($attendance) {
+                $latest = self::withTrashed()
+                    ->orderBy('idAttendance', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'ATT001';
+                } else {
+                    $number = (int) substr($latest->idAttendance, 3);
+                    $newId = 'ATT' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                }
+
+                $attendance->idAttendance = $newId;
+            });
+        });
     }
 
     public function employee()

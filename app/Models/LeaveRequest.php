@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class LeaveRequest extends Model
 {
@@ -37,6 +38,33 @@ class LeaveRequest extends Model
             'end_date' => 'date',
             'hr_received_at' => 'datetime',
         ];
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($leaveRequest) {
+            if (!empty($leaveRequest->idLeaveRequest)) {
+                return;
+            }
+
+            DB::transaction(function () use ($leaveRequest) {
+                $latest = self::withTrashed()
+                    ->orderBy('idLeaveRequest', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'LR0001';
+                } else {
+                    $number = (int) substr($latest->idLeaveRequest, 2);
+                    $newId = 'LR' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                }
+
+                $leaveRequest->idLeaveRequest = $newId;
+            });
+        });
     }
 
     // พนักงานผู้ยื่นคำขอลา

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Team extends Model
 {
@@ -25,25 +26,48 @@ class Team extends Model
         'Employee_idLeader',
     ];
 
-    // แผนกที่ทีมสังกัด
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($team) {
+            if (!empty($team->idTeam)) {
+                return;
+            }
+
+            DB::transaction(function () use ($team) {
+                $latest = self::withTrashed()
+                    ->orderBy('idTeam', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'TM0001';
+                } else {
+                    $number = (int) substr($latest->idTeam, 2);
+                    $newId = 'TM' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                }
+
+                $team->idTeam = $newId;
+            });
+        });
+    }
+
     public function department()
     {
         return $this->belongsTo(Department::class, 'Department_idDepartment', 'idDepartment');
     }
 
-    // หัวหน้าทีม
     public function leader()
     {
         return $this->belongsTo(Employee::class, 'Employee_idLeader', 'idEmployee');
     }
 
-    // สมาชิกในทีม (ผ่านตาราง Member)
     public function members()
     {
         return $this->hasMany(Member::class, 'Team_idTeam', 'idTeam');
     }
 
-    // พนักงานทั้งหมดในทีม (many-to-many ผ่าน Member)
     public function employees()
     {
         return $this->belongsToMany(
@@ -54,13 +78,11 @@ class Team extends Model
         )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
     }
 
-    // การมอบหมายทีมให้กับโปรเจกต์ต่างๆ
     public function projectTeams()
     {
         return $this->hasMany(ProjectTeam::class, 'Team_idTeam', 'idTeam');
     }
 
-    // โปรเจกต์ทั้งหมดที่ทีมนี้รับผิดชอบ (many-to-many ผ่าน ProjectTeam)
     public function projects()
     {
         return $this->belongsToMany(

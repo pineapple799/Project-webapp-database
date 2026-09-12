@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
 {
@@ -27,6 +28,32 @@ class ProjectTeam extends Model
             'Start_date' => 'date',
             'End_date' => 'date',
         ];
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($projectTeam) {
+            if (!empty($projectTeam->idProjectTeam)) {
+                return;
+            }
+
+            DB::transaction(function () use ($projectTeam) {
+                $latest = self::orderBy('idProjectTeam', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'PT0001';
+                } else {
+                    $number = (int) substr($latest->idProjectTeam, 2);
+                    $newId = 'PT' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                }
+
+                $projectTeam->idProjectTeam = $newId;
+            });
+        });
     }
 
     public function project()

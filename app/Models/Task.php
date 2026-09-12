@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Task extends Model
 {
@@ -25,19 +26,43 @@ class Task extends Model
         'idProject',
     ];
 
-    // โปรเจกต์ที่งานนี้สังกัดอยู่
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($task) {
+            if (!empty($task->idTask)) {
+                return;
+            }
+
+            DB::transaction(function () use ($task) {
+                $latest = self::withTrashed()
+                    ->orderBy('idTask', 'desc')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$latest) {
+                    $newId = 'TSK001';
+                } else {
+                    $number = (int) substr($latest->idTask, 3);
+                    $newId = 'TSK' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                }
+
+                $task->idTask = $newId;
+            });
+        });
+    }
+
     public function project()
     {
         return $this->belongsTo(Project::class, 'idProject', 'idProject');
     }
 
-    // การมอบหมายงานให้พนักงาน
     public function assignments()
     {
         return $this->hasMany(TaskAssignment::class, 'Task_idTask', 'idTask');
     }
 
-    // พนักงานทั้งหมดที่ถูกมอบหมายงานนี้ (many-to-many ผ่าน TaskAssignment)
     public function employees()
     {
         return $this->belongsToMany(
