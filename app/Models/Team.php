@@ -11,12 +11,17 @@ class Team extends Model
     use SoftDeletes;
 
     protected $table = 'Team';
+
     protected $primaryKey = 'idTeam';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -31,7 +36,7 @@ class Team extends Model
         parent::boot();
 
         static::creating(function ($team) {
-            if (!empty($team->idTeam)) {
+            if (! empty($team->idTeam)) {
                 return;
             }
 
@@ -41,11 +46,11 @@ class Team extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'TM0001';
                 } else {
                     $number = (int) substr($latest->idTeam, 2);
-                    $newId = 'TM' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'TM'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $team->idTeam = $newId;

@@ -11,12 +11,17 @@ class TypeLeave extends Model
     use SoftDeletes;
 
     protected $table = 'type_Leave';
+
     protected $primaryKey = 'idtype_Leave';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -29,7 +34,7 @@ class TypeLeave extends Model
         parent::boot();
 
         static::creating(function ($typeLeave) {
-            if (!empty($typeLeave->idtype_Leave)) {
+            if (! empty($typeLeave->idtype_Leave)) {
                 return;
             }
 
@@ -39,11 +44,11 @@ class TypeLeave extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'L01';
                 } else {
                     $number = (int) substr($latest->idtype_Leave, 1);
-                    $newId = 'L' . str_pad($number + 1, 2, '0', STR_PAD_LEFT);
+                    $newId = 'L'.str_pad($number + 1, 2, '0', STR_PAD_LEFT);
                 }
 
                 $typeLeave->idtype_Leave = $newId;

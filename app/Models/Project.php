@@ -11,12 +11,17 @@ class Project extends Model
     use SoftDeletes;
 
     protected $table = 'Project';
+
     protected $primaryKey = 'idProject';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -32,7 +37,7 @@ class Project extends Model
         parent::boot();
 
         static::creating(function ($project) {
-            if (!empty($project->idProject)) {
+            if (! empty($project->idProject)) {
                 return;
             }
 
@@ -42,11 +47,11 @@ class Project extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'P00001';
                 } else {
                     $number = (int) substr($latest->idProject, 1);
-                    $newId = 'P' . str_pad($number + 1, 5, '0', STR_PAD_LEFT);
+                    $newId = 'P'.str_pad($number + 1, 5, '0', STR_PAD_LEFT);
                 }
 
                 $project->idProject = $newId;

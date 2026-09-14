@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\DB;
 class Approval extends Model
 {
     protected $table = 'Approval';
+
     protected $primaryKey = 'idApproval';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -34,7 +38,7 @@ class Approval extends Model
         parent::boot();
 
         static::creating(function ($approval) {
-            if (!empty($approval->idApproval)) {
+            if (! empty($approval->idApproval)) {
                 return;
             }
 
@@ -43,11 +47,11 @@ class Approval extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'AP0001';
                 } else {
                     $number = (int) substr($latest->idApproval, 2);
-                    $newId = 'AP' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'AP'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $approval->idApproval = $newId;

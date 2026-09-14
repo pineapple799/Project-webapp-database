@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\DB;
 class Department extends Model
 {
     protected $table = 'Department';
+
     protected $primaryKey = 'idDepartment';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -23,7 +27,7 @@ class Department extends Model
         parent::boot();
 
         static::creating(function ($department) {
-            if (!empty($department->idDepartment)) {
+            if (! empty($department->idDepartment)) {
                 return;
             }
 
@@ -32,11 +36,11 @@ class Department extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'DEP001';
                 } else {
                     $number = (int) substr($latest->idDepartment, 3);
-                    $newId = 'DEP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'DEP'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $department->idDepartment = $newId;

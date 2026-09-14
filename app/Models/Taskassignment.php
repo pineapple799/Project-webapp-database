@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\DB;
 class TaskAssignment extends Model
 {
     protected $table = 'TaskAssignment';
+
     protected $primaryKey = 'idTaskAssignment';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -24,7 +28,7 @@ class TaskAssignment extends Model
         parent::boot();
 
         static::creating(function ($taskAssignment) {
-            if (!empty($taskAssignment->idTaskAssignment)) {
+            if (! empty($taskAssignment->idTaskAssignment)) {
                 return;
             }
 
@@ -33,11 +37,11 @@ class TaskAssignment extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'TA0001';
                 } else {
                     $number = (int) substr($latest->idTaskAssignment, 2);
-                    $newId = 'TA' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'TA'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $taskAssignment->idTaskAssignment = $newId;

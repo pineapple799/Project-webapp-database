@@ -12,12 +12,17 @@ class Employee extends Authenticatable
     use Notifiable, SoftDeletes;
 
     protected $table = 'Employee';
+
     protected $primaryKey = 'idEmployee';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -49,7 +54,7 @@ class Employee extends Authenticatable
         parent::boot();
 
         static::creating(function ($employee) {
-            if (!empty($employee->idEmployee)) {
+            if (! empty($employee->idEmployee)) {
                 return;
             }
 
@@ -59,11 +64,11 @@ class Employee extends Authenticatable
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'EMP001';
                 } else {
                     $number = (int) substr($latest->idEmployee, 3);
-                    $newId = 'EMP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'EMP'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $employee->idEmployee = $newId;
@@ -71,7 +76,6 @@ class Employee extends Authenticatable
         });
     }
 
-    
     public function getAuthPassword()
     {
         return $this->password_hash;
@@ -101,13 +105,13 @@ class Employee extends Authenticatable
         return $this->belongsTo(Department::class, 'Primary_Department_id', 'idDepartment');
     }
 
-    // แถวสมาชิกภาพในทีมต่างๆ 
+    // แถวสมาชิกภาพในทีมต่างๆ
     public function memberships()
     {
         return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-    // ทีมทั้งหมดที่สังกัด 
+    // ทีมทั้งหมดที่สังกัด
     public function teams()
     {
         return $this->belongsToMany(
@@ -130,7 +134,7 @@ class Employee extends Authenticatable
         return $this->hasMany(LeaveRequest::class, 'idEmployee', 'idEmployee');
     }
 
-    // งานที่ถูกมอบหมาย 
+    // งานที่ถูกมอบหมาย
     public function tasks()
     {
         return $this->belongsToMany(

@@ -11,12 +11,17 @@ class LeaveRequest extends Model
     use SoftDeletes;
 
     protected $table = 'LeaveRequest';
+
     protected $primaryKey = 'idLeaveRequest';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -45,7 +50,7 @@ class LeaveRequest extends Model
         parent::boot();
 
         static::creating(function ($leaveRequest) {
-            if (!empty($leaveRequest->idLeaveRequest)) {
+            if (! empty($leaveRequest->idLeaveRequest)) {
                 return;
             }
 
@@ -55,11 +60,11 @@ class LeaveRequest extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'LR0001';
                 } else {
                     $number = (int) substr($latest->idLeaveRequest, 2);
-                    $newId = 'LR' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'LR'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $leaveRequest->idLeaveRequest = $newId;

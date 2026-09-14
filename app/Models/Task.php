@@ -11,12 +11,17 @@ class Task extends Model
     use SoftDeletes;
 
     protected $table = 'Task';
+
     protected $primaryKey = 'idTask';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
+
     const UPDATED_AT = 'updatedAt';
+
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -31,7 +36,7 @@ class Task extends Model
         parent::boot();
 
         static::creating(function ($task) {
-            if (!empty($task->idTask)) {
+            if (! empty($task->idTask)) {
                 return;
             }
 
@@ -41,11 +46,11 @@ class Task extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'TSK001';
                 } else {
                     $number = (int) substr($latest->idTask, 3);
-                    $newId = 'TSK' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'TSK'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $task->idTask = $newId;

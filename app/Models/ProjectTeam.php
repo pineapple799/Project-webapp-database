@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\DB;
 class ProjectTeam extends Model
 {
     protected $table = 'ProjectTeam';
+
     protected $primaryKey = 'idProjectTeam';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -35,7 +39,7 @@ class ProjectTeam extends Model
         parent::boot();
 
         static::creating(function ($projectTeam) {
-            if (!empty($projectTeam->idProjectTeam)) {
+            if (! empty($projectTeam->idProjectTeam)) {
                 return;
             }
 
@@ -44,11 +48,11 @@ class ProjectTeam extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'PT0001';
                 } else {
                     $number = (int) substr($latest->idProjectTeam, 2);
-                    $newId = 'PT' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'PT'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $projectTeam->idProjectTeam = $newId;
