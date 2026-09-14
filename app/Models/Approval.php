@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class Approval extends Model
@@ -51,7 +52,7 @@ class Approval extends Model
                     $newId = 'AP0001';
                 } else {
                     $number = (int) substr($latest->idApproval, 2);
-                    $newId = 'AP'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'AP'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $approval->idApproval = $newId;
@@ -60,13 +61,19 @@ class Approval extends Model
     }
 
     // พนักงานผู้อนุมัติ/พิจารณา
-    public function employee()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
     // คำขอลาที่ถูกอนุมัติ/พิจารณา
-    public function leaveRequest()
+    /**
+     * @return BelongsTo<LeaveRequest, $this>
+     */
+    public function leaveRequest(): BelongsTo
     {
         return $this->belongsTo(LeaveRequest::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }

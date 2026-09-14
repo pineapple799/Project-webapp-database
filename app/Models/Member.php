@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class Member extends Model
@@ -53,7 +54,7 @@ class Member extends Model
                     $newId = 'MEM001';
                 } else {
                     $number = (int) substr($latest->idMember, 3);
-                    $newId = 'MEM'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'MEM'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
                 }
 
                 $member->idMember = $newId;
@@ -61,13 +62,21 @@ class Member extends Model
         });
     }
 
-    public function employee()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function employee(): BelongsTo
     {
+
         return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-    public function team()
+    /**
+     * @return BelongsTo<Team, $this>
+     */
+    public function team(): BelongsTo
     {
+
         return $this->belongsTo(Team::class, 'Team_idTeam', 'idTeam');
     }
 }

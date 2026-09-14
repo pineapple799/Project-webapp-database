@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -48,7 +49,7 @@ class Role extends Model
                     $newId = 'R001';
                 } else {
                     $number = (int) substr($latest->idRole, 1);
-                    $newId = 'R'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'R'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
                 }
 
                 $role->idRole = $newId;
@@ -56,8 +57,12 @@ class Role extends Model
         });
     }
 
-    public function employees()
+    /**
+     * @return HasMany<Employee, $this>
+     */
+    public function employees(): HasMany
     {
+
         return $this->hasMany(Employee::class, 'idRole', 'idRole');
     }
 }

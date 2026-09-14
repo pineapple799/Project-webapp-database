@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class LeaveDocument extends Model
@@ -50,7 +51,7 @@ class LeaveDocument extends Model
                     $newId = 'LD0001';
                 } else {
                     $number = (int) substr($latest->idLeaveDocument, 2);
-                    $newId = 'LD'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'LD'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $doc->idLeaveDocument = $newId;
@@ -58,8 +59,12 @@ class LeaveDocument extends Model
         });
     }
 
-    public function leaveRequest()
+    /**
+     * @return BelongsTo<LeaveRequest, $this>
+     */
+    public function leaveRequest(): BelongsTo
     {
+
         return $this->belongsTo(LeaveRequest::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }
 }

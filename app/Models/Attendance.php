@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -58,7 +59,7 @@ class Attendance extends Model
                     $newId = 'ATT001';
                 } else {
                     $number = (int) substr($latest->idAttendance, 3);
-                    $newId = 'ATT'.str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'ATT'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
                 }
 
                 $attendance->idAttendance = $newId;
@@ -66,8 +67,12 @@ class Attendance extends Model
         });
     }
 
-    public function employee()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function employee(): BelongsTo
     {
+
         return $this->belongsTo(Employee::class, 'idEmployee', 'idEmployee');
     }
 }

@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -64,7 +66,7 @@ class LeaveRequest extends Model
                     $newId = 'LR0001';
                 } else {
                     $number = (int) substr($latest->idLeaveRequest, 2);
-                    $newId = 'LR'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'LR'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $leaveRequest->idLeaveRequest = $newId;
@@ -73,31 +75,46 @@ class LeaveRequest extends Model
     }
 
     // พนักงานผู้ยื่นคำขอลา
-    public function employee()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class, 'idEmployee', 'idEmployee');
     }
 
     // ประเภทการลา
-    public function typeLeave()
+    /**
+     * @return BelongsTo<TypeLeave, $this>
+     */
+    public function typeLeave(): BelongsTo
     {
         return $this->belongsTo(TypeLeave::class, 'type_Leave_idtype_Leave', 'idtype_Leave');
     }
 
     // ฝ่าย HR ผู้รับเรื่อง
-    public function hrReceiver()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function hrReceiver(): BelongsTo
     {
         return $this->belongsTo(Employee::class, 'hr_received_by', 'idEmployee');
     }
 
     // ประวัติการอนุมัติของคำขอนี้
-    public function approvals()
+    /**
+     * @return HasMany<Approval, $this>
+     */
+    public function approvals(): HasMany
     {
         return $this->hasMany(Approval::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }
 
     // เอกสารแนบประกอบการลา
-    public function documents()
+    /**
+     * @return HasMany<LeaveDocument, $this>
+     */
+    public function documents(): HasMany
     {
         return $this->hasMany(LeaveDocument::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }

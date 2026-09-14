@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -50,7 +54,7 @@ class Team extends Model
                     $newId = 'TM0001';
                 } else {
                     $number = (int) substr($latest->idTeam, 2);
-                    $newId = 'TM'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'TM'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $team->idTeam = $newId;
@@ -58,22 +62,37 @@ class Team extends Model
         });
     }
 
-    public function department()
+    /**
+     * @return BelongsTo<Department, $this>
+     */
+    public function department(): BelongsTo
     {
+
         return $this->belongsTo(Department::class, 'Department_idDepartment', 'idDepartment');
     }
 
-    public function leader()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function leader(): BelongsTo
     {
+
         return $this->belongsTo(Employee::class, 'Employee_idLeader', 'idEmployee');
     }
 
-    public function members()
+    /**
+     * @return HasMany<Member, $this>
+     */
+    public function members(): HasMany
     {
+
         return $this->hasMany(Member::class, 'Team_idTeam', 'idTeam');
     }
 
-    public function employees()
+    /**
+     * @return BelongsToMany<Employee, $this, Pivot, 'pivot'>
+     */
+    public function employees(): BelongsToMany
     {
         return $this->belongsToMany(
             Employee::class,
@@ -83,12 +102,19 @@ class Team extends Model
         )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
     }
 
-    public function projectTeams()
+    /**
+     * @return HasMany<ProjectTeam, $this>
+     */
+    public function projectTeams(): HasMany
     {
+
         return $this->hasMany(ProjectTeam::class, 'Team_idTeam', 'idTeam');
     }
 
-    public function projects()
+    /**
+     * @return BelongsToMany<Project, $this, Pivot, 'pivot'>
+     */
+    public function projects(): BelongsToMany
     {
         return $this->belongsToMany(
             Project::class,

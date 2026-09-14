@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class TaskAssignment extends Model
@@ -41,7 +42,7 @@ class TaskAssignment extends Model
                     $newId = 'TA0001';
                 } else {
                     $number = (int) substr($latest->idTaskAssignment, 2);
-                    $newId = 'TA'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'TA'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $taskAssignment->idTaskAssignment = $newId;
@@ -49,13 +50,21 @@ class TaskAssignment extends Model
         });
     }
 
-    public function employee()
+    /**
+     * @return BelongsTo<Employee, $this>
+     */
+    public function employee(): BelongsTo
     {
+
         return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-    public function task()
+    /**
+     * @return BelongsTo<Task, $this>
+     */
+    public function task(): BelongsTo
     {
+
         return $this->belongsTo(Task::class, 'Task_idTask', 'idTask');
     }
 }

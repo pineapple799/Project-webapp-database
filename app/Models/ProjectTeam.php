@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
@@ -52,7 +53,7 @@ class ProjectTeam extends Model
                     $newId = 'PT0001';
                 } else {
                     $number = (int) substr($latest->idProjectTeam, 2);
-                    $newId = 'PT'.str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'PT'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $projectTeam->idProjectTeam = $newId;
@@ -60,13 +61,21 @@ class ProjectTeam extends Model
         });
     }
 
-    public function project()
+    /**
+     * @return BelongsTo<Project, $this>
+     */
+    public function project(): BelongsTo
     {
+
         return $this->belongsTo(Project::class, 'Project_idProject', 'idProject');
     }
 
-    public function team()
+    /**
+     * @return BelongsTo<Team, $this>
+     */
+    public function team(): BelongsTo
     {
+
         return $this->belongsTo(Team::class, 'Team_idTeam', 'idTeam');
     }
 }

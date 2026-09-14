@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -48,7 +49,7 @@ class TypeLeave extends Model
                     $newId = 'L01';
                 } else {
                     $number = (int) substr($latest->idtype_Leave, 1);
-                    $newId = 'L'.str_pad($number + 1, 2, '0', STR_PAD_LEFT);
+                    $newId = 'L'.str_pad((string) ($number + 1), 2, '0', STR_PAD_LEFT);
                 }
 
                 $typeLeave->idtype_Leave = $newId;
@@ -56,8 +57,12 @@ class TypeLeave extends Model
         });
     }
 
-    public function leaveRequests()
+    /**
+     * @return HasMany<LeaveRequest, $this>
+     */
+    public function leaveRequests(): HasMany
     {
+
         return $this->hasMany(LeaveRequest::class, 'type_Leave_idtype_Leave', 'idtype_Leave');
     }
 }
