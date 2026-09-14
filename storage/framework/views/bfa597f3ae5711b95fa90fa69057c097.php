@@ -11,9 +11,16 @@
 <body>
     <h1 class="header">Add Employee</h1>
     <hr>
+
+    <button type="button"><a href="<?php echo e(route('HrDashboard')); ?>">Back</a></button>
+
     <div class="form">
     <form method="POST" action="<?php echo e(route('employees.store')); ?>">
         <?php echo csrf_field(); ?>
+
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(): ?>
+        
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
         <div class="form-row1">
             <label>First Name</label>

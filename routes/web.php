@@ -1,23 +1,63 @@
 <?php
 
 use App\Http\Controllers\HRcontroller;
+use App\Http\Controllers\TLcontroller;
+use App\Http\Controllers\Empcontroller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', function () {
-    return Auth::check() ? redirect()->route('addEmp') : view('pages.auth.login'); })->name('home');
+    if (!Auth::check()) {
+        return view('pages.auth.login');
+    }
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/HR/addEmp', [HRcontroller::class, 'dashboard'])->name('addEmp');
-});
+    $user = Auth::user();
+    if ($user->idRole === 'R01') {
+        return redirect()->route('HrDashboard');
+    }
+    if ($user->idRole === 'R02') {
+        return redirect()->route('TLDashboard');
+    }
 
-Route::post('/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
+    if ($user->idRole === 'R03') {
+        return redirect()->route('EmpDashboard');
+    }
 
-Route::get('/test-auth', function () {
-    return [
-        'logged_in' => Auth::check(),
-        'user' => Auth::user(),
-    ];
-});
+    abort(403);
+
+})->name('home');
+
+
+Route::middleware(['auth','role:R01'])->group(function () {
+    Route::get('/HR/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
+    Route::get('/HR/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
+    Route::post('/HR/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
+    });
+    
+        
+Route::middleware(['auth','role:R02'])->group(function () {
+    Route::get('/TL/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
+        
+    });
+
+
+Route::middleware(['auth','role:R03'])->group(function () {
+    Route::get('/Emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
+        
+    });
+
+
+    // Route::middleware(['auth' , 'role:R03'])->group(function () {
+        
+    //     });
+        
+// Route::middleware(['auth', 'role:HR'])->group(function () {
+
+//     Route::get('/HR/addEmp', function () {
+//         return view('HR.addEmp');
+//     })->name('HR.addEmp');
+
+// });
 
 require __DIR__.'/settings.php';

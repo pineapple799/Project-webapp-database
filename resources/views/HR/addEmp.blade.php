@@ -11,6 +11,9 @@
 <body>
     <h1 class="header">Add Employee</h1>
     <hr>
+
+    <button type="button"><a href="{{route('HrDashboard')}}">Back</a></button>
+
     <div class="form">
     <form method="POST" action="{{ route('employees.store') }}">
         @csrf

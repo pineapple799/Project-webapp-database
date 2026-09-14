@@ -8,8 +8,13 @@ use Illuminate\Http\Request;
 class HRcontroller extends Controller
 {
     //
-    public function dashboard() {
+
+    public function addEmp() {
         return view('HR.addEmp');
+    }
+
+    public function dashboard() {
+        return view('HR.HrDashboard');
     }
 
     public function store(Request $request)
@@ -23,7 +28,7 @@ class HRcontroller extends Controller
             'password' => 'required|min:8',
             'gender' => 'string',
             'address' => 'required|string',
-            'card_id' => 'required|string|max:13|unique:employees,card_id',
+            'card_id' => 'required|string|size:13|unique:employees,card_id',
             'idRole' => 'required',
             'idTeam' => 'required',
         ]);
@@ -44,18 +49,15 @@ class HRcontroller extends Controller
             $Employee->idRole = $validated['idRole'];
             $Employee->idTeam = $validated['idTeam'];
 
-            
-
-
             $Employee->save();
-
-        return redirect()->route('addEmp')->with('success', 'เพิ่มพนักงานเรียบร้อยแล้ว');    
+            
+        return redirect()->route('HrDashboard')->with('success', 'เพิ่มพนักงานเรียบร้อยแล้ว');    
         } catch (\Throwable $e) {
-            dd($e->getMessage());
+            return redirect()->back()->with('error', 'เกิดข้อผิดพลาด กรุณากรอก '.$e->getMessage() .  'ให้ถูกต้อง');
         }
         
     }
 
-
+    
 
 }
