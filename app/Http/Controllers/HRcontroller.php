@@ -13,4 +13,6 @@ class HRcontroller extends Controller
         // $order = Employee::all() ;
         return view('HR.addEmp');
     }
+
+    
 }
