@@ -23,6 +23,7 @@ class LeaveRequest extends Model
         'type_Leave_idtype_Leave',
         'hr_received_by',
         'hr_received_at',
+        'reject_reason',
     ];
 
     protected function casts(): array

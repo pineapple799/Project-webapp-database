@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\Typeleave;
 use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class HRcontroller extends Controller
 {
@@ -22,21 +24,52 @@ class HRcontroller extends Controller
         return view('HR.HrDashboard');
     }
 
-
-    public function management()
+    public function management(Request $request)
     {
-        $Emps = Employee::with('leaveRequests')->get();
-        return view('HR.HrManagement', compact('Emps'));
+        $query = LeaveRequest::with('employee');
+
+        if ($request->filled('status')) {
+            $query->where('Status', $request->status);
+        }
+        if ($request->filled('type_Leave_idtype_Leave')) {
+            $query->where('type_Leave_idtype_Leave', $request->type_Leave_idtype_Leave);
+        }
+
+        $leaveRequests = $query->orderBy('start_date', 'desc')->get();
+        $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
+        $LEQ_count = LeaveRequest::whereNotIn('Status', ['Approved', 'Rejected'])->count();
+        $LEQ_approved = LeaveRequest::where('Status', 'Approved')->count();
+        $LEQ_reject = LeaveRequest::where('Status', 'Rejected')->count();
+
+        return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
     }
 
-    public function approve(string $empId)
+    public function approved(LeaveRequest $leaveRequest)
     {
-        return back()->with('success', "อนุมัติคำขอลาของ {$empId} เรียบร้อยแล้ว");
+        $user = Auth::user();
+
+        $leaveRequest->update([
+            'Status' => 'Approved',
+            'hr_received_by' => $user->idEmployee,
+        ]);
+        return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
     }
 
-    public function reject(string $empId)
+    public function reject(Request $request , LeaveRequest $leaveRequest)
     {
-        return back()->with('success', "ปฏิเสธคำขอลาของ {$empId} เรียบร้อยแล้ว");
+        $request->validate([
+            'reject_reason' => 'required|string|max:500',
+        ]);
+
+        $user = Auth::user();
+
+        $leaveRequest->update([
+            'Status' => 'Rejected',
+            'hr_received_at' => now(),
+            'hr_received_by' => $user->idEmployee,
+            'reject_reason' => $request->reject_reason,
+        ]);
+        return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
     }
 
 

@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
-    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    <!-- <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}"> -->
+
 </head>
 
 <body>
-    <!-- @include('HR.nav') -->
+    @include('HR.nav')
 
     <h1 class="header">Add Employee</h1>
     <hr>
@@ -80,9 +81,10 @@
                 <label>Role</label>
                 <select name="idRole" id="">
                     <option value="">--- Select ---</option>
-                    <option value="R01">HR</option>
-                    <option value="R02">TeamLeader</option>
-                    <option value="R03">Employee</option>
+                    <option value="R001">Human Resources</option>
+                    <option value="R002">TeamLeader</option>
+                    <option value="R003">Managing Director</option>
+                    <option value="R004">Employee</option>
                 </select>
             </div>
 
@@ -90,9 +92,11 @@
                 <label>Team</label>
                 <select name="idTeam" id="">
                     <option value="">--- Select ---</option>
-                    <option value="T0001">Dev</option>
-                    <option value="T0002">Marketing</option>
-                    <option value="T0003">Design</option>
+                    <option value="TEM001">IT Development Team</option>
+                    <option value="TEM002">Marketing Team</option>
+                    <option value="TEM003">Finance Team</option>
+                    <option value="TEM004">Operations Team</option>
+                    <option value="TEM005">HR Support Team</option>
                 </select>
             </div>
 

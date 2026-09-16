@@ -34,22 +34,30 @@ Route::get('/', function () {
 
 
 Route::middleware(['auth','role:R001'])->group(function () {
-    Route::get('/HR/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
-    Route::get('/HR/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
-    Route::post('/HR/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
-    Route::get('/HR/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    Route::get('/hr/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
+    Route::get('/hr/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
+    Route::post('/hr/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
+    Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    
+    Route::post('/hr/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('leave.approved');
+    
+    Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
+
+
+    
     
     });
     
         
 Route::middleware(['auth','role:R002'])->group(function () {
-    Route::get('/TL/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
+    Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
         
     });
 
 
 Route::middleware(['auth','role:R003'])->group(function () {
-    Route::get('/Emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
+    Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
         
     });
 
@@ -58,12 +66,5 @@ Route::middleware(['auth','role:R003'])->group(function () {
         
     //     });
         
-// Route::middleware(['auth', 'role:HR'])->group(function () {
-
-//     Route::get('/HR/addEmp', function () {
-//         return view('HR.addEmp');
-//     })->name('HR.addEmp');
-
-// });
 
 require __DIR__.'/settings.php';
