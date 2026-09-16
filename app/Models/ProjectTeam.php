@@ -3,19 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
 {
     protected $table = 'ProjectTeam';
-
     protected $primaryKey = 'idProjectTeam';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
     public $timestamps = false;
 
     protected $fillable = [
@@ -40,7 +35,7 @@ class ProjectTeam extends Model
         parent::boot();
 
         static::creating(function ($projectTeam) {
-            if (! empty($projectTeam->idProjectTeam)) {
+            if (!empty($projectTeam->idProjectTeam)) {
                 return;
             }
 
@@ -49,11 +44,11 @@ class ProjectTeam extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'PT0001';
                 } else {
                     $number = (int) substr($latest->idProjectTeam, 2);
-                    $newId = 'PT'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
+                    $newId = 'PT' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $projectTeam->idProjectTeam = $newId;
@@ -61,21 +56,13 @@ class ProjectTeam extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Project, $this>
-     */
-    public function project(): BelongsTo
+    public function project()
     {
-
         return $this->belongsTo(Project::class, 'Project_idProject', 'idProject');
     }
 
-    /**
-     * @return BelongsTo<Team, $this>
-     */
-    public function team(): BelongsTo
+    public function team()
     {
-
         return $this->belongsTo(Team::class, 'Team_idTeam', 'idTeam');
     }
 }

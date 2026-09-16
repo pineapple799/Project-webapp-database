@@ -3,10 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -15,17 +11,12 @@ class Task extends Model
     use SoftDeletes;
 
     protected $table = 'Task';
-
     protected $primaryKey = 'idTask';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
-
     const UPDATED_AT = 'updatedAt';
-
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -40,7 +31,7 @@ class Task extends Model
         parent::boot();
 
         static::creating(function ($task) {
-            if (! empty($task->idTask)) {
+            if (!empty($task->idTask)) {
                 return;
             }
 
@@ -50,11 +41,11 @@ class Task extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'TSK001';
                 } else {
                     $number = (int) substr($latest->idTask, 3);
-                    $newId = 'TSK'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
+                    $newId = 'TSK' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $task->idTask = $newId;
@@ -62,28 +53,17 @@ class Task extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Project, $this>
-     */
-    public function project(): BelongsTo
+    public function project()
     {
-
         return $this->belongsTo(Project::class, 'idProject', 'idProject');
     }
 
-    /**
-     * @return HasMany<TaskAssignment, $this>
-     */
-    public function assignments(): HasMany
+    public function assignments()
     {
-
         return $this->hasMany(TaskAssignment::class, 'Task_idTask', 'idTask');
     }
 
-    /**
-     * @return BelongsToMany<Employee, $this, Pivot, 'pivot'>
-     */
-    public function employees(): BelongsToMany
+    public function employees()
     {
         return $this->belongsToMany(
             Employee::class,

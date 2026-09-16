@@ -3,10 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -15,17 +11,12 @@ class Team extends Model
     use SoftDeletes;
 
     protected $table = 'Team';
-
     protected $primaryKey = 'idTeam';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
-
     const UPDATED_AT = 'updatedAt';
-
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -40,7 +31,7 @@ class Team extends Model
         parent::boot();
 
         static::creating(function ($team) {
-            if (! empty($team->idTeam)) {
+            if (!empty($team->idTeam)) {
                 return;
             }
 
@@ -50,11 +41,11 @@ class Team extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'TM0001';
                 } else {
                     $number = (int) substr($latest->idTeam, 2);
-                    $newId = 'TM'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
+                    $newId = 'TM' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $team->idTeam = $newId;
@@ -62,37 +53,22 @@ class Team extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Department, $this>
-     */
-    public function department(): BelongsTo
+    public function department()
     {
-
         return $this->belongsTo(Department::class, 'Department_idDepartment', 'idDepartment');
     }
 
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function leader(): BelongsTo
+    public function leader()
     {
-
         return $this->belongsTo(Employee::class, 'Employee_idLeader', 'idEmployee');
     }
 
-    /**
-     * @return HasMany<Member, $this>
-     */
-    public function members(): HasMany
+    public function members()
     {
-
         return $this->hasMany(Member::class, 'Team_idTeam', 'idTeam');
     }
 
-    /**
-     * @return BelongsToMany<Employee, $this, Pivot, 'pivot'>
-     */
-    public function employees(): BelongsToMany
+    public function employees()
     {
         return $this->belongsToMany(
             Employee::class,
@@ -102,19 +78,12 @@ class Team extends Model
         )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
     }
 
-    /**
-     * @return HasMany<ProjectTeam, $this>
-     */
-    public function projectTeams(): HasMany
+    public function projectTeams()
     {
-
         return $this->hasMany(ProjectTeam::class, 'Team_idTeam', 'idTeam');
     }
 
-    /**
-     * @return BelongsToMany<Project, $this, Pivot, 'pivot'>
-     */
-    public function projects(): BelongsToMany
+    public function projects()
     {
         return $this->belongsToMany(
             Project::class,

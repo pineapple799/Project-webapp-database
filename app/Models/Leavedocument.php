@@ -3,19 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class LeaveDocument extends Model
 {
     protected $table = 'LeaveDocument';
-
     protected $primaryKey = 'idLeaveDocument';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
     public $timestamps = false;
 
     protected $fillable = [
@@ -38,7 +33,7 @@ class LeaveDocument extends Model
         parent::boot();
 
         static::creating(function ($doc) {
-            if (! empty($doc->idLeaveDocument)) {
+            if (!empty($doc->idLeaveDocument)) {
                 return;
             }
 
@@ -47,11 +42,11 @@ class LeaveDocument extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'LD0001';
                 } else {
                     $number = (int) substr($latest->idLeaveDocument, 2);
-                    $newId = 'LD'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
+                    $newId = 'LD' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $doc->idLeaveDocument = $newId;
@@ -59,12 +54,8 @@ class LeaveDocument extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<LeaveRequest, $this>
-     */
-    public function leaveRequest(): BelongsTo
+    public function leaveRequest()
     {
-
         return $this->belongsTo(LeaveRequest::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }
 }

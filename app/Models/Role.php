@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -12,17 +11,12 @@ class Role extends Model
     use SoftDeletes;
 
     protected $table = 'Role';
-
     protected $primaryKey = 'idRole';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
 
     const CREATED_AT = 'createdAt';
-
     const UPDATED_AT = 'updatedAt';
-
     const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
@@ -35,7 +29,7 @@ class Role extends Model
         parent::boot();
 
         static::creating(function ($role) {
-            if (! empty($role->idRole)) {
+            if (!empty($role->idRole)) {
                 return;
             }
 
@@ -45,11 +39,11 @@ class Role extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'R001';
                 } else {
                     $number = (int) substr($latest->idRole, 1);
-                    $newId = 'R'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
+                    $newId = 'R' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $role->idRole = $newId;
@@ -57,12 +51,8 @@ class Role extends Model
         });
     }
 
-    /**
-     * @return HasMany<Employee, $this>
-     */
-    public function employees(): HasMany
+    public function employees()
     {
-
         return $this->hasMany(Employee::class, 'idRole', 'idRole');
     }
 }

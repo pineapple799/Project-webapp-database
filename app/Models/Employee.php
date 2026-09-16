@@ -2,54 +2,56 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 
 class Employee extends Authenticatable
 {
-    use Notifiable, SoftDeletes;
-
+    
     protected $table = 'Employee';
-
     protected $primaryKey = 'idEmployee';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idEmployee',
-        'Employee_Fname',
-        'Employee_Lname',
+        'employee_Fname',
+        'employee_Lname',
         'phone',
         'email',
-        'password_hash',
+        'password',
+        'gender',
+        'address',
+        'card_id',
         'idRole',
-        'manager_id',
-        'Primary_Department_id',
+        'idTeam',
+        'manager',
+        'primary_department',
+        
+
+
     ];
 
+    public function getAuthPasswordName()
+    {
+        return 'password_hash';
+    }
+
+    public function getAuthPassword()
+    {
+        return $this->password_hash;
+    }
+
     protected $hidden = [
-        'password_hash',
+        'password',
         'remember_token',
     ];
 
     protected function casts(): array
     {
         return [
-            'password_hash' => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
@@ -58,7 +60,7 @@ class Employee extends Authenticatable
         parent::boot();
 
         static::creating(function ($employee) {
-            if (! empty($employee->idEmployee)) {
+            if (!empty($employee->idEmployee)) {
                 return;
             }
 
@@ -68,11 +70,11 @@ class Employee extends Authenticatable
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'EMP001';
                 } else {
                     $number = (int) substr($latest->idEmployee, 3);
-                    $newId = 'EMP'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
+                    $newId = 'EMP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 }
 
                 $employee->idEmployee = $newId;
@@ -80,61 +82,41 @@ class Employee extends Authenticatable
         });
     }
 
-    public function getAuthPassword()
-    {
-        return $this->password_hash;
-    }
+
+
 
     // ผู้บังคับบัญชาโดยตรง
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function manager(): BelongsTo
+    public function manager()
     {
         return $this->belongsTo(Employee::class, 'manager_id', 'idEmployee');
     }
 
     // ผู้ใต้บังคับบัญชา
-    /**
-     * @return HasMany<Employee, $this>
-     */
-    public function subordinates(): HasMany
+    public function subordinates()
     {
         return $this->hasMany(Employee::class, 'manager_id', 'idEmployee');
     }
 
     // ตำแหน่ง/สิทธิ์
-    /**
-     * @return BelongsTo<Role, $this>
-     */
-    public function role(): BelongsTo
+    public function role()
     {
         return $this->belongsTo(Role::class, 'idRole', 'idRole');
     }
 
     // แผนกหลักที่สังกัด
-    /**
-     * @return BelongsTo<Department, $this>
-     */
-    public function department(): BelongsTo
+    public function department()
     {
         return $this->belongsTo(Department::class, 'Primary_Department_id', 'idDepartment');
     }
 
-    // แถวสมาชิกภาพในทีมต่างๆ
-    /**
-     * @return HasMany<Member, $this>
-     */
-    public function memberships(): HasMany
+    // แถวสมาชิกภาพในทีมต่างๆ 
+    public function memberships()
     {
         return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-    // ทีมทั้งหมดที่สังกัด
-    /**
-     * @return BelongsToMany<Team, $this, Pivot, 'pivot'>
-     */
-    public function teams(): BelongsToMany
+    // ทีมทั้งหมดที่สังกัด 
+    public function teams()
     {
         return $this->belongsToMany(
             Team::class,
@@ -145,28 +127,19 @@ class Employee extends Authenticatable
     }
 
     // ทีมที่เป็นหัวหน้า
-    /**
-     * @return HasMany<Team, $this>
-     */
-    public function ledTeams(): HasMany
+    public function ledTeams()
     {
         return $this->hasMany(Team::class, 'Employee_idLeader', 'idEmployee');
     }
 
     // คำขอลาที่ยื่นเอง
-    /**
-     * @return HasMany<LeaveRequest, $this>
-     */
-    public function leaveRequests(): HasMany
+    public function leaveRequests()
     {
         return $this->hasMany(LeaveRequest::class, 'idEmployee', 'idEmployee');
     }
 
-    // งานที่ถูกมอบหมาย
-    /**
-     * @return BelongsToMany<Task, $this, Pivot, 'pivot'>
-     */
-    public function tasks(): BelongsToMany
+    // งานที่ถูกมอบหมาย 
+    public function tasks()
     {
         return $this->belongsToMany(
             Task::class,
@@ -177,11 +150,11 @@ class Employee extends Authenticatable
     }
 
     // บันทึกเวลาเข้า-ออกงาน
-    /**
-     * @return HasMany<Attendance, $this>
-     */
-    public function attendances(): HasMany
+    public function attendances()
     {
         return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
     }
+
+
+
 }

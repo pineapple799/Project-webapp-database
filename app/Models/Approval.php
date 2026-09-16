@@ -3,19 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class Approval extends Model
 {
     protected $table = 'Approval';
-
     protected $primaryKey = 'idApproval';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
     public $timestamps = false;
 
     protected $fillable = [
@@ -39,7 +34,7 @@ class Approval extends Model
         parent::boot();
 
         static::creating(function ($approval) {
-            if (! empty($approval->idApproval)) {
+            if (!empty($approval->idApproval)) {
                 return;
             }
 
@@ -48,11 +43,11 @@ class Approval extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (! $latest) {
+                if (!$latest) {
                     $newId = 'AP0001';
                 } else {
                     $number = (int) substr($latest->idApproval, 2);
-                    $newId = 'AP'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
+                    $newId = 'AP' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
                 }
 
                 $approval->idApproval = $newId;
@@ -61,19 +56,13 @@ class Approval extends Model
     }
 
     // พนักงานผู้อนุมัติ/พิจารณา
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function employee(): BelongsTo
+    public function employee()
     {
         return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
     // คำขอลาที่ถูกอนุมัติ/พิจารณา
-    /**
-     * @return BelongsTo<LeaveRequest, $this>
-     */
-    public function leaveRequest(): BelongsTo
+    public function leaveRequest()
     {
         return $this->belongsTo(LeaveRequest::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }
