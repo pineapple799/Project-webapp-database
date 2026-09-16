@@ -16,7 +16,7 @@
         <ul>
             <li><a href="{{ route('HrDashboard') }}">Dashboard</a></li>
             <li><a href="{{route('addEmp')}}">Add Employee</a></li>
-            <li><a href="#">Leave Request</a></li>
+            <li><a href="{{ route('HrManagement') }}">Leave Request</a></li>
         </ul>
         <div class="logout-container">
             <form action="{{ route('logout') }}" method="POST">

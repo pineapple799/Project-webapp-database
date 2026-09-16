@@ -16,7 +16,7 @@
         <ul>
             <li><a href="<?php echo e(route('HrDashboard')); ?>">Dashboard</a></li>
             <li><a href="<?php echo e(route('addEmp')); ?>">Add Employee</a></li>
-            <li><a href="#">Leave Request</a></li>
+            <li><a href="<?php echo e(route('HrManagement')); ?>">Leave Request</a></li>
         </ul>
         <div class="logout-container">
             <form action="<?php echo e(route('logout')); ?>" method="POST">

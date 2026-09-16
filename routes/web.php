@@ -19,12 +19,16 @@ Route::get('/', function () {
     if ($user->idRole === 'R02') {
         return redirect()->route('TLDashboard');
     }
-
-    if ($user->idRole === 'R03') {
+    if ($user->idRole === 'R04') {
         return redirect()->route('EmpDashboard');
     }
 
+    // if ($user->idRole === 'R03') {
+    //     return redirect()->route('EmpDashboard');
+    // }
+
     abort(403);
+    
 
 })->name('home');
 
@@ -33,6 +37,8 @@ Route::middleware(['auth','role:R01'])->group(function () {
     Route::get('/HR/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
     Route::get('/HR/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
     Route::post('/HR/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
+    Route::get('/HR/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    
     });
     
         
