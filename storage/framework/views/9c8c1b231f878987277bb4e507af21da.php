@@ -39,7 +39,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Request</span>
-                    <h2 class="stat-value"><?php echo e($requestCount ?? 0); ?> lists</h2>
+                    <h2 class="stat-value">lists</h2>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Approval</span>
-                    <h2 class="stat-value"><?php echo e($approvalCount ?? 0); ?> lists</h2>
+                    <h2 class="stat-value">lists</h2>
                 </div>
             </div>
 
@@ -59,7 +59,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">On Leave</span>
-                    <h2 class="stat-value"><?php echo e($onLeaveCount ?? 0); ?> people</h2>
+                    <h2 class="stat-value">people</h2>
                 </div>
             </div>
 
@@ -89,61 +89,65 @@
                 </thead>
 
                 <tbody>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $Emps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $emp): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
 
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $row): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_2 = true; $__currentLoopData = $emp->leaveRequests; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $leq): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($leq->Status !== "Approved"): ?>
+                                <tr>
+                                    
+                                    <td class="emp-profile">
+                                        <?php echo e($emp->Employee_Fname); ?> <?php echo e($emp->Employee_Lname); ?>
 
-                        <tr>
+                                    </td>
 
+                                    
+                                    <td class="text-muted">
+                                        <?php echo e($leq->start_date); ?>
+
+                                    </td>
+
+                                    
+                                    <td class="text-muted">
+                                        <?php echo e($leq->reason); ?>
+
+                                    </td>
+
+                                    
+                                    <td>
+                                        <?php echo e($leq->Status); ?>
+
+                                    </td>
+
+                                    
+                                    <td class="management-buttons">
+                                        <form action="" method="POST" style="display:inline;">
+                                            <?php echo csrf_field(); ?>
+                                            <button type="submit" class="btn-approved">
+                                                Approved
+                                            </button>
+                                        </form>
+
+                                        <form action="" method="POST" style="display:inline;">
+                                            <?php echo csrf_field(); ?>
+                                            <button type="submit" class="btn-reject">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>    
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                             
-                            <td class="emp-profile">
-
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($row['avatar'])): ?>
-                                    <img src="<?php echo e($row['avatar']); ?>" alt="Avatar" class="avatar-img">
-                                <?php else: ?>
-                                    <div class="avatar-initials"><?php echo e($row['initials']); ?></div>
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                                <span class="emp-name"><?php echo e($row['name']); ?></span>
-
-                            </td>
-
-                            
-                            <td class="text-muted"><?php echo e($row['date']); ?></td>
-
-                            
-                            <td class="text-muted"><?php echo e($row['reason']); ?></td>
-
-                            
-                            <td>
-                                <span class="status-badge <?php echo e($row['status_class']); ?>">
-                                    <?php echo e($row['status']); ?>
-
-                                </span>
-                            </td>
-
-                            
-                            <td class="management-buttons">
-
-                                <form action="" method="POST"
-                                    style="display:inline;">
-                                    <?php echo csrf_field(); ?>
-                                    <button type="submit" class="btn-approved">Approved</button>
-                                </form>
-
-                                <form action="" method="POST"
-                                    style="display:inline;">
-                                    <?php echo csrf_field(); ?>
-                                    <button type="submit" class="btn-reject">Reject</button>
-                                </form>
-
-                            </td>
-
-                        </tr>
+                        
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
 
                         <tr>
-                            <td colspan="5" class="text-muted">ไม่มีคำขอลาในขณะนี้</td>
+                            <td colspan="5" class="text-muted">
+                                ไม่มีพนักงาน
+                            </td>
                         </tr>
 
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

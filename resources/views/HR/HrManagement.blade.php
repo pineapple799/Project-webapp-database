@@ -38,7 +38,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Request</span>
-                    <h2 class="stat-value">{{ $requestCount ?? 0 }} lists</h2>
+                    <h2 class="stat-value">lists</h2>
                 </div>
             </div>
 
@@ -48,7 +48,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Approval</span>
-                    <h2 class="stat-value">{{ $approvalCount ?? 0 }} lists</h2>
+                    <h2 class="stat-value">lists</h2>
                 </div>
             </div>
 
@@ -58,7 +58,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">On Leave</span>
-                    <h2 class="stat-value">{{ $onLeaveCount ?? 0 }} people</h2>
+                    <h2 class="stat-value">people</h2>
                 </div>
             </div>
 
@@ -88,60 +88,61 @@
                 </thead>
 
                 <tbody>
+                    @forelse ($Emps as $emp)
 
-                    @forelse ($attendances as $row)
+                        @forelse ($emp->leaveRequests as $leq)
+                            @if ($leq->Status !== "Approved")
+                                <tr>
+                                    {{-- Employee --}}
+                                    <td class="emp-profile">
+                                        {{ $emp->Employee_Fname }} {{ $emp->Employee_Lname }}
+                                    </td>
 
-                        <tr>
+                                    {{-- Date --}}
+                                    <td class="text-muted">
+                                        {{ $leq->start_date }}
+                                    </td>
 
-                            {{-- Employee --}}
-                            <td class="emp-profile">
+                                    {{-- Reason --}}
+                                    <td class="text-muted">
+                                        {{ $leq->reason }}
+                                    </td>
 
-                                @if (!empty($row['avatar']))
-                                    <img src="{{ $row['avatar'] }}" alt="Avatar" class="avatar-img">
-                                @else
-                                    <div class="avatar-initials">{{ $row['initials'] }}</div>
-                                @endif
+                                    {{-- Status --}}
+                                    <td>
+                                        {{ $leq->Status }}
+                                    </td>
 
-                                <span class="emp-name">{{ $row['name'] }}</span>
+                                    {{-- Management --}}
+                                    <td class="management-buttons">
+                                        <form action="" method="POST" style="display:inline;">
+                                            @csrf
+                                            <button type="submit" class="btn-approved">
+                                                Approved
+                                            </button>
+                                        </form>
 
-                            </td>
+                                        <form action="" method="POST" style="display:inline;">
+                                            @csrf
+                                            <button type="submit" class="btn-reject">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
 
-                            {{-- Date --}}
-                            <td class="text-muted">{{ $row['date'] }}</td>
-
-                            {{-- Reason --}}
-                            <td class="text-muted">{{ $row['reason'] }}</td>
-
-                            {{-- Status --}}
-                            <td>
-                                <span class="status-badge {{ $row['status_class'] }}">
-                                    {{ $row['status'] }}
-                                </span>
-                            </td>
-
-                            {{-- Management --}}
-                            <td class="management-buttons">
-
-                                <form action="" method="POST"
-                                    style="display:inline;">
-                                    @csrf
-                                    <button type="submit" class="btn-approved">Approved</button>
-                                </form>
-
-                                <form action="" method="POST"
-                                    style="display:inline;">
-                                    @csrf
-                                    <button type="submit" class="btn-reject">Reject</button>
-                                </form>
-
-                            </td>
-
-                        </tr>
+                            @endif    
+                        @empty
+                            {{-- พนักงานคนนี้ไม่มีใบลา --}}
+                        
+                        @endforelse
 
                     @empty
 
                         <tr>
-                            <td colspan="5" class="text-muted">ไม่มีคำขอลาในขณะนี้</td>
+                            <td colspan="5" class="text-muted">
+                                ไม่มีพนักงาน
+                            </td>
                         </tr>
 
                     @endforelse

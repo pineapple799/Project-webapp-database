@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\LeaveRequest;
 use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -24,12 +25,8 @@ class HRcontroller extends Controller
 
     public function management()
     {
-        $requestCount = 12;
-        $approvalCount = 5;
-        $onLeaveCount = 3;
-        $attendances = [];
-
-        return view('HR.HrManagement', compact('requestCount', 'approvalCount', 'onLeaveCount', 'attendances'));
+        $Emps = Employee::with('leaveRequests')->get();
+        return view('HR.HrManagement', compact('Emps'));
     }
 
     public function approve(string $empId)
