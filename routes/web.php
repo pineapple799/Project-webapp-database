@@ -34,15 +34,20 @@ Route::get('/', function () {
 
 
 Route::middleware(['auth','role:R001'])->group(function () {
+    //--------------------------------------- GOGO ----------------------------------------------------
     Route::get('/hr/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
     Route::get('/hr/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
-    Route::post('/hr/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
+    Route::post('/hr/addEmployee', [HRcontroller::class, "Emp_store"])->name('employees.store');
     Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    Route::get('/hr/editdashboard', [HRcontroller::class, 'editdashboard'])->name('HrEditDashboard');
+    Route::get('/hr/edit/{Employee}', [HRcontroller::class, 'edit'])->name('HrEdit');
     
+
+//---------------------------------------- Update -------------------------------------------------
     Route::post('/hr/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('leave.approved');
-    
-    Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
     Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
+    Route::put('/hr/edit/{Employee}', [HRcontroller::class, 'update'])->name('HrUpdate');
+        
 
 
     

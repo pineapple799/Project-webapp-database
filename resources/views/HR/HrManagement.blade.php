@@ -94,12 +94,9 @@
                         <label>Status</label>
                         <select name="status">
                             <option value="">All</option>
-                            <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending
-                            </option>
-                            <option value="Approved" {{ request('status') == 'Approved' ? 'selected' : '' }}>Approved
-                            </option>
-                            <option value="Rejected" {{ request('status') == 'Rejected' ? 'selected' : '' }}>Rejected
-                            </option>
+                            <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                            <option value="Approved" {{ request('status') == 'Approved' ? 'selected' : '' }}>Approved</option>
+                            <option value="Rejected" {{ request('status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                         </select>
                     </div>
 
@@ -107,16 +104,11 @@
                         <label>Type Leave</label>
                         <select name="type_Leave_idtype_Leave">
                             <option value="">All</option>
-                            <option value="TL1" {{ request('type_Leave_idtype_Leave') == 'ลาป่วย' ? 'selected' : '' }}>
-                                ลาป่วย</option>
-                            <option value="TL2" {{ request('type_Leave_idtype_Leave') == 'ลาพักร้อน' ? 'selected' : '' }}>
-                                ลาพักร้อน</option>
-                            <option value="TL3" {{ request('type_Leave_idtype_Leave') == 'ลากิจ' ? 'selected' : '' }}>
-                                ลากิจ</option>
-                            <option value="TL4" {{ request('type_Leave_idtype_Leave') == 'ลาคลอด' ? 'selected' : '' }}>
-                                ลาคลอด</option>
-                            <option value="TL5" {{ request('type_Leave_idtype_Leave') == 'ลาบวช' ? 'selected' : '' }}>
-                                ลาบวช</option>
+                            <option value="TL1" {{ request('type_Leave_idtype_Leave') == 'ลาป่วย' ? 'selected' : '' }}>ลาป่วย</option>
+                            <option value="TL2" {{ request('type_Leave_idtype_Leave') == 'ลาพักร้อน' ? 'selected' : '' }}>ลาพักร้อน</option>
+                            <option value="TL3" {{ request('type_Leave_idtype_Leave') == 'ลากิจ' ? 'selected' : '' }}>ลากิจ</option>
+                            <option value="TL4" {{ request('type_Leave_idtype_Leave') == 'ลาคลอด' ? 'selected' : '' }}>ลาคลอด</option>
+                            <option value="TL5" {{ request('type_Leave_idtype_Leave') == 'ลาบวช' ? 'selected' : '' }}>ลาบวช</option>
                         </select>
                     </div>
 
