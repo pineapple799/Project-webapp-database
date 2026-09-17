@@ -14,9 +14,7 @@ return new class extends Migration
             $table->string('type_Project', 45)->nullable();
             $table->integer('Process')->nullable();
             $table->string('Description', 500)->nullable();
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
         });
     }
 

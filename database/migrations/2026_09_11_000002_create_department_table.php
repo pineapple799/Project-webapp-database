@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('Department', function (Blueprint $table) {
             $table->char('idDepartment', 6)->primary();
             $table->string('DepartmentName', 45);
+            $table->timestamps();
         });
     }
 

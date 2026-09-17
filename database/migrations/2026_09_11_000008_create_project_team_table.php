@@ -15,6 +15,7 @@ return new class extends Migration
             $table->string('Responsibility_type', 45)->nullable();
             $table->date('Start_date')->nullable();
             $table->date('End_date')->nullable();
+            $table->timestamps();
 
             $table->foreign('Project_idProject')->references('idProject')->on('Project')
                 ->cascadeOnUpdate()->cascadeOnDelete();

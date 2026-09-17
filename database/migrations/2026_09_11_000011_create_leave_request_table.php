@@ -18,9 +18,7 @@ return new class extends Migration
             $table->char('type_Leave_idtype_Leave', 3);
             $table->char('hr_received_by', 6)->nullable();
             $table->timestamp('hr_received_at')->nullable();
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
 
             $table->foreign('idEmployee')->references('idEmployee')->on('Employee')
                 ->cascadeOnUpdate()->cascadeOnDelete();

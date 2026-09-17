@@ -3,21 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class LeaveRequest extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'LeaveRequest';
     protected $primaryKey = 'idLeaveRequest';
     public $incrementing = false;
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-    const UPDATED_AT = 'updatedAt';
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idLeaveRequest',
@@ -29,6 +23,7 @@ class LeaveRequest extends Model
         'type_Leave_idtype_Leave',
         'hr_received_by',
         'hr_received_at',
+        'reject_reason',
     ];
 
     protected function casts(): array

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->string('Comment', 500)->nullable();
             $table->char('LeaveRequest_idLeaveRequest', 6);
             $table->string('Status', 45)->nullable();
+            $table->timestamps();
 
             $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee')
                 ->cascadeOnUpdate()->cascadeOnDelete();

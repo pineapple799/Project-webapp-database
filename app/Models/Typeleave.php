@@ -8,17 +8,11 @@ use Illuminate\Support\Facades\DB;
 
 class TypeLeave extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'type_Leave';
     protected $primaryKey = 'idtype_Leave';
     public $incrementing = false;
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-    const UPDATED_AT = 'updatedAt';
-    const DELETED_AT = 'deleteAt';
-
     protected $fillable = [
         'idtype_Leave',
         'Type_Leave_Name',

@@ -11,9 +11,7 @@ return new class extends Migration
         Schema::create('Role', function (Blueprint $table) {
             $table->char('idRole', 4)->primary();
             $table->string('Role_name', 45);
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
         });
     }
 

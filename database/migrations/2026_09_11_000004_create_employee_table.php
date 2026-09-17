@@ -15,12 +15,13 @@ return new class extends Migration
             $table->string('phone', 10)->nullable();
             $table->string('email', 45)->unique();
             $table->string('password_hash', 255);
+            $table->string('gender', 255);
+            $table->string('address', 255);
             $table->char('idRole', 4);
             $table->char('manager_id', 6)->nullable();
             $table->char('Primary_Department_id', 6);
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
+            
 
             $table->foreign('idRole')->references('idRole')->on('Role')
                 ->cascadeOnUpdate()->restrictOnDelete();

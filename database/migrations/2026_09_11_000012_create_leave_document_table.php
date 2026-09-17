@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('file_path', 255);
             $table->dateTime('uploaded_at')->nullable()->useCurrent();
             $table->char('LeaveRequest_idLeaveRequest', 6);
+            $table->timestamps();
 
             $table->foreign('LeaveRequest_idLeaveRequest')->references('idLeaveRequest')->on('LeaveRequest')
                 ->cascadeOnUpdate()->cascadeOnDelete();

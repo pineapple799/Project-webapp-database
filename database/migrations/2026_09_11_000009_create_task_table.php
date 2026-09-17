@@ -13,9 +13,7 @@ return new class extends Migration
             $table->string('NameTask', 45);
             $table->string('Status', 45)->nullable();
             $table->char('idProject', 6);
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
 
             $table->foreign('idProject')->references('idProject')->on('Project')
                 ->cascadeOnUpdate()->cascadeOnDelete();

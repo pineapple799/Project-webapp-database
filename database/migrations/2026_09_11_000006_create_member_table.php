@@ -15,6 +15,7 @@ return new class extends Migration
             $table->date('Joined_at')->nullable();
             $table->date('Left_at')->nullable();
             $table->tinyInteger('Is_primary')->default(0);
+            $table->timestamps();
 
             $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee')
                 ->cascadeOnUpdate()->cascadeOnDelete();
