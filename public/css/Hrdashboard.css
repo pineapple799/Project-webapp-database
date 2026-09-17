@@ -299,3 +299,46 @@ body {
 .page-dots {
     padding: 0 4px;
 }
+
+.filter-box {
+    display: none;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.filter-box form {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-item label {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.filter-item select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.apply-filter {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.reset-filter {
+    padding: 8px 15px;
+    text-decoration: none;
+}

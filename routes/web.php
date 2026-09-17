@@ -13,13 +13,13 @@ Route::get('/', function () {
     }
 
     $user = Auth::user();
-    if ($user->idRole === 'R01') {
+    if ($user->idRole === 'R001') {
         return redirect()->route('HrDashboard');
     }
-    if ($user->idRole === 'R02') {
+    if ($user->idRole === 'R002') {
         return redirect()->route('TLDashboard');
     }
-    if ($user->idRole === 'R04') {
+    if ($user->idRole === 'R004') {
         return redirect()->route('EmpDashboard');
     }
 
@@ -33,23 +33,36 @@ Route::get('/', function () {
 })->name('home');
 
 
-Route::middleware(['auth','role:R01'])->group(function () {
-    Route::get('/HR/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
-    Route::get('/HR/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
-    Route::post('/HR/addEmployee', [HRcontroller::class, "store"])->name('employees.store');
-    Route::get('/HR/management', [HRcontroller::class, 'management'])->name('HrManagement');
+Route::middleware(['auth','role:R001'])->group(function () {
+    //--------------------------------------- GOGO ----------------------------------------------------
+    Route::get('/hr/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
+    Route::get('/hr/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
+    Route::post('/hr/addEmployee', [HRcontroller::class, "Emp_store"])->name('employees.store');
+    Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
+    Route::get('/hr/editdashboard', [HRcontroller::class, 'editdashboard'])->name('HrEditDashboard');
+    Route::get('/hr/edit/{Employee}', [HRcontroller::class, 'edit'])->name('HrEdit');
+    
+
+//---------------------------------------- Update -------------------------------------------------
+    Route::post('/hr/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('leave.approved');
+    Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
+    Route::put('/hr/edit/{Employee}', [HRcontroller::class, 'update'])->name('HrUpdate');
+        
+
+
+    
     
     });
     
         
-Route::middleware(['auth','role:R02'])->group(function () {
-    Route::get('/TL/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
+Route::middleware(['auth','role:R002'])->group(function () {
+    Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
         
     });
 
 
-Route::middleware(['auth','role:R03'])->group(function () {
-    Route::get('/Emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
+Route::middleware(['auth','role:R003'])->group(function () {
+    Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
         
     });
 
@@ -58,12 +71,5 @@ Route::middleware(['auth','role:R03'])->group(function () {
         
     //     });
         
-// Route::middleware(['auth', 'role:HR'])->group(function () {
-
-//     Route::get('/HR/addEmp', function () {
-//         return view('HR.addEmp');
-//     })->name('HR.addEmp');
-
-// });
 
 require __DIR__.'/settings.php';
