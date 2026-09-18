@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
 use App\Models\Typeleave;
+use App\Models\Role;
+use App\Models\Team;
+use App\Models\Department;
 use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -14,14 +17,16 @@ use Illuminate\Support\Facades\Auth;
 
 class HRcontroller extends Controller
 {
-    public function addEmp()
-    {
-        $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003'])->get();
-            return view('HR.addEmp', compact('managers'));
+    public function addEmp(){
+        $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003' , 'R004'])->get();
+        $roles = Role::all() ;
+        $departments = Department::all();
+        $teams = Team::all();
+
+        return view('HR.addEmp', compact('managers' , 'roles' , 'departments' ,'teams'));
     }
 
-    public function dashboard()
-    {
+    public function dashboard(){
         return view('HR.HrDashboard');
     }
 
@@ -34,9 +39,10 @@ class HRcontroller extends Controller
 
     public function edit($idEmployee){
         $emp = Employee::findOrFail($idEmployee) ;
-        $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003'])->where('idEmployee', '!=', $emp->idEmployee)->get();
+        $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003' , 'R004'])->where('idEmployee', '!=', $emp->idEmployee)->get();
+            $roles = Role::whereIn('idRole', ['R001', 'R002', 'R003', 'R004'])->get();
 
-        return view('HR.HrEdit' , compact('emp' , 'managers'));
+        return view('HR.HrEdit' , compact('emp' , 'managers' , 'roles'));
     }
 
 

@@ -8,6 +8,8 @@
 </head>
 
 <body>
+    @include('HR.nav')
+    
     <h2>Personal Information</h2>
     <form action="{{ route('HrUpdate', ['Employee' => $emp->idEmployee]) }}" method="post">
         @csrf

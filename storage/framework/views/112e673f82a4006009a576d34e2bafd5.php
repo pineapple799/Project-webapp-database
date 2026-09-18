@@ -8,6 +8,8 @@
 </head>
 
 <body>
+    <?php echo $__env->make('HR.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    
     <h2>Personal Information</h2>
     <form action="<?php echo e(route('HrUpdate', ['Employee' => $emp->idEmployee])); ?>" method="post">
         <?php echo csrf_field(); ?>
@@ -35,12 +37,8 @@
 
         <div>
             <label>Gender</label>
-
-            <input type="radio" name="gender" value="Male" <?php echo e($emp->gender == 'Male' ? 'checked' : ''); ?>>
-            Male
-
-            <input type="radio" name="gender" value="Female" <?php echo e($emp->gender == 'Female' ? 'checked' : ''); ?>>
-            Female
+            <input type="radio" name="gender" value="Male" <?php echo e($emp->gender == 'Male' ? 'checked' : ''); ?>>Male
+            <input type="radio" name="gender" value="Female" <?php echo e($emp->gender == 'Female' ? 'checked' : ''); ?>>Female
         </div>
 
         <div>
