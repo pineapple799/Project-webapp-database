@@ -16,8 +16,8 @@ class Employee extends Authenticatable
 
     protected $fillable = [
         'idEmployee',
-        'employee_Fname',
-        'employee_Lname',
+        'Employee_Fname',
+        'Employee_Lname',
         'phone',
         'email',
         'password',
@@ -27,7 +27,7 @@ class Employee extends Authenticatable
         'idRole',
         'idTeam',
         'manager',
-        'primary_department',
+        'Primary_Department_id',
         
 
 

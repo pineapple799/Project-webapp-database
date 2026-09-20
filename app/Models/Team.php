@@ -8,16 +8,12 @@ use Illuminate\Support\Facades\DB;
 
 class Team extends Model
 {
-    use SoftDeletes;
+
 
     protected $table = 'Team';
     protected $primaryKey = 'idTeam';
     public $incrementing = false;
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-    const UPDATED_AT = 'updatedAt';
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idTeam',
