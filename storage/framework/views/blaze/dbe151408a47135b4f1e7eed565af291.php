@@ -146,7 +146,7 @@ if (! $overflow) {
         <?php if ($name): ?> data-modal="<?php echo e($name); ?>" <?php endif; ?>
         <?php if ($flyout): ?> data-flux-flyout <?php endif; ?>
         <?php if ($overflow): ?> data-flux-modal-overflow <?php endif; ?>
-        [STARTCOMPILEDUNBLAZE:r9mxcvjfLc]<?php \Livewire\Blaze\Unblaze::storeScope("r9mxcvjfLc", scope: ['name' => $name]) ?><?php \Livewire\Blaze\Unblaze::storeReplacement("r9mxcvjfLc", "CiAgICAgICAgeC1kYXRhPSJmbHV4TW9kYWwoQGpzKCRzY29wZVsnbmFtZSddKSwgQGpzKGlzc2V0KCRfX2xpdmV3aXJlKSA/ICRfX2xpdmV3aXJlLT5nZXRJZCgpIDogbnVsbCkpIgogICAgICAgIA==") ?>[ENDCOMPILEDUNBLAZE:r9mxcvjfLc]
+        [STARTCOMPILEDUNBLAZE:Z7U7xIWu09]<?php \Livewire\Blaze\Unblaze::storeScope("Z7U7xIWu09", scope: ['name' => $name]) ?><?php \Livewire\Blaze\Unblaze::storeReplacement("Z7U7xIWu09", "CiAgICAgICAgeC1kYXRhPSJmbHV4TW9kYWwoQGpzKCRzY29wZVsnbmFtZSddKSwgQGpzKGlzc2V0KCRfX2xpdmV3aXJlKSA/ICRfX2xpdmV3aXJlLT5nZXRJZCgpIDogbnVsbCkpIgogICAgICAgIA==") ?>[ENDCOMPILEDUNBLAZE:Z7U7xIWu09]
         x-on:modal-show.document="handleShow($event)"
         x-on:modal-close.document="handleClose($event)"
     >

@@ -8,50 +8,71 @@ use App\Models\Employee;
 use App\Models\LeaveRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class HrDashboardController extends Controller
 {
-    // Adjust this to your org's official start time — used to flag "Late"
-    private const LATE_CUTOFF = '09:00:00';
-
-    // Adjust this to whatever string your LeaveRequest.Status column actually uses
-    private const LEAVE_APPROVED_STATUS = 'Approved';
-
     public function index(Request $request)
     {
-        $today = Carbon::today();
+        // Work out which single date to check attendance/leave status for,
+        // based on the dropdown selection (defaults to today).
+        $dateFilter = $request->query('date_filter', 'today');
 
-        $employees = Employee::with('department')->get();
+        if ($dateFilter === 'yesterday') {
+            $today = Carbon::yesterday();
+        } elseif ($dateFilter === 'this_week') {
+            $today = Carbon::now()->startOfWeek(); // Monday of this week
+        } elseif ($dateFilter === 'this_month') {
+            $today = Carbon::now()->startOfMonth(); // 1st of this month
+        } elseif ($dateFilter === 'this_year') {
+            $today = Carbon::now()->startOfYear(); // Jan 1st of this year
+        } else {
+            $today = Carbon::today();
+        }
 
-        // idEmployee => Attendance row for today
-        $todayAttendance = Attendance::whereDate('Date', $today)
-            ->get()
-            ->keyBy('idEmployee');
+        $lateCutoff = '09:00:00'; // after this time = "Late"
+        $leaveApprovedStatus = 'Approved'; // must match your LeaveRequest.Status value
 
-        // idEmployee => LeaveRequest approved and covering today
-        $todayLeave = LeaveRequest::where('Status', self::LEAVE_APPROVED_STATUS)
+        // Get today's attendance and leave records, keyed by employee ID
+        $todayAttendance = Attendance::whereDate('Date', $today)->get()->keyBy('idEmployee');
+        $todayLeave = LeaveRequest::where('Status', $leaveApprovedStatus)
             ->whereDate('start_date', '<=', $today)
             ->whereDate('end_date', '>=', $today)
             ->get()
             ->keyBy('idEmployee');
 
-        // Build the table rows one employee at a time
-        $attendances = [];
+        // --------------------------------------------------
+        // STEP 1: Work out EVERY employee's status today (needed for both
+        // the stat cards AND the status filter dropdown)
+        // --------------------------------------------------
+        $allEmployees = Employee::with('department')->get();
 
-        foreach ($employees as $employee) {
+        $onTimeToday = 0;
+        $totalLate = 0;
+        $onLeaveOrAbsent = 0;
+
+        $allRows = []; // every employee, turned into a display-ready row
+
+        foreach ($allEmployees as $employee) {
             $attendance = $todayAttendance->get($employee->idEmployee);
             $onLeave = $todayLeave->has($employee->idEmployee);
 
             if ($onLeave) {
                 $status = 'Leave';
                 $statusClass = 'status-leave';
+                $onLeaveOrAbsent++;
+            } elseif ($attendance && $attendance->check_in > $lateCutoff) {
+                $status = 'Late';
+                $statusClass = 'status-late';
+                $totalLate++;
             } elseif ($attendance) {
-                $isLate = $attendance->check_in && $attendance->check_in > self::LATE_CUTOFF;
-                $status = $isLate ? 'Late' : 'On-time';
-                $statusClass = $isLate ? 'status-late' : 'status-ontime';
+                $status = 'On-time';
+                $statusClass = 'status-ontime';
+                $onTimeToday++;
             } else {
                 $status = 'Absent';
-                $statusClass = 'status-leave'; // reuse the muted badge style, or add a status-absent class in your CSS
+                $statusClass = 'status-leave';
+                $onLeaveOrAbsent++;
             }
 
             $fullName = trim($employee->Employee_Fname.' '.$employee->Employee_Lname);
@@ -66,12 +87,12 @@ class HrDashboardController extends Controller
                 $clockOut = Carbon::parse($attendance->check_out)->format('h:i A');
             }
 
-            // Push this employee's finished row onto the list
-            $attendances[] = [
-                'avatar' => '', // No photo column on Employee yet, so the view falls back to initials.
+            $allRows[] = [
+                'avatar' => '',
                 'initials' => $this->initials($fullName),
                 'name' => $fullName,
                 'emp_id' => $employee->idEmployee,
+                'department_id' => $employee->Primary_Department_id,
                 'department' => $employee->department->DepartmentName ?? null,
                 'date' => $today->format('M d, Y'),
                 'clock_in' => $clockIn,
@@ -81,25 +102,55 @@ class HrDashboardController extends Controller
             ];
         }
 
-        // Now count up the stats for the top cards by looping the finished rows
-        $onTimeToday = 0;
-        $totalLate = 0;
-        $onLeaveOrAbsent = 0;
+        // --------------------------------------------------
+        // STEP 2: Apply filters from the request (search box, department, status)
+        // --------------------------------------------------
+        $search = $request->query('search');
+        $departmentFilter = $request->query('department');
+        $statusFilter = $request->query('status');
 
-        foreach ($attendances as $row) {
-            if ($row['status'] === 'On-time') {
-                $onTimeToday++;
-            } elseif ($row['status'] === 'Late') {
-                $totalLate++;
-            } elseif ($row['status'] === 'Leave' || $row['status'] === 'Absent') {
-                $onLeaveOrAbsent++;
+        $filteredRows = [];
+
+        foreach ($allRows as $row) {
+            if ($search && ! str_contains(strtolower($row['name']), strtolower($search))
+                && ! str_contains(strtolower($row['emp_id']), strtolower($search))) {
+                continue; // skip this row, doesn't match the search text
             }
+
+            if ($departmentFilter && $row['department_id'] !== $departmentFilter) {
+                continue;
+            }
+
+            if ($statusFilter && $row['status'] !== $statusFilter) {
+                continue;
+            }
+
+            $filteredRows[] = $row;
         }
 
-        return view('hrdashboard', [
-            'attendances' => $attendances,
+        // --------------------------------------------------
+        // STEP 3: Paginate the FILTERED results manually (10 per page)
+        // --------------------------------------------------
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $pageItems = array_slice($filteredRows, ($currentPage - 1) * $perPage, $perPage);
+
+        $employeesPage = new LengthAwarePaginator(
+            $pageItems,
+            count($filteredRows),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url()]
+        );
+
+        // Keep the filters in the pagination links (?page=2&search=...) when you click Next/2/3 etc.
+        $employeesPage->appends($request->query());
+
+        return view('HR.HrDashboard', [
+            'attendances' => $pageItems, // just this page's rows for the table
+            'employeesPage' => $employeesPage, // paginator object, for the buttons
             'departments' => Department::orderBy('DepartmentName')->get(),
-            'totalEmployee' => number_format($employees->count()),
+            'totalEmployee' => number_format($allEmployees->count()),
             'onTimeToday' => number_format($onTimeToday),
             'totalLate' => number_format($totalLate),
             'leave' => number_format($onLeaveOrAbsent),

@@ -3,9 +3,10 @@
 use App\Http\Controllers\HRcontroller;
 use App\Http\Controllers\TLcontroller;
 use App\Http\Controllers\Empcontroller;
+use App\Http\Controllers\HrDashboardController;
+use App\Http\Controllers\HrProfileOverviewEmployeeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
 
 Route::get('/', function () {
     if (!Auth::check()) {
@@ -19,13 +20,14 @@ Route::get('/', function () {
     if ($user->idRole === 'R002') {
         return redirect()->route('TLDashboard');
     }
+
+    // if ($user->idRole === 'R003') {
+    //     return redirect()->route('EmpDashboard');
+    // }
+
     if ($user->idRole === 'R004') {
         return redirect()->route('EmpDashboard');
     }
-
-    // if ($user->idRole === 'R03') {
-    //     return redirect()->route('EmpDashboard');
-    // }
 
     abort(403);
     
@@ -35,7 +37,7 @@ Route::get('/', function () {
 
 Route::middleware(['auth','role:R001'])->group(function () {
     //--------------------------------------- GOGO ----------------------------------------------------
-    Route::get('/hr/dashboard', [HRcontroller::class, 'dashboard']) ->name('HrDashboard');
+    Route::get('/hr/HrDashboard', [HrDashboardController::class, 'index'])->name('HrDashboard');
     Route::get('/hr/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
     Route::post('/hr/addEmployee', [HRcontroller::class, "Emp_store"])->name('employees.store');
     Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
@@ -55,13 +57,13 @@ Route::middleware(['auth','role:R001'])->group(function () {
     });
     
         
-Route::middleware(['auth','role:R002'])->group(function () {
+    Route::middleware(['auth','role:R002'])->group(function () {
     Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
         
     });
 
 
-Route::middleware(['auth','role:R003'])->group(function () {
+    Route::middleware(['auth','role:R003'])->group(function () {
     Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
         
     });
@@ -72,6 +74,7 @@ Route::middleware(['auth','role:R003'])->group(function () {
     //     });
         
 
-Route::get('/hrdashboard', [HrDashboardController::class, 'index']);
+
+Route::get('/{id}/HrProfileOverviewEmployee' , [HrProfileOverviewEmployeeController::class, 'index'])->name('Profile_Overview');
 
 require __DIR__.'/settings.php';

@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\DB;
 
 class Role extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'Role';
     protected $primaryKey = 'idRole';
