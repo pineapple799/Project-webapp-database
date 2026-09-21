@@ -49,27 +49,30 @@ Route::middleware(['auth','role:R001'])->group(function () {
     Route::put('/hr/edit/{Employee}', [HRcontroller::class, 'update'])->name('HrUpdate');
     
     
-
-    
     
     });
     
     
-        Route::middleware(['auth','role:R002'])->group(function () {
-            Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
-        
-        });
-        
-        
-        Route::middleware(['auth' , 'role:R003'])->group(function () {
-            Route::get('/md/dashboard', [MDcontroller::class, "dashboard"])->name('MdDashboard');
-            
-            });
-        
-        Route::middleware(['auth','role:R004'])->group(function () {
-            Route::get('/emp/dashboard', [Empcontroller::class, 'Emp_store'])->name('EmpDashboard');        
-        
-        });
+Route::middleware(['auth','role:R002'])->group(function () {
+    Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
+    Route::get('/tl/assigntask', [TLcontroller::class, 'assignTask'])->name('TLAssignTask');        
+    Route::get('/tl/addproject', [TLcontroller::class, 'addProject'])->name('TLAddProject');  
+    
+    
+    Route::post('/tl/addproject/store', [TLcontroller::class, 'store'])->name('TLstore');        
+    
+    });
+
+
+Route::middleware(['auth' , 'role:R003'])->group(function () {
+    Route::get('/md/dashboard', [MDcontroller::class, "dashboard"])->name('MdDashboard');
+    
+    });
+
+Route::middleware(['auth','role:R004'])->group(function () {
+    Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
+
+});
 
         
 

@@ -1,0 +1,851 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f4ff;
+}
+
+
+/* =========================
+        MAIN
+========================= */
+
+.project-main {
+    flex: 1;
+    min-width: 0;
+
+    padding: 34px;
+}
+
+
+/* =========================
+        HEADER
+========================= */
+
+.project-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #102865;
+
+    margin-bottom: 5px;
+}
+
+
+.project-header p {
+    font-size: 14px;
+
+    color: #555b70;
+
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+        CONTENT
+========================= */
+
+.project-content {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 30px;
+}
+
+
+/* =========================
+        FORM CARD
+========================= */
+
+.project-form-card {
+    width: 1200px;
+
+    background-color: white;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    padding: 32px;
+}
+
+
+/* =========================
+        CARD TITLE
+========================= */
+
+.card-title {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.title-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.card-title h2 {
+    font-size: 18px;
+
+    color: #102865;
+}
+
+
+.title-icon {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #eef0ff;
+
+    border-radius: 7px;
+
+    color: #4254d6;
+}
+
+
+.title-icon i {
+    font-size: 13px;
+}
+
+
+/* =========================
+        DIVIDER
+========================= */
+
+.divider {
+    height: 1px;
+
+    background-color: #dfe3f7;
+
+    margin: 10px 0 30px;
+}
+
+
+/* =========================
+        FORM
+========================= */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+
+.form-group > label {
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #102865;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================
+        INPUT
+========================= */
+
+.input-box {
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 10px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 6px;
+
+    background-color: white;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.input-box:focus-within {
+    border-color: #4254de;
+
+    box-shadow:
+        0 0 0 2px rgba(66, 84, 222, 0.08);
+}
+
+
+.input-box i {
+    font-size: 12px;
+
+    color: #747b8d;
+
+    flex-shrink: 0;
+}
+
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #334155;
+
+    font-size: 12px;
+}
+
+
+.input-box input::placeholder {
+    color: #8991a3;
+}
+
+
+/* =========================
+        TEXTAREA
+========================= */
+
+.textarea-box {
+    min-height: 85px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 9px 10px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 6px;
+
+    background-color: white;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.textarea-box:focus-within {
+    border-color: #4254de;
+
+    box-shadow:
+        0 0 0 2px rgba(66, 84, 222, 0.08);
+}
+
+
+.textarea-box i {
+    margin-top: 2px;
+
+    font-size: 12px;
+
+    color: #747b8d;
+
+    flex-shrink: 0;
+}
+
+
+.textarea-box textarea {
+    width: 100%;
+    min-height: 65px;
+
+    border: none;
+
+    outline: none;
+
+    resize: vertical;
+
+    background: transparent;
+
+    color: #334155;
+
+    font-size: 12px;
+}
+
+
+.textarea-box textarea::placeholder {
+    color: #8991a3;
+}
+
+
+/* =========================
+        DATE
+========================= */
+
+.date-row {
+    display: flex;
+
+    gap: 15px;
+}
+
+
+.date-group {
+    flex: 1;
+
+    margin-bottom: 0;
+}
+
+
+input[type="date"] {
+    color: #334155;
+
+    cursor: pointer;
+}
+
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+
+/* =========================
+        TASK SECTION
+========================= */
+
+.task-section-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    margin-bottom: 15px;
+}
+
+
+.task-section-header h3 {
+    font-size: 15px;
+
+    color: #102865;
+
+    margin-bottom: 4px;
+}
+
+
+.task-section-header p {
+    font-size: 10px;
+
+    color: #70778a;
+}
+
+
+.task-count {
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background-color: #eef0ff;
+
+    color: #4254d6;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+        TASK CARD
+========================= */
+
+.task-card {
+    border: 1px solid #d5daea;
+
+    background-color: #fafbff;
+
+    border-radius: 9px;
+
+    padding: 18px;
+
+    margin-bottom: 12px;
+}
+
+
+.task-card-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+
+.task-number {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.task-number span {
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #4254d6;
+
+    color: white;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.task-number strong {
+    font-size: 12px;
+
+    color: #293352;
+}
+
+
+/* =========================
+        REMOVE TASK
+========================= */
+
+.remove-task-btn {
+    width: 80px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+
+    color: #9aa1b1;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.remove-task-btn:hover {
+    background-color: #fff0f0;
+
+    color: #dc5a5a;
+}
+
+
+.remove-task-btn i {
+    font-size: 11px;
+}
+
+
+/* =========================
+        TASK FORM
+========================= */
+
+.task-card .form-group {
+    margin-bottom: 18px;
+}
+
+
+.task-card .form-group:last-child {
+    margin-bottom: 0;
+}
+
+
+.task-bottom-row {
+    display: flex;
+
+    align-items: flex-end;
+}
+
+
+.task-deadline {
+    width: 180px;
+
+    margin-bottom: 0;
+}
+
+
+/* =========================
+        ADD TASK BUTTON
+========================= */
+
+.add-task-btn {
+    width: 100%;
+
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    background-color: white;
+
+    border: 1px dashed #8994d6;
+
+    border-radius: 7px;
+
+    color: #4254d6;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.add-task-btn:hover {
+    background-color: #f6f7ff;
+
+    border-color: #4254d6;
+
+    color: #3344c4;
+}
+
+
+.add-task-btn i {
+    font-size: 11px;
+}
+
+
+/* =========================
+        FORM BUTTONS
+========================= */
+
+.form-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 8px;
+}
+
+
+.cancel-btn,
+.create-btn {
+    height: 31px;
+
+    padding: 0 17px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    transition: 0.2s ease;
+}
+
+
+/* CANCEL */
+
+.cancel-btn {
+    background-color: white;
+
+    border: 1px solid #aeb4c3;
+
+    color: #525a6d;
+}
+
+
+.cancel-btn:hover {
+    background-color: #f7f7fa;
+
+    border-color: #9097a8;
+}
+
+
+/* CREATE */
+
+.create-btn {
+    background-color: #4055bd;
+
+    border: none;
+
+    color: white;
+}
+
+
+.create-btn:hover {
+    background-color: #3348ac;
+}
+
+
+.create-btn i {
+    font-size: 10px;
+}
+
+
+/* =========================
+        INFO CARD
+========================= */
+
+.project-info-card {
+    width: 300px;
+
+    background-color: white;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    padding: 24px;
+}
+
+
+.info-icon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #eef0ff;
+
+    border-radius: 8px;
+
+    color: #4254d6;
+
+    margin-bottom: 14px;
+}
+
+
+.info-icon i {
+    font-size: 15px;
+}
+
+
+.project-info-card > h2 {
+    font-size: 17px;
+
+    color: #102865;
+
+    margin-bottom: 7px;
+}
+
+
+.project-info-card > p {
+    font-size: 10px;
+
+    line-height: 1.6;
+
+    color: #6a7182;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+        INFO STEP
+========================= */
+
+.info-step {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.info-step:last-child {
+    margin-bottom: 0;
+}
+
+
+.step-number {
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background-color: #4254d6;
+
+    color: white;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+.step-content h3 {
+    font-size: 11px;
+
+    color: #293352;
+
+    margin-bottom: 4px;
+}
+
+
+.step-content p {
+    font-size: 9px;
+
+    line-height: 1.5;
+
+    color: #777e8e;
+}
+
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .project-content {
+        flex-direction: column;
+    }
+
+
+    .project-form-card {
+        width: 100%;
+        max-width: 700px;
+    }
+
+
+    .project-info-card {
+        width: 100%;
+        max-width: 700px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .project-main {
+        padding: 22px;
+    }
+
+
+    .project-header h1 {
+        font-size: 25px;
+    }
+
+
+    .project-header p {
+        font-size: 12px;
+
+        margin-bottom: 30px;
+    }
+
+
+    .project-form-card {
+        padding: 20px;
+    }
+
+
+    .date-row {
+        flex-direction: column;
+
+        gap: 0;
+    }
+
+
+    .date-group {
+        margin-bottom: 20px;
+    }
+
+
+    .task-deadline {
+        width: 100%;
+    }
+
+
+    .project-info-card {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .project-main {
+        padding: 15px;
+    }
+
+
+    .project-form-card {
+        padding: 16px;
+    }
+
+
+    .card-title h2 {
+        font-size: 16px;
+    }
+
+
+    .task-card {
+        padding: 14px;
+    }
+
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+
+    .cancel-btn,
+    .create-btn {
+        width: 100%;
+    }
+
+}

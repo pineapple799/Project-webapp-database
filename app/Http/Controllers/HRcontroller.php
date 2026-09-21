@@ -115,7 +115,9 @@ class HRcontroller extends Controller
 
 
 // --------------------------------------- Store ---------------------------------------------------
-    public function Emp_store(Request $request){
+
+    public function Emp_store(Request $request)
+    {
         try {
             $validated = $request->validate([
                 'employee_Fname' => 'required|string|max:45',
@@ -125,48 +127,49 @@ class HRcontroller extends Controller
                 'password' => 'required|min:4',
                 'gender' => 'required|string',
                 'address' => 'required|string',
-                'manager' => 'required|string',
-                'primary_department' => 'required|string',
+                'manager_id' => 'required|string',
+                'Primary_Department_id' => 'required|string',
                 'idRole' => 'required|string',
                 'idTeam' => 'required|string',
             ]);
 
             DB::beginTransaction();
-
             $employee = new Employee();
+
             $lastNumber = Employee::selectRaw("MAX(CAST(SUBSTR(idEmployee, 4) AS INTEGER)) as max_number")->value('max_number');
             $number = ($lastNumber ?? 0) + 1;
-            $employee->idEmployee = 'EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
+            $employee->idEmployee ='EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
+
             $employee->Employee_Fname = $validated['employee_Fname'];
             $employee->Employee_Lname = $validated['employee_Lname'];
             $employee->phone = $validated['phone'];
             $employee->email = $validated['email'];
             $employee->gender = $validated['gender'];
-            $employee->manager_id = $validated['manager'];
-
-            $employee->password_hash = Hash::make($validated['password']);
-            $employee->Primary_Department_id = $validated['primary_department'];
+            $employee->manager_id = $validated['manager_id'];
+            $employee->password_hash =Hash::make($validated['password']);
+            $employee->Primary_Department_id =$validated['Primary_Department_id'];
             $employee->address = $validated['address'];
             $employee->idRole = $validated['idRole'];
             $employee->save();
 
-            // Member::create([
-            //     'idMember'            => 'MEM' . str_pad($number, 3, '0', STR_PAD_LEFT),
-            //     'Employee_idEmployee' => $employee->idEmployee,
-            //     'Team_idTeam'         => $validated['idTeam'],
-            //     'Joined_at'           => now()->toDateString(),
-            //     'Is_primary'          => 1,
-            // ]);
+            Member::create([
+                'idMember' => 'MB' . str_pad($number, 4, '0', STR_PAD_LEFT),
+                'Employee_idEmployee' => $employee->idEmployee,
+                'Team_idTeam' => $validated['idTeam'],
+                'Joined_at' => now()->toDateString(),
+                'Is_primary' => 1,
+            ]);
 
             DB::commit();
-
-            return redirect()->route('HrDashboard')->with('success', 'เพิ่มพนักงานเรียบร้อยแล้ว');
-
-        } catch (\Throwable $e) {
+            return redirect()
+                ->route('HrDashboard')
+                ->with('success', 'success');
+        
+                } catch (\Throwable $e) {
             DB::rollBack();
-            Log::error('addEmp store() failed: ' . $e->getMessage(), ['exception' => $e,]);
-
-            return redirect()->back()->withInput()->with('error', 'เกิดข้อผิดพลาด กรุณาตรวจสอบข้อมูลอีกครั้ง - ' . $e->getMessage());
+            return redirect()
+                ->back()->withInput()->with('error','Something Error' . $e->getMessage());
         }
     }
+
 }

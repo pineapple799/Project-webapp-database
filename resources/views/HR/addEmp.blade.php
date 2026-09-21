@@ -59,7 +59,7 @@
             <h2>Organization Information</h2>
             <div class="">
                 <label>Role</label>
-                <select name="idRole">
+                <select name="idRole" required>
                     <option value="">--- Select Role ---</option>
 
                     @foreach ($roles as $role)
