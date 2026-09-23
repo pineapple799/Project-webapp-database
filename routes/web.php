@@ -7,6 +7,7 @@ use App\Http\Controllers\HrDashboardController;
 use App\Http\Controllers\HrProfileOverviewEmployeeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LeaveSystemController;
 
 Route::get('/', function () {
     if (!Auth::check()) {
@@ -39,6 +40,7 @@ Route::middleware(['auth','role:R001'])->group(function () {
     //--------------------------------------- GOGO ----------------------------------------------------
     Route::get('/hr/HrDashboard', [HrDashboardController::class, 'index'])->name('HrDashboard');
     Route::get('/hr/addEmp', [HRcontroller::class, 'addEmp'])->name('addEmp');
+    Route::get('/{id}/HrProfileOverviewEmployee' , [HrProfileOverviewEmployeeController::class, 'index'])->name('Profile_Overview');
     Route::post('/hr/addEmployee', [HRcontroller::class, "Emp_store"])->name('employees.store');
     Route::get('/hr/management', [HRcontroller::class, 'management'])->name('HrManagement');
     Route::get('/hr/editdashboard', [HRcontroller::class, 'editdashboard'])->name('HrEditDashboard');
@@ -72,9 +74,6 @@ Route::middleware(['auth','role:R001'])->group(function () {
     // Route::middleware(['auth' , 'role:R03'])->group(function () {
         
     //     });
-        
-
-
-Route::get('/{id}/HrProfileOverviewEmployee' , [HrProfileOverviewEmployeeController::class, 'index'])->name('Profile_Overview');
-
+    
+Route::get('leave', [LeaveSystemController::class, 'index'])->name('LeaveSystem');
 require __DIR__.'/settings.php';
