@@ -45,8 +45,7 @@ class LeaveRequest extends Model
             }
 
             DB::transaction(function () use ($leaveRequest) {
-                $latest = self::withTrashed()
-                    ->orderBy('idLeaveRequest', 'desc')
+                $latest = self::orderBy('idLeaveRequest', 'desc')
                     ->lockForUpdate()
                     ->first();
 

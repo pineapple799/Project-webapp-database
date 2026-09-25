@@ -8,6 +8,7 @@ use App\Http\Controllers\HrProfileOverviewEmployeeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LeaveSystemController;
+use App\Http\Controllers\AttendanceEmpController;
 
 Route::get('/', function () {
     if (!Auth::check()) {
@@ -65,9 +66,11 @@ Route::middleware(['auth','role:R001'])->group(function () {
     });
 
 
-    Route::middleware(['auth','role:R003'])->group(function () {
-    Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
-        
+    Route::middleware(['auth','role:R004'])->group(function () {
+        Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
+        Route::get('/emp/leave', [LeaveSystemController::class, 'index'])->name('LeaveSystem');
+        Route::post('/emp/leave', [LeaveSystemController::class, 'store'])->name('leave.store');
+        Route::get('/emp/Attendance', [AttendanceEmpController::class, 'index'])->name('EmpAttendance');
     });
 
 
@@ -75,5 +78,5 @@ Route::middleware(['auth','role:R001'])->group(function () {
         
     //     });
     
-Route::get('leave', [LeaveSystemController::class, 'index'])->name('LeaveSystem');
+
 require __DIR__.'/settings.php';
