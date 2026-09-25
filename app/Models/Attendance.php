@@ -3,27 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\DB;
 
 class Attendance extends Model
 {
     use SoftDeletes;
 
     protected $table = 'Attendance';
-
     protected $primaryKey = 'idAttendance';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idAttendance',
@@ -33,14 +22,10 @@ class Attendance extends Model
         'check_out',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'Date' => 'date',
-        ];
-    }
-
-    protected static function boot()
+    protected $casts = [
+        'Date' => 'date',
+    ];
+     protected static function boot()
     {
         parent::boot();
 
@@ -67,12 +52,8 @@ class Attendance extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function employee(): BelongsTo
+    public function employee()
     {
-
         return $this->belongsTo(Employee::class, 'idEmployee', 'idEmployee');
     }
 }

@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
 class TypeLeave extends Model
@@ -12,24 +12,14 @@ class TypeLeave extends Model
     use SoftDeletes;
 
     protected $table = 'type_Leave';
-
     protected $primaryKey = 'idtype_Leave';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idtype_Leave',
         'Type_Leave_Name',
     ];
-
     protected static function boot()
     {
         parent::boot();
@@ -57,12 +47,9 @@ class TypeLeave extends Model
         });
     }
 
-    /**
-     * @return HasMany<LeaveRequest, $this>
-     */
-    public function leaveRequests(): HasMany
-    {
 
+    public function leaveRequests()
+    {
         return $this->hasMany(LeaveRequest::class, 'type_Leave_idtype_Leave', 'idtype_Leave');
     }
 }

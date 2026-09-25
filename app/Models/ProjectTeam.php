@@ -3,20 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'ProjectTeam';
-
     protected $primaryKey = 'idProjectTeam';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    public $timestamps = false;
 
     protected $fillable = [
         'idProjectTeam',
@@ -27,14 +25,10 @@ class ProjectTeam extends Model
         'End_date',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'Start_date' => 'date',
-            'End_date' => 'date',
-        ];
-    }
-
+    protected $casts = [
+        'Start_date' => 'date',
+        'End_date' => 'date',
+    ];
     protected static function boot()
     {
         parent::boot();
@@ -61,21 +55,14 @@ class ProjectTeam extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Project, $this>
-     */
-    public function project(): BelongsTo
-    {
 
+    public function project()
+    {
         return $this->belongsTo(Project::class, 'Project_idProject', 'idProject');
     }
 
-    /**
-     * @return BelongsTo<Team, $this>
-     */
-    public function team(): BelongsTo
+    public function team()
     {
-
         return $this->belongsTo(Team::class, 'Team_idTeam', 'idTeam');
     }
 }

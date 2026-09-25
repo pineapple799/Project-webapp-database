@@ -3,26 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'Department';
-
     protected $primaryKey = 'idDepartment';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    public $timestamps = false;
 
     protected $fillable = [
         'idDepartment',
         'DepartmentName',
     ];
-
     protected static function boot()
     {
         parent::boot();
@@ -49,21 +44,13 @@ class Department extends Model
         });
     }
 
-    /**
-     * @return HasMany<Employee, $this>
-     */
-    public function employees(): HasMany
+    public function employees()
     {
-
         return $this->hasMany(Employee::class, 'Primary_Department_id', 'idDepartment');
     }
 
-    /**
-     * @return HasMany<Team, $this>
-     */
-    public function teams(): HasMany
+    public function teams()
     {
-
         return $this->hasMany(Team::class, 'Department_idDepartment', 'idDepartment');
     }
 }

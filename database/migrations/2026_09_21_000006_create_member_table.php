@@ -15,11 +15,11 @@ return new class extends Migration
             $table->date('Joined_at')->nullable();
             $table->date('Left_at')->nullable();
             $table->tinyInteger('Is_primary')->default(0);
+            $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee')
-                ->cascadeOnUpdate()->cascadeOnDelete();
-            $table->foreign('Team_idTeam')->references('idTeam')->on('Team')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee');
+            $table->foreign('Team_idTeam')->references('idTeam')->on('Team');
         });
     }
 

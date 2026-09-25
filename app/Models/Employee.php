@@ -2,32 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\DB;
 
 class Employee extends Authenticatable
 {
     use Notifiable, SoftDeletes;
 
     protected $table = 'Employee';
-
     protected $primaryKey = 'idEmployee';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idEmployee',
@@ -38,7 +24,11 @@ class Employee extends Authenticatable
         'password_hash',
         'idRole',
         'manager_id',
+        'Gender',
+        'Address',
         'Primary_Department_id',
+        'card_id',
+        'edit_by',
     ];
 
     protected $hidden = [
@@ -46,13 +36,12 @@ class Employee extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
+     protected function casts(): array
     {
         return [
             'password_hash' => 'hashed',
         ];
     }
-
     protected static function boot()
     {
         parent::boot();
@@ -79,109 +68,59 @@ class Employee extends Authenticatable
             });
         });
     }
+    // Laravel looks for `password` by default; the column here is `password_hash`.
+    public function getAuthPasswordName()
+    {
+        return 'password_hash';
+    }
 
     public function getAuthPassword()
     {
         return $this->password_hash;
     }
 
-    // ผู้บังคับบัญชาโดยตรง
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function manager(): BelongsTo
-    {
-        return $this->belongsTo(Employee::class, 'manager_id', 'idEmployee');
-    }
-
-    // ผู้ใต้บังคับบัญชา
-    /**
-     * @return HasMany<Employee, $this>
-     */
-    public function subordinates(): HasMany
-    {
-        return $this->hasMany(Employee::class, 'manager_id', 'idEmployee');
-    }
-
-    // ตำแหน่ง/สิทธิ์
-    /**
-     * @return BelongsTo<Role, $this>
-     */
-    public function role(): BelongsTo
+    public function role()
     {
         return $this->belongsTo(Role::class, 'idRole', 'idRole');
     }
 
-    // แผนกหลักที่สังกัด
-    /**
-     * @return BelongsTo<Department, $this>
-     */
-    public function department(): BelongsTo
+    public function department()
     {
         return $this->belongsTo(Department::class, 'Primary_Department_id', 'idDepartment');
     }
 
-    // แถวสมาชิกภาพในทีมต่างๆ
-    /**
-     * @return HasMany<Member, $this>
-     */
-    public function memberships(): HasMany
+    public function manager()
     {
-        return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
+        return $this->belongsTo(Employee::class, 'manager_id', 'idEmployee');
     }
 
-    // ทีมทั้งหมดที่สังกัด
-    /**
-     * @return BelongsToMany<Team, $this, Pivot, 'pivot'>
-     */
-    public function teams(): BelongsToMany
+    public function subordinates()
     {
-        return $this->belongsToMany(
-            Team::class,
-            'Member',
-            'Employee_idEmployee',
-            'Team_idTeam'
-        )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
+        return $this->hasMany(Employee::class, 'manager_id', 'idEmployee');
     }
 
-    // ทีมที่เป็นหัวหน้า
-    /**
-     * @return HasMany<Team, $this>
-     */
-    public function ledTeams(): HasMany
+    public function leadTeams()
     {
         return $this->hasMany(Team::class, 'Employee_idLeader', 'idEmployee');
     }
 
-    // คำขอลาที่ยื่นเอง
-    /**
-     * @return HasMany<LeaveRequest, $this>
-     */
-    public function leaveRequests(): HasMany
+    public function memberships()
+    {
+        return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
+    }
+
+    public function leaveRequests()
     {
         return $this->hasMany(LeaveRequest::class, 'idEmployee', 'idEmployee');
     }
 
-    // งานที่ถูกมอบหมาย
-    /**
-     * @return BelongsToMany<Task, $this, Pivot, 'pivot'>
-     */
-    public function tasks(): BelongsToMany
+    public function receivedLeaveRequests()
     {
-        return $this->belongsToMany(
-            Task::class,
-            'TaskAssignment',
-            'Employee_idEmployee',
-            'Task_idTask'
-        )->withPivot(['idTaskAssignment']);
-    }
-
-    // บันทึกเวลาเข้า-ออกงาน
-    /**
-     * @return HasMany<Attendance, $this>
-     */
-    public function attendances(): HasMany
-    {
-        return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
+        return $this->hasMany(LeaveRequest::class, 'hr_received_by', 'idEmployee');
     }
 }

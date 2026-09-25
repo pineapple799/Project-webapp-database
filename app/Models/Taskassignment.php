@@ -3,28 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class TaskAssignment extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'TaskAssignment';
-
-    protected $primaryKey = 'idTaskAssignment';
-
+    protected $primaryKey = 'idTaskAssignmentcol';
     public $incrementing = false;
-
     protected $keyType = 'string';
 
-    public $timestamps = false;
-
     protected $fillable = [
-        'idTaskAssignment',
-        'Employee_idEmployee',
-        'Task_idTask',
+        'idTaskAssignmentcol',
+        'idTask',
+        'idMember',
     ];
-
-    protected static function boot()
+     protected static function boot()
     {
         parent::boot();
 
@@ -50,21 +46,14 @@ class TaskAssignment extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function employee(): BelongsTo
-    {
 
-        return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
+    public function task()
+    {
+        return $this->belongsTo(Task::class, 'idTask', 'idTask');
     }
 
-    /**
-     * @return BelongsTo<Task, $this>
-     */
-    public function task(): BelongsTo
+    public function member()
     {
-
-        return $this->belongsTo(Task::class, 'Task_idTask', 'idTask');
+        return $this->belongsTo(Member::class, 'idMember', 'idMember');
     }
 }

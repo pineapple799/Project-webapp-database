@@ -10,13 +10,12 @@ return new class extends Migration
     {
         Schema::create('Project', function (Blueprint $table) {
             $table->char('idProject', 6)->primary();
-            $table->string('Project_name', 45);
-            $table->string('type_Project', 45)->nullable();
-            $table->integer('Process')->nullable();
+            $table->string('Project_name', 255);
+            $table->string('type_Project', 255)->nullable();
+            $table->string('Status', 45)->nullable();
             $table->string('Description', 500)->nullable();
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

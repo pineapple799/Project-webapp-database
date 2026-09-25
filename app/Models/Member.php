@@ -3,20 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class Member extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'Member';
-
     protected $primaryKey = 'idMember';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    public $timestamps = false;
 
     protected $fillable = [
         'idMember',
@@ -27,15 +25,11 @@ class Member extends Model
         'Is_primary',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'Joined_at' => 'date',
-            'Left_at' => 'date',
-            'Is_primary' => 'boolean',
-        ];
-    }
-
+    protected $casts = [
+        'Joined_at' => 'date',
+        'Left_at' => 'date',
+        'Is_primary' => 'boolean',
+    ];
     protected static function boot()
     {
         parent::boot();
@@ -62,21 +56,19 @@ class Member extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Employee, $this>
-     */
-    public function employee(): BelongsTo
-    {
 
+    public function employee()
+    {
         return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-    /**
-     * @return BelongsTo<Team, $this>
-     */
-    public function team(): BelongsTo
+    public function team()
     {
-
         return $this->belongsTo(Team::class, 'Team_idTeam', 'idTeam');
+    }
+
+    public function taskAssignments()
+    {
+        return $this->hasMany(TaskAssignment::class, 'idMember', 'idMember');
     }
 }

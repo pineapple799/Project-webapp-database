@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class Task extends Model
@@ -15,26 +15,17 @@ class Task extends Model
     use SoftDeletes;
 
     protected $table = 'Task';
-
     protected $primaryKey = 'idTask';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idTask',
         'NameTask',
         'Status',
+        'Weight',
         'idProject',
     ];
-
     protected static function boot()
     {
         parent::boot();
@@ -62,34 +53,13 @@ class Task extends Model
         });
     }
 
-    /**
-     * @return BelongsTo<Project, $this>
-     */
-    public function project(): BelongsTo
+    public function project()
     {
-
         return $this->belongsTo(Project::class, 'idProject', 'idProject');
     }
 
-    /**
-     * @return HasMany<TaskAssignment, $this>
-     */
-    public function assignments(): HasMany
+    public function taskAssignments()
     {
-
-        return $this->hasMany(TaskAssignment::class, 'Task_idTask', 'idTask');
-    }
-
-    /**
-     * @return BelongsToMany<Employee, $this, Pivot, 'pivot'>
-     */
-    public function employees(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Employee::class,
-            'TaskAssignment',
-            'Task_idTask',
-            'Employee_idEmployee'
-        )->withPivot(['idTaskAssignment']);
+        return $this->hasMany(TaskAssignment::class, 'idTask', 'idTask');
     }
 }

@@ -14,12 +14,10 @@ return new class extends Migration
             $table->date('Date');
             $table->time('check_in')->nullable();
             $table->time('check_out')->nullable();
-            $table->timestamp('createdAt')->nullable()->useCurrent();
-            $table->timestamp('updatedAt')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->timestamp('deleteAt')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('idEmployee')->references('idEmployee')->on('Employee')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('idEmployee')->references('idEmployee')->on('Employee');
         });
     }
 

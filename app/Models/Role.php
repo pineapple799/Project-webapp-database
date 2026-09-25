@@ -3,33 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Role extends Model
 {
     use SoftDeletes;
 
     protected $table = 'Role';
-
     protected $primaryKey = 'idRole';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idRole',
         'Role_name',
     ];
-
     protected static function boot()
     {
         parent::boot();
@@ -57,12 +48,8 @@ class Role extends Model
         });
     }
 
-    /**
-     * @return HasMany<Employee, $this>
-     */
-    public function employees(): HasMany
+    public function employees()
     {
-
         return $this->hasMany(Employee::class, 'idRole', 'idRole');
     }
 }

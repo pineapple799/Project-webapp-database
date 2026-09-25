@@ -14,27 +14,22 @@ class Project extends Model
     use SoftDeletes;
 
     protected $table = 'Project';
-
     protected $primaryKey = 'idProject';
-
     public $incrementing = false;
-
     protected $keyType = 'string';
-
-    const CREATED_AT = 'createdAt';
-
-    const UPDATED_AT = 'updatedAt';
-
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idProject',
         'Project_name',
         'type_Project',
-        'Process',
+        'Status',
         'Description',
+        'Deadline',
     ];
 
+    protected $casts = [
+        'Deadline' => 'date',
+    ];
     protected static function boot()
     {
         parent::boot();
@@ -62,34 +57,13 @@ class Project extends Model
         });
     }
 
-    /**
-     * @return HasMany<Task, $this>
-     */
-    public function tasks(): HasMany
+    public function projectTeams()
     {
-
-        return $this->hasMany(Task::class, 'idProject', 'idProject');
-    }
-
-    /**
-     * @return HasMany<ProjectTeam, $this>
-     */
-    public function projectTeams(): HasMany
-    {
-
         return $this->hasMany(ProjectTeam::class, 'Project_idProject', 'idProject');
     }
 
-    /**
-     * @return BelongsToMany<Team, $this, Pivot, 'pivot'>
-     */
-    public function teams(): BelongsToMany
+    public function tasks()
     {
-        return $this->belongsToMany(
-            Team::class,
-            'ProjectTeam',
-            'Project_idProject',
-            'Team_idTeam'
-        )->withPivot(['idProjectTeam', 'Responsibility_type', 'Start_date', 'End_date']);
+        return $this->hasMany(Task::class, 'idProject', 'idProject');
     }
 }
