@@ -119,7 +119,82 @@
             </div>
 
         </div>
+ <form
+            method="GET"
+            action="{{ route('MDEmployee') }}"
+        >
 
+            <div class="toolbar">
+
+
+                <!-- Search -->
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ $search ?? '' }}"
+                    placeholder="Search Employee, Role or Email..."
+                >
+
+
+                <!-- Status -->
+
+                <select name="status">
+
+                    <option
+                        value="all"
+                        {{ ($status ?? 'all') == 'all' ? 'selected' : '' }}
+                    >
+                        All
+                    </option>
+
+
+                    <option
+                        value="on_time"
+                        {{ ($status ?? '') == 'on_time' ? 'selected' : '' }}
+                    >
+                        On Time
+                    </option>
+
+
+                    <option
+                        value="late"
+                        {{ ($status ?? '') == 'late' ? 'selected' : '' }}
+                    >
+                        Late
+                    </option>
+
+
+                    <option
+                        value="leave"
+                        {{ ($status ?? '') == 'leave' ? 'selected' : '' }}
+                    >
+                        Leave
+                    </option>
+
+
+                    <option
+                        value="absent"
+                        {{ ($status ?? '') == 'absent' ? 'selected' : '' }}
+                    >
+                        Absent
+                    </option>
+
+                </select>
+
+
+                <!-- Search Button -->
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </form>
 
         <!-- Attendance Table -->
         <div class="table-box">
