@@ -3,15 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'ProjectTeam';
     protected $primaryKey = 'idProjectTeam';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
 
     protected $fillable = [
         'idProjectTeam',
@@ -22,20 +25,16 @@ class ProjectTeam extends Model
         'End_date',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'Start_date' => 'date',
-            'End_date' => 'date',
-        ];
-    }
-
+    protected $casts = [
+        'Start_date' => 'date',
+        'End_date' => 'date',
+    ];
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($projectTeam) {
-            if (!empty($projectTeam->idProjectTeam)) {
+            if (! empty($projectTeam->idProjectTeam)) {
                 return;
             }
 
@@ -44,17 +43,18 @@ class ProjectTeam extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'PT0001';
                 } else {
                     $number = (int) substr($latest->idProjectTeam, 2);
-                    $newId = 'PT' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'PT'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $projectTeam->idProjectTeam = $newId;
             });
         });
     }
+
 
     public function project()
     {

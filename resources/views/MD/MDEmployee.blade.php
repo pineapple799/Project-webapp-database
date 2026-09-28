@@ -2,227 +2,183 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Department Head Dashboard</title>
+    <title>Employees</title>
 
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 
 <body>
 
     @include('MD.nav')
 
-    <main class="main-content">
 
-        <!-- =========================
-             HEADER
-        ========================== -->
-
-        <header class="header-section">
-
-            <h1>Department Dashboard</h1>
-
-            <p>
-                Overview of your department's employees and attendance.
-            </p>
-
-        </header>
+    <main class="main">
 
 
         <!-- =========================
-             STATISTICS
+             TOP BAR
         ========================== -->
 
-        <section class="stats-container">
+        <div class="topbar">
 
-            <!-- Total Employees -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Total Employees
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $totalEmployee ?? 0 }}
-                    </h2>
-
-                </div>
-
+            <div class="crumb">
+                {{ auth()->user()->department->Department_name ?? 'Department' }}
+                / Employees
             </div>
 
 
-            <!-- On Time -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        On Time Today
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $onTimeToday ?? 0 }}
-                    </h2>
-
-                </div>
-
+            <div class="user">
+                {{ auth()->user()->Employee_Fname ?? '' }}
+                {{ auth()->user()->Employee_Lname ?? '' }}
             </div>
-
-
-            <!-- Late -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-red">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Total Late
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $totalLate ?? 0 }}
-                    </h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- Leave -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-purple">
-                    <i class="fa-regular fa-calendar-xmark"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Leave
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $leave ?? 0 }}
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             ATTENDANCE FILTER
-        ========================== -->
-
-        <div class="filter-card">
-
-            <!-- Search -->
-            <div class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="text"
-                    placeholder="Search Employee ID or Name"
-                >
-
-            </div>
-
-
-            <!-- Date Filter -->
-            <select class="filter-select">
-
-                <option value="today">
-                    Today
-                </option>
-
-                <option value="week">
-                    This Week
-                </option>
-
-                <option value="month">
-                    This Month
-                </option>
-
-            </select>
-
-
-            <!-- Status Filter -->
-            <select class="filter-select">
-
-                <option value="">
-                    All Statuses
-                </option>
-
-                <option value="on-time">
-                    On Time
-                </option>
-
-                <option value="late">
-                    Late
-                </option>
-
-                <option value="leave">
-                    Leave
-                </option>
-
-                <option value="absent">
-                    Absent
-                </option>
-
-            </select>
 
         </div>
 
 
+
         <!-- =========================
-             ATTENDANCE TABLE
+             PAGE TITLE
         ========================== -->
 
-        <div class="table-card">
+        <div class="page-title">
 
-            <table class="attendance-table">
+            <h2>
+                Employees
+            </h2>
+
+            <p>
+                View employees and their attendance status.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             SEARCH + FILTER
+        ========================== -->
+
+        <form
+            method="GET"
+            action="{{ route('MDEmployee') }}"
+        >
+
+            <div class="toolbar">
+
+
+                <!-- Search -->
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ $search ?? '' }}"
+                    placeholder="Search Employee, Role or Email..."
+                >
+
+
+                <!-- Status -->
+
+                <select name="status">
+
+                    <option
+                        value="all"
+                        {{ ($status ?? 'all') == 'all' ? 'selected' : '' }}
+                    >
+                        All
+                    </option>
+
+
+                    <option
+                        value="on_time"
+                        {{ ($status ?? '') == 'on_time' ? 'selected' : '' }}
+                    >
+                        On Time
+                    </option>
+
+
+                    <option
+                        value="late"
+                        {{ ($status ?? '') == 'late' ? 'selected' : '' }}
+                    >
+                        Late
+                    </option>
+
+
+                    <option
+                        value="leave"
+                        {{ ($status ?? '') == 'leave' ? 'selected' : '' }}
+                    >
+                        Leave
+                    </option>
+
+
+                    <option
+                        value="absent"
+                        {{ ($status ?? '') == 'absent' ? 'selected' : '' }}
+                    >
+                        Absent
+                    </option>
+
+                </select>
+
+
+                <!-- Search Button -->
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- =========================
+             EMPLOYEE TABLE
+        ========================== -->
+
+        <div class="table-box">
+
+            <table>
 
                 <thead>
 
                     <tr>
 
-                        <th>First Name</th>
+                        <th>
+                            EMPLOYEE
+                        </th>
 
-                        <th>Last Name</th>
+                        <th>
+                            ROLE / POSITION
+                        </th>
 
-                        <th>Date</th>
+                        <th>
+                            EMAIL
+                        </th>
 
-                        <th>Clock In</th>
+                        <th>
+                            PHONE
+                        </th>
 
-                        <th>Clock Out</th>
+                        <th>
+                            STATUS
+                        </th>
 
-                        <th>Status</th>
-
-                        <th>Action</th>
+                        <th>
+                            ACTION
+                        </th>
 
                     </tr>
 
@@ -231,94 +187,168 @@
 
                 <tbody>
 
-                    @forelse ($attendances ?? [] as $row)
+
+                    @forelse ($employees as $employee)
+
+
+                        @php
+
+                            /*
+                             * ============================
+                             * Attendance วันนี้
+                             * ============================
+                             */
+
+                            $todayAttendance = $employee->attendances
+                                ->filter(function ($attendance) {
+
+                                    return
+                                        \Carbon\Carbon::parse($attendance->Date)
+                                            ->isToday()
+                                        &&
+                                        $attendance->check_in !== null;
+
+                                })
+                                ->first();
+
+
+
+                            /*
+                             * ============================
+                             * Leave วันนี้
+                             * ============================
+                             */
+
+                            $todayLeave = $employee->leaveRequests
+                                ->filter(function ($leave) {
+
+                                    return
+                                        \Carbon\Carbon::parse($leave->start_date)
+                                            ->startOfDay()
+                                            <= today()->startOfDay()
+
+                                        &&
+
+                                        \Carbon\Carbon::parse($leave->end_date)
+                                            ->startOfDay()
+                                            >= today()->startOfDay();
+
+                                })
+                                ->first();
+
+
+
+                            /*
+                             * ============================
+                             * Employee Status
+                             * ============================
+                             */
+
+                            if ($todayLeave) {
+
+                                $employeeStatus = 'Leave';
+
+                            } elseif ($todayAttendance) {
+
+                                if ($todayAttendance->check_in <= '09:00:00') {
+
+                                    $employeeStatus = 'On Time';
+
+                                } else {
+
+                                    $employeeStatus = 'Late';
+
+                                }
+
+                            } else {
+
+                                $employeeStatus = 'Absent';
+
+                            }
+
+                        @endphp
+
 
                         <tr>
 
+
                             <!-- Employee -->
-
-                            <td class="emp-profile">
-
-                             {{ $row->employee->Employee_Fname }}
-
-                            </td>
-
-
-                            
-
-                            <td class="text-muted">
-
-                                {{ $row->employee->Employee_Lname }}
-
-                            </td>
-
-
-                            <!-- Date -->
-
-                            <td class="text-muted">
-
-                                {{ $row->Date->format('d/m/Y') }}
-
-                            </td>
-
-
-                            <!-- Clock In -->
 
                             <td>
 
-                                @if ($row->check_in_TIME)
+                                {{ $employee->Employee_Fname ?? '' }}
 
-                                    <strong class="time-text">
-
-                                        {{ $row->check_in_TIME }}
-
-                                    </strong>
-
-                                @else
-
-                                    -
-
-                                @endif
+                                {{ $employee->Employee_Lname ?? '' }}
 
                             </td>
 
 
-                            <!-- Clock Out -->
 
-                            <td class="text-muted">
+                            <!-- Role -->
 
-                                {{ $row->check_out_TIME ?? '-' }}
+                            <td>
+
+                                {{ $employee->role->idRole ?? '-' }}
 
                             </td>
+
+
+
+                            <!-- Email -->
+
+                            <td>
+
+                                {{ $employee->email ?? '-' }}
+
+                            </td>
+
+
+
+                            <!-- Phone -->
+
+                            <td>
+
+                                {{ $employee->phone ?? '-' }}
+
+                            </td>
+
 
 
                             <!-- Status -->
 
                             <td>
 
-                                @if (!$row->check_in_TIME)
+                                @if ($employeeStatus == 'On Time')
 
-                                    <span class="status-badge status-leave">
-                                        Absent
+                                    <span class="status green">
+                                        On Time
                                     </span>
 
-                                @elseif (
-                                    \Carbon\Carbon::parse($row->check_in_TIME)->format('H:i') > '09:00'
-                                )
 
-                                    <span class="status-badge status-late">
+                                @elseif ($employeeStatus == 'Late')
+
+                                    <span class="status yellow">
                                         Late
                                     </span>
 
+
+                                @elseif ($employeeStatus == 'Leave')
+
+                                    <span class="status blue">
+                                        Leave
+                                    </span>
+
+
                                 @else
 
-                                    <span class="status-badge status-ontime">
-                                        On Time
+                                    <span class="status red">
+                                        Absent
                                     </span>
 
                                 @endif
 
                             </td>
+
 
 
                             <!-- Action -->
@@ -326,13 +356,15 @@
                             <td>
 
                                 <a
-                                    href="#"
-                                    class="action-link"
+                                    class="link"
+                                    href="{{ route('MDEmployeeInfo', $employee->idEmployee
+                                    ) }}"
                                 >
-                                    View profile
+                                    View Details
                                 </a>
 
                             </td>
+
 
                         </tr>
 
@@ -341,16 +373,18 @@
 
                         <tr>
 
-                            <td
-                                colspan="7"
-                                style="text-align: center;"
-                            >
-                                No attendance data found.
+                            <td colspan="6">
+
+                                <div class="empty">
+                                    No employees found.
+                                </div>
+
                             </td>
 
                         </tr>
 
                     @endforelse
+
 
                 </tbody>
 
@@ -358,7 +392,25 @@
 
         </div>
 
+
+
+        <!-- =========================
+             PAGINATION
+        ========================== -->
+
+        @if ($employees->hasPages())
+
+            <div class="pagination">
+
+                {{ $employees->withQueryString()->links() }}
+
+            </div>
+
+        @endif
+
+
     </main>
+
 
 </body>
 

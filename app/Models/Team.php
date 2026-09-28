@@ -4,11 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Facades\DB;
 
 class Team extends Model
 {
-
+    use SoftDeletes;
 
     protected $table = 'Team';
     protected $primaryKey = 'idTeam';
@@ -21,13 +25,12 @@ class Team extends Model
         'Department_idDepartment',
         'Employee_idLeader',
     ];
-
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($team) {
-            if (!empty($team->idTeam)) {
+            if (! empty($team->idTeam)) {
                 return;
             }
 
@@ -37,11 +40,11 @@ class Team extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'TM0001';
                 } else {
                     $number = (int) substr($latest->idTeam, 2);
-                    $newId = 'TM' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
+                    $newId = 'TM'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
                 }
 
                 $team->idTeam = $newId;
@@ -58,13 +61,7 @@ class Team extends Model
     {
         return $this->belongsTo(Employee::class, 'Employee_idLeader', 'idEmployee');
     }
-
-    public function members()
-    {
-        return $this->hasMany(Member::class, 'Team_idTeam', 'idTeam');
-    }
-
-    public function employees()
+    public function employees(): BelongsToMany
     {
         return $this->belongsToMany(
             Employee::class,
@@ -73,13 +70,16 @@ class Team extends Model
             'Employee_idEmployee'
         )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
     }
+    public function members()
+    {
+        return $this->hasMany(Member::class, 'Team_idTeam', 'idTeam');
+    }
 
     public function projectTeams()
     {
         return $this->hasMany(ProjectTeam::class, 'Team_idTeam', 'idTeam');
     }
-
-    public function projects()
+     public function projects(): BelongsToMany
     {
         return $this->belongsToMany(
             Project::class,

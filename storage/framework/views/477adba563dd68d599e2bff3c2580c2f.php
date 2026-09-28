@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,305 +7,141 @@
     <title>Department Head Dashboard</title>
 
     <link rel="stylesheet" href="<?php echo e(asset('css/MDdashboard.css')); ?>">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
 
     <?php echo $__env->make('MD.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-    <main class="main-content">
+    <main class="main">
 
-        <!-- =========================
-             HEADER
-        ========================== -->
+        <!-- Top Bar -->
+        <div class="topbar">
 
-        <header class="header-section">
+            <div class="crumb">
+                <?php echo e(auth()->user()->department->Department_name ?? 'Department'); ?>
 
-            <h1>
-                Department Head Dashboard
-            </h1>
-
-            <p>
-                Overview of your department's employees, attendance and work.
-            </p>
-
-        </header>
-
-
-        <!-- =========================
-             EMPLOYEE / ATTENDANCE OVERVIEW
-        ========================== -->
-
-        <section class="stats-container">
-
-            <!-- Total Employees -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Total Employees
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalEmployee ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
+                / Dashboard
             </div>
 
+            <div class="user">
+                <?php echo e(auth()->user()->Employee_Fname ?? ''); ?>
 
-            <!-- On Time -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        On Time Today
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($onTimeToday ?? 0); ?>
-
-                    </h2>
-
-                </div>
+                <?php echo e(auth()->user()->Employee_Lname ?? ''); ?>
 
             </div>
-
-
-            <!-- Late -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-red">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Total Late
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalLate ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- Leave -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-purple">
-                    <i class="fa-regular fa-calendar-xmark"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Leave
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($leave ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             DEPARTMENT OVERVIEW
-        ========================== -->
-
-        <section class="stats-container">
-
-            <!-- Teams -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-people-group"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Teams
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalTeam ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- Projects -->
-
-            <div class="stat-card">
-
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-diagram-project"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Projects
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalProject ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             ATTENDANCE FILTER
-        ========================== -->
-
-        <div class="filter-card">
-
-            <!-- Search -->
-
-            <div class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="text"
-                    placeholder="Search Employee ID or Name"
-                >
-
-            </div>
-
-
-            <!-- Date Filter -->
-
-            <select class="filter-select">
-
-                <option value="today">
-                    Today
-                </option>
-
-                <option value="week">
-                    This Week
-                </option>
-
-                <option value="month">
-                    This Month
-                </option>
-
-            </select>
-
-
-            <!-- Status Filter -->
-
-            <select class="filter-select">
-
-                <option value="">
-                    All Statuses
-                </option>
-
-                <option value="on-time">
-                    On Time
-                </option>
-
-                <option value="late">
-                    Late
-                </option>
-
-                <option value="leave">
-                    Leave
-                </option>
-
-                <option value="absent">
-                    Absent
-                </option>
-
-            </select>
 
         </div>
 
 
-        <!-- =========================
-             ATTENDANCE TABLE
-        ========================== -->
+        <!-- Page Title -->
+        <div class="page-title">
 
-        <div class="table-card">
+            <h2>Department Head Dashboard</h2>
 
-            <table class="attendance-table">
+            <p>
+                Overview of your department's employees,
+                attendance, teams, and work.
+            </p>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <!-- Total Employees -->
+            <div class="card">
+
+                <div class="label">
+                    Total Employees
+                </div>
+
+                <div class="value">
+                    <?php echo e($totalEmployee); ?>
+
+                </div>
+
+                <div class="small">
+                    Employees in your department
+                </div>
+
+            </div>
+
+
+            <!-- On Time Today -->
+            <div class="card">
+
+                <div class="label">
+                    On Time Today
+                </div>
+
+                <div class="value">
+                    <?php echo e($onTimeToday); ?>
+
+                </div>
+
+                <div class="small">
+                    Checked in before 09:00
+                </div>
+
+            </div>
+
+
+            <!-- Late Today -->
+            <div class="card">
+
+                <div class="label">
+                    Late Today
+                </div>
+
+                <div class="value">
+                    <?php echo e($totalLate); ?>
+
+                </div>
+
+                <div class="small">
+                    Checked in after 09:00
+                </div>
+
+            </div>
+
+
+            <!-- Leave Requests -->
+            <div class="card">
+
+                <div class="label">
+                    Leave Requests
+                </div>
+
+                <div class="value">
+                    <?php echo e($leave); ?>
+
+                </div>
+
+                <div class="small">
+                    Requests in department
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Attendance Table -->
+        <div class="table-box">
+
+            <table>
 
                 <thead>
 
                     <tr>
-
-                        <th>
-                            Employee
-                        </th>
-
-                        <th>
-                            ID
-                        </th>
-
-                        <th>
-                            Date
-                        </th>
-
-                        <th>
-                            Clock In
-                        </th>
-
-                        <th>
-                            Clock Out
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Action
-                        </th>
-
+                        <th>EMPLOYEE</th>
+                        <th>DATE</th>
+                        <th>CHECK IN</th>
+                        <th>CHECK OUT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
                     </tr>
 
                 </thead>
@@ -314,143 +149,83 @@
 
                 <tbody>
 
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $row): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
 
                         <?php
-                            $employee = $row->employee;
+
+                            $status = !$attendance->check_in
+                                ? 'Absent'
+                                : (
+                                    $attendance->check_in <= '09:00:00'
+                                    ? 'On Time'
+                                    : 'Late'
+                                );
+
                         ?>
+
 
                         <tr>
 
                             <!-- Employee -->
+                            <td>
+                                <?php echo e($attendance->employee->Employee_Fname ?? '-'); ?>
 
-                            <td class="emp-profile">
+                                <?php echo e($attendance->employee->Employee_Lname ?? ''); ?>
 
-                                <div class="avatar-initials">
-
-                                    <?php echo e(strtoupper(
-                                        substr(
-                                            $employee->Employee_Fname ?? 'E',
-                                            0,
-                                            1
-                                        )
-                                    )); ?>
+                            </td>
 
 
-                                </div>
+                            <!-- Date -->
+                            <td>
+                                <?php echo e(optional($attendance->Date)->format('d/m/Y')); ?>
 
-                                <span class="emp-name">
+                            </td>
 
-                                    <?php echo e($employee->Employee_Fname ?? '-'); ?>
 
-                                    <?php echo e($employee->Employee_Lname ?? ''); ?>
+                            <!-- Check In -->
+                            <td>
+                                <?php echo e($attendance->check_in ?? '-'); ?>
 
+                            </td>
+
+
+                            <!-- Check Out -->
+                            <td>
+                                <?php echo e($attendance->check_out ?? '-'); ?>
+
+                            </td>
+
+
+                            <!-- Status -->
+                            <td>
+
+                                <span class="status
+                                    <?php echo e($status == 'On Time'
+                                            ? 'green'
+                                            : (
+                                                $status == 'Late'
+                                                ? 'yellow'
+                                                : 'red'
+                                            )); ?>"
+                                >
+                                    <?php echo e($status); ?>
 
                                 </span>
 
                             </td>
 
 
-                            <!-- Employee ID -->
-
-                            <td class="text-muted">
-
-                                <?php echo e($employee->idEmployee ?? '-'); ?>
-
-
-                            </td>
-
-
-                            <!-- Date -->
-
-                            <td class="text-muted">
-
-                                <?php echo e($row->Date
-                                    ? $row->Date->format('d/m/Y')
-                                    : '-'); ?>
-
-
-                            </td>
-
-
-                            <!-- Clock In -->
-
-                            <td>
-
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($row->check_in): ?>
-
-                                    <strong class="time-text">
-
-                                        <?php echo e(\Carbon\Carbon::parse($row->check_in)->format('H:i')); ?>
-
-
-                                    </strong>
-
-                                <?php else: ?>
-
-                                    -
-
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                            </td>
-
-
-                            <!-- Clock Out -->
-
-                            <td class="text-muted">
-
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($row->check_out): ?>
-
-                                    <?php echo e(\Carbon\Carbon::parse($row->check_out)->format('H:i')); ?>
-
-
-                                <?php else: ?>
-
-                                    -
-
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                            </td>
-
-
-                            <!-- Status -->
-
-                            <td>
-
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!$row->check_in): ?>
-
-                                    <span class="status-badge status-leave">
-                                        Absent
-                                    </span>
-
-                                <?php elseif(
-                                    \Carbon\Carbon::parse($row->check_in)->format('H:i') > '09:00'
-                                ): ?>
-
-                                    <span class="status-badge status-late">
-                                        Late
-                                    </span>
-
-                                <?php else: ?>
-
-                                    <span class="status-badge status-ontime">
-                                        On Time
-                                    </span>
-
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                            </td>
-
-
                             <!-- Action -->
-
                             <td>
 
                                 <a
-                                    href="#"
-                                    class="action-link"
+                                    class="link"
+                                    href="<?php echo e(route(
+                                        'MDEmployeeDetail',
+                                        $attendance->employee->idEmployee
+                                    )); ?>"
                                 >
-                                    View profile
+                                    View Details
                                 </a>
 
                             </td>
@@ -462,12 +237,11 @@
 
                         <tr>
 
-                            <td
-                                colspan="7"
-                                style="text-align:center;"
-                            >
+                            <td colspan="6">
 
-                                No attendance data found.
+                                <div class="empty">
+                                    No attendance data
+                                </div>
 
                             </td>
 
@@ -481,10 +255,7 @@
 
         </div>
 
-
-       
     </main>
 
 </body>
-
 </html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MdDashboard.blade.php ENDPATH**/ ?>

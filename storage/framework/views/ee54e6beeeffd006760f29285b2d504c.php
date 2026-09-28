@@ -1,191 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Department Head Dashboard</title>
-
+    <title>Team</title>
     <link rel="stylesheet" href="<?php echo e(asset('css/MDdashboard.css')); ?>">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-
-    <?php echo $__env->make('MD.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-
-    <main class="main-content">
-
-        <!-- =========================
-             HEADER
-        ========================== -->
-
-        <header class="header-section">
-            <h1>Department Head Dashboard</h1>
-
-            <p>
-                Overview of your department's teams and projects.
-            </p>
-        </header>
-
-
-        <!-- =========================
-             STATISTICS
-        ========================== -->
-
-        <section class="stats-container">
-
-            <!-- Teams -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-people-group"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Teams
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalteam); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- Projects -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-diagram-project"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Projects
-                    </span>
-
-                    <h2 class="stat-value">
-                        <?php echo e($totalProject ?? 0); ?>
-
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <section class="table-card">
-
-            <div class="table-header">
-
-                <div>
-                </div>
-
-            </div>
-
-
-            <div class="table-wrapper">
-
-                <table class="attendance-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Team</th>
-
-                            <th>Project</th>
-
-                            <th>Process</th>
-
-                            <th>Status</th>
-
-                            <th>Action</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $projects ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $project): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-
-                            <tr>
-
-                                <td>
-                                    <?php echo e($project->Team->TeamName ?? '-'); ?>
-
-                                </td>
-
-                                <td>
-                                    <?php echo e($project->Project->Project_name ?? '-'); ?>
-
-                                </td>
-
-                                <td>
-
-                                    <span class="status-badge status-ontime">
-                                        <?php echo e($project->Project->Process ?? '-'); ?>
-
-                                    </span>
-
-                                </td>
-                                <td>
-                                    //รอเพิ่ม status
-                                </td>
-
-                                <td>
-
-                                    <a href="#" class="action-link">
-                                        View
-                                    </a>
-
-                                </td>
-
-                            </tr>
-
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-
-                            <tr>
-
-                                <td colspan="4" style="text-align:center;">
-
-                                    No team or project data found.
-
-                                </td>
-
-                            </tr>
-
-                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
+<?php echo $__env->make('MD.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<main class="main">
+    <div class="topbar">
+        <div class="crumb"><?php echo e(auth()->user()->department->Department_name ?? 'Department'); ?> / Dashboard</div>
+        <div class="user"><?php echo e(auth()->user()->Employee_Fname ?? ''); ?>  <?php echo e(auth()->user()->Employee_Lname ?? ''); ?></div>
+    </div>
+    <div class="page-title"><h2>Team</h2><p>Overview and structure of teams under your department.</p></div>
+
+    <div class="cards">
+        <div class="card"><div class="label">Total Teams</div><div class="value"><?php echo e($totalteam); ?></div></div>
+        <div class="card"><div class="label">Total Members</div><div class="value"><?php echo e($totalMembers); ?></div></div>
+        <div class="card"><div class="label">Active Projects</div><div class="value"><?php echo e($totalProject); ?></div></div>
+        <div class="card"><div class="label">Team Leaders</div><div class="value"><?php echo e($totalLeaders); ?></div></div>
+    </div>
+
+    <form class="toolbar" method="GET">
+        <input type="text" name="search" value="<?php echo e($search); ?>" placeholder="Search Team Name or Lead...">
+        <button class="btn" type="submit">Search</button>
+        <a class="btn" href="<?php echo e(route('MDCreateTeam')); ?>">+ Add Team</a>
+    </form>
+
+    <div class="table-box">
+        <table>
+            <thead><tr><th>TEAM NAME</th><th>LEAD</th><th>MEMBERS</th><th>ACTIVE PROJECTS</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $teams; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $team): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                <tr>
+                    <td><strong><?php echo e($team->TeamName); ?></strong><br><span class="link"><?php echo e($team->idTeam); ?></span></td>
+                    <td><?php echo e($team->leader->Employee_Fname ?? '-'); ?> <?php echo e($team->leader->Employee_Lname ?? ''); ?></td>
+                    <td><?php echo e($team->members_count); ?> members</td>
+                    <td><?php echo e($team->project_teams_count); ?> projects</td>
+                    <td><span class="status green">Active</span></td>
+                    <td><a class="link" href="<?php echo e(route('MDTeamDetail', $team->idTeam)); ?>">View Details</a></td>
+                </tr>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                <tr><td colspan="6"><div class="empty">No teams found</div></td></tr>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            </tbody>
+        </table>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($teams instanceof \Illuminate\Pagination\LengthAwarePaginator): ?>
+            <div class="pagination"><?php echo e($teams->withQueryString()->links()); ?></div>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+    </div>
+</main>
 </body>
-
-</html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDTeam.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDTeam.blade.php ENDPATH**/ ?>

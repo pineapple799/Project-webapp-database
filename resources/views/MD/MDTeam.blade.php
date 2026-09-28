@@ -1,186 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Department Head Dashboard</title>
-
+    <title>Team</title>
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-
-    @include('MD.nav')
-
-    <main class="main-content">
-
-        <!-- =========================
-             HEADER
-        ========================== -->
-
-        <header class="header-section">
-            <h1>Department Head Dashboard</h1>
-
-            <p>
-                Overview of your department's teams and projects.
-            </p>
-        </header>
-
-
-        <!-- =========================
-             STATISTICS
-        ========================== -->
-
-        <section class="stats-container">
-
-            <!-- Teams -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-people-group"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Teams
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $totalteam }}
-                    </h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- Projects -->
-            <div class="stat-card">
-
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-diagram-project"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <span class="stat-title">
-                        Projects
-                    </span>
-
-                    <h2 class="stat-value">
-                        {{ $totalProject ?? 0 }}
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <section class="table-card">
-
-            <div class="table-header">
-
-                <div>
-                </div>
-
-            </div>
-
-
-            <div class="table-wrapper">
-
-                <table class="attendance-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Team</th>
-
-                            <th>Project</th>
-
-                            <th>Process</th>
-
-                            <th>Status</th>
-
-                            <th>Action</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @forelse ($projects ?? [] as $project)
-
-                            <tr>
-
-                                <td>
-                                    {{ $project->Team->TeamName ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $project->Project->Project_name ?? '-' }}
-                                </td>
-
-                                <td>
-
-                                    <span class="status-badge status-ontime">
-                                        {{ $project->Project->Process ?? '-' }}
-                                    </span>
-
-                                </td>
-                                <td>
-                                    //รอเพิ่ม status
-                                </td>
-
-                                <td>
-
-                                    <a href="#" class="action-link">
-                                        View
-                                    </a>
-
-                                </td>
-
-                            </tr>
-
-                        @empty
-
-                            <tr>
-
-                                <td colspan="4" style="text-align:center;">
-
-                                    No team or project data found.
-
-                                </td>
-
-                            </tr>
-
-                        @endforelse
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
+@include('MD.nav')
+<main class="main">
+    <div class="topbar">
+        <div class="crumb">{{ auth()->user()->department->Department_name ?? 'Department' }} / Dashboard</div>
+        <div class="user">{{ auth()->user()->Employee_Fname ?? '' }}  {{ auth()->user()->Employee_Lname ?? '' }}</div>
+    </div>
+    <div class="page-title"><h2>Team</h2><p>Overview and structure of teams under your department.</p></div>
+
+    <div class="cards">
+        <div class="card"><div class="label">Total Teams</div><div class="value">{{ $totalteam }}</div></div>
+        <div class="card"><div class="label">Total Members</div><div class="value">{{ $totalMembers }}</div></div>
+        <div class="card"><div class="label">Active Projects</div><div class="value">{{ $totalProject }}</div></div>
+        <div class="card"><div class="label">Team Leaders</div><div class="value">{{ $totalLeaders }}</div></div>
+    </div>
+
+    <form class="toolbar" method="GET">
+        <input type="text" name="search" value="{{ $search }}" placeholder="Search Team Name or Lead...">
+        <button class="btn" type="submit">Search</button>
+        <a class="btn" href="{{ route('MDCreateTeam') }}">+ Add Team</a>
+    </form>
+
+    <div class="table-box">
+        <table>
+            <thead><tr><th>TEAM NAME</th><th>LEAD</th><th>MEMBERS</th><th>ACTIVE PROJECTS</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody>
+            @forelse($teams as $team)
+                <tr>
+                    <td><strong>{{ $team->TeamName }}</strong><br><span class="link">{{ $team->idTeam }}</span></td>
+                    <td>{{ $team->leader->Employee_Fname ?? '-' }} {{ $team->leader->Employee_Lname ?? '' }}</td>
+                    <td>{{ $team->members_count }} members</td>
+                    <td>{{ $team->project_teams_count }} projects</td>
+                    <td><span class="status green">Active</span></td>
+                    <td><a class="link" href="{{ route('MDTeamDetail', $team->idTeam) }}">View Details</a></td>
+                </tr>
+            @empty
+                <tr><td colspan="6"><div class="empty">No teams found</div></td></tr>
+            @endforelse
+            </tbody>
+        </table>
+        @if($teams instanceof \Illuminate\Pagination\LengthAwarePaginator)
+            <div class="pagination">{{ $teams->withQueryString()->links() }}</div>
+        @endif
+    </div>
+</main>
 </body>
-
 </html>

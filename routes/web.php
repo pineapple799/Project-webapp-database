@@ -61,12 +61,21 @@ Route::middleware(['auth','role:R001'])->group(function () {
         });
         
         
-        Route::middleware(['auth' , 'role:R003'])->group(function () {
-            Route::get('/md/dashboard', [MDcontroller::class, "dashboard"])->name('MDashboard');
-            Route::get('/md/Employee', [MDcontroller::class, "MDEmployee"])->name('MDEmployee');
-            Route::get('/md/Leave', [MDcontroller::class, "MDLeave"])->name('MDLeave');
-            Route::get('/md/Team', [MDcontroller::class, "MDTeamandMDProject"])->name('MDTeam');
-            });
+        Route::middleware(['auth', 'role:R003'])->group(function () {
+            Route::get('/md/dashboard', [MDcontroller::class, 'dashboard'])->name('MDashboard');
+            Route::get('/md/employee', [MDcontroller::class, 'MDEmployee'])->name('MDEmployee');
+            Route::get('/md/leave', [MDcontroller::class, 'MDLeave'])->name('MDLeave');
+            Route::get('/md/team', [MDcontroller::class, 'MDTeam'])->name('MDTeam');
+            Route::get('/md/team/create', [MDcontroller::class, 'MDCreateTeam'])->name('MDCreateTeam');
+            Route::post('/md/team/create', [MDcontroller::class, 'MDTeamStore'])->name('MDTeamStore');
+            Route::get('/md/project', [MDcontroller::class, 'MDProject'])->name('MDProject');
+            Route::get('/md/project/create', [MDcontroller::class, 'MDCreateProject'])->name('MDCreateProject');
+            Route::post('/md/project/create', [MDcontroller::class, 'MDProjectStore'])->name('MDProjectStore');
+            Route::get('/md/employee/{id}', [MDcontroller::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
+            Route::get('/md/team/{id}', [MDcontroller::class, 'MDTeamDetail'])->name('MDTeamDetail');
+            Route::get('/md/project/{id}', [MDcontroller::class, 'MDProjectDetail'])->name('MDProjectDetail');
+            Route::get('/md/employee/info/{id}', [MDcontroller::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
+});
         
         Route::middleware(['auth','role:R004'])->group(function () {
             Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
