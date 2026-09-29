@@ -16,7 +16,9 @@
 
 <main class="main">
 
-    <!-- Topbar -->
+    <!-- =========================
+         Topbar
+    ========================== -->
     <div class="topbar">
 
         <div class="crumb">
@@ -32,7 +34,9 @@
     </div>
 
 
-    <!-- Page Title -->
+    <!-- =========================
+         Page Title
+    ========================== -->
     <div class="page-title">
 
         <h2>
@@ -46,7 +50,9 @@
     </div>
 
 
-    <!-- Employee Information -->
+    <!-- =========================
+         Employee Information
+    ========================== -->
     <div class="form-box">
 
         <p class="section-title">
@@ -55,62 +61,67 @@
 
         <div class="form-grid">
 
+            <!-- Employee Name -->
             <div class="form-group">
 
                 <label>
                     EMPLOYEE
                 </label>
 
-                <input
-                    type="text"
-                    value="{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}"
-                    disabled
-                >
+                <div class="info-value employee">
+
+                    {{ $employee->Employee_Fname }}
+                    {{ $employee->Employee_Lname }}
+
+                </div>
 
             </div>
 
 
+            <!-- Employee ID -->
             <div class="form-group">
 
                 <label>
                     EMPLOYEE ID
                 </label>
 
-                <input
-                    type="text"
-                    value="{{ $employee->idEmployee }}"
-                    disabled
-                >
+                <div class="info-value employee-id">
+
+                    {{ $employee->idEmployee }}
+
+                </div>
 
             </div>
 
 
+            <!-- Email -->
             <div class="form-group">
 
                 <label>
                     EMAIL
                 </label>
 
-                <input
-                    type="text"
-                    value="{{ $employee->email }}"
-                    disabled
-                >
+                <div class="info-value">
+
+                    {{ $employee->email }}
+
+                </div>
 
             </div>
 
 
+            <!-- Phone -->
             <div class="form-group">
 
                 <label>
                     PHONE
                 </label>
 
-                <input
-                    type="text"
-                    value="{{ $employee->phone ?? '-' }}"
-                    disabled
-                >
+                <div class="info-value">
+
+                    {{ $employee->phone ?? '-' }}
+
+                </div>
 
             </div>
 
@@ -119,47 +130,53 @@
     </div>
 
 
-    <!-- Period -->
-    <div class="table-box" style="margin-top:20px; padding:20px;">
+    <!-- =========================
+         Attendance Period
+    ========================== -->
+    <div class="table-box attendance-period">
 
-        <div style="
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            gap:15px;
-        ">
+        <div class="period-content">
 
-            <div>
+            <div class="period-info">
 
-                <strong style="font-size:18px;">
+                <strong class="period-title">
                     Attendance Summary
                 </strong>
 
-                <p style="margin:5px 0 0 0; color:#789;">
+                <p class="period-description">
                     Select the period you want to view.
                 </p>
 
             </div>
 
 
-            <div style="display:flex; gap:10px;">
+            <div class="period-buttons">
 
                 <a
-                    href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'week']) }}"
+                    href="{{ route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => 'week'
+                    ]) }}"
                     class="btn"
                 >
                     Week
                 </a>
 
                 <a
-                    href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'month']) }}"
+                    href="{{ route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => 'month'
+                    ]) }}"
                     class="btn"
                 >
                     Month
                 </a>
 
                 <a
-                    href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => '6months']) }}"
+                    href="{{ route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => '6months'
+                    ]) }}"
                     class="btn"
                 >
                     6 Months
@@ -172,9 +189,12 @@
     </div>
 
 
-    <!-- Attendance Cards -->
+    <!-- =========================
+         Attendance Summary Cards
+    ========================== -->
     <div class="cards">
 
+        <!-- Present -->
         <div class="card">
 
             <div class="label">
@@ -192,6 +212,7 @@
         </div>
 
 
+        <!-- Late -->
         <div class="card">
 
             <div class="label">
@@ -209,6 +230,7 @@
         </div>
 
 
+        <!-- Leave -->
         <div class="card">
 
             <div class="label">
@@ -226,6 +248,7 @@
         </div>
 
 
+        <!-- Absent -->
         <div class="card">
 
             <div class="label">
@@ -245,7 +268,9 @@
     </div>
 
 
-    <!-- Attendance Table -->
+    <!-- =========================
+         Attendance Table
+    ========================== -->
     <div class="table-box">
 
         <table>
@@ -277,82 +302,100 @@
 
             <tbody>
 
-            @forelse($attendances as $attendance)
+                @forelse($attendances as $attendance)
 
-                @php
+                    @php
 
-                    if (!$attendance->check_in) {
+                        if (!$attendance->check_in) {
 
-                        $status = 'Absent';
-                        $statusClass = 'red';
+                            $status = 'Absent';
+                            $statusClass = 'red';
 
-                    } elseif ($attendance->check_in <= '09:00:00') {
+                        } elseif ($attendance->check_in <= '09:00:00') {
 
-                        $status = 'On Time';
-                        $statusClass = 'green';
+                            $status = 'On Time';
+                            $statusClass = 'green';
 
-                    } else {
+                        } else {
 
-                        $status = 'Late';
-                        $statusClass = 'yellow';
+                            $status = 'Late';
+                            $statusClass = 'yellow';
 
-                    }
+                        }
 
-                @endphp
-
-
-                <tr>
-
-                    <td>
-                        {{ optional($attendance->Date)->format('d/m/Y') }}
-                    </td>
+                    @endphp
 
 
-                    <td>
-                        {{ $attendance->check_in ?? '-' }}
-                    </td>
+                    <tr>
+
+                        <!-- Date -->
+                        <td>
+                            {{ optional($attendance->Date)->format('d/m/Y') }}
+                        </td>
 
 
-                    <td>
-                        {{ $attendance->check_out ?? '-' }}
-                    </td>
+                        <!-- Check In -->
+                        <td>
+                            {{ $attendance->check_in ?? '-' }}
+                        </td>
 
 
-                    <td>
-
-                        <span class="status {{ $statusClass }}">
-                            {{ $status }}
-                        </span>
-
-                    </td>
-
-                </tr>
+                        <!-- Check Out -->
+                        <td>
+                            {{ $attendance->check_out ?? '-' }}
+                        </td>
 
 
-            @empty
+                        <!-- Status -->
+                        <td>
 
-                <tr>
+                            <span class="status {{ $statusClass }}">
+                                {{ $status }}
+                            </span>
 
-                    <td colspan="4">
+                        </td>
 
-                        <div class="empty">
-                            No attendance data for this period.
-                        </div>
+                    </tr>
 
-                    </td>
 
-                </tr>
+                @empty
 
-            @endforelse
+                    <tr>
+
+                        <td colspan="4">
+
+                            <div class="empty">
+                                No attendance data for this period.
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                @endforelse
 
             </tbody>
 
         </table>
 
     </div>
+
+
+    <!-- =========================
+         Back Button
+    ========================== -->
     <div class="form-actions">
-        <a class="btn gray" href="{{ route('MDEmployee') }}">Back to Employee</a>
+
+        <a
+            class="btn gray"
+            href="{{ route('MDEmployee') }}"
+        >
+            Back to Employee
+        </a>
+
     </div>
+
 </main>
+
 </body>
 </html>

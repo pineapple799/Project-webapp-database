@@ -86,57 +86,6 @@
                 >
 
 
-                <!-- Status -->
-
-                <select name="status">
-
-                    <option
-                        value="all"
-                        <?php echo e(($status ?? 'all') == 'all' ? 'selected' : ''); ?>
-
-                    >
-                        All
-                    </option>
-
-
-                    <option
-                        value="on_time"
-                        <?php echo e(($status ?? '') == 'on_time' ? 'selected' : ''); ?>
-
-                    >
-                        On Time
-                    </option>
-
-
-                    <option
-                        value="late"
-                        <?php echo e(($status ?? '') == 'late' ? 'selected' : ''); ?>
-
-                    >
-                        Late
-                    </option>
-
-
-                    <option
-                        value="leave"
-                        <?php echo e(($status ?? '') == 'leave' ? 'selected' : ''); ?>
-
-                    >
-                        Leave
-                    </option>
-
-
-                    <option
-                        value="absent"
-                        <?php echo e(($status ?? '') == 'absent' ? 'selected' : ''); ?>
-
-                    >
-                        Absent
-                    </option>
-
-                </select>
-
-
                 <!-- Search Button -->
 
                 <button

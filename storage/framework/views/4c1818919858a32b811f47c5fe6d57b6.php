@@ -14,13 +14,8 @@
 <main class="main">
 
     <div class="topbar">
-        <div class="crumb">
-            Technology & Innovation Department / Project / Create
-        </div>
-
-        <div class="user">
-            Department Manager
-        </div>
+        <div class="crumb"><?php echo e(auth()->user()->department->Department_name ?? 'Department'); ?> / Dashboard</div>
+        <div class="user"><?php echo e(auth()->user()->Employee_Fname ?? ''); ?>  <?php echo e(auth()->user()->Employee_Lname ?? ''); ?></div>
     </div>
 
     <div class="page-title">

@@ -83,52 +83,6 @@
                 >
 
 
-                <!-- Status -->
-
-                <select name="status">
-
-                    <option
-                        value="all"
-                        {{ ($status ?? 'all') == 'all' ? 'selected' : '' }}
-                    >
-                        All
-                    </option>
-
-
-                    <option
-                        value="on_time"
-                        {{ ($status ?? '') == 'on_time' ? 'selected' : '' }}
-                    >
-                        On Time
-                    </option>
-
-
-                    <option
-                        value="late"
-                        {{ ($status ?? '') == 'late' ? 'selected' : '' }}
-                    >
-                        Late
-                    </option>
-
-
-                    <option
-                        value="leave"
-                        {{ ($status ?? '') == 'leave' ? 'selected' : '' }}
-                    >
-                        Leave
-                    </option>
-
-
-                    <option
-                        value="absent"
-                        {{ ($status ?? '') == 'absent' ? 'selected' : '' }}
-                    >
-                        Absent
-                    </option>
-
-                </select>
-
-
                 <!-- Search Button -->
 
                 <button

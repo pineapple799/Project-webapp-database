@@ -16,7 +16,9 @@
 
 <main class="main">
 
-    <!-- Topbar -->
+    <!-- =========================
+         Topbar
+    ========================== -->
     <div class="topbar">
 
         <div class="crumb">
@@ -35,7 +37,9 @@
     </div>
 
 
-    <!-- Page Title -->
+    <!-- =========================
+         Page Title
+    ========================== -->
     <div class="page-title">
 
         <h2>
@@ -49,7 +53,9 @@
     </div>
 
 
-    <!-- Employee Information -->
+    <!-- =========================
+         Employee Information
+    ========================== -->
     <div class="form-box">
 
         <p class="section-title">
@@ -58,62 +64,72 @@
 
         <div class="form-grid">
 
+            <!-- Employee Name -->
             <div class="form-group">
 
                 <label>
                     EMPLOYEE
                 </label>
 
-                <input
-                    type="text"
-                    value="<?php echo e($employee->Employee_Fname); ?> <?php echo e($employee->Employee_Lname); ?>"
-                    disabled
-                >
+                <div class="info-value employee">
+
+                    <?php echo e($employee->Employee_Fname); ?>
+
+                    <?php echo e($employee->Employee_Lname); ?>
+
+
+                </div>
 
             </div>
 
 
+            <!-- Employee ID -->
             <div class="form-group">
 
                 <label>
                     EMPLOYEE ID
                 </label>
 
-                <input
-                    type="text"
-                    value="<?php echo e($employee->idEmployee); ?>"
-                    disabled
-                >
+                <div class="info-value employee-id">
+
+                    <?php echo e($employee->idEmployee); ?>
+
+
+                </div>
 
             </div>
 
 
+            <!-- Email -->
             <div class="form-group">
 
                 <label>
                     EMAIL
                 </label>
 
-                <input
-                    type="text"
-                    value="<?php echo e($employee->email); ?>"
-                    disabled
-                >
+                <div class="info-value">
+
+                    <?php echo e($employee->email); ?>
+
+
+                </div>
 
             </div>
 
 
+            <!-- Phone -->
             <div class="form-group">
 
                 <label>
                     PHONE
                 </label>
 
-                <input
-                    type="text"
-                    value="<?php echo e($employee->phone ?? '-'); ?>"
-                    disabled
-                >
+                <div class="info-value">
+
+                    <?php echo e($employee->phone ?? '-'); ?>
+
+
+                </div>
 
             </div>
 
@@ -122,47 +138,53 @@
     </div>
 
 
-    <!-- Period -->
-    <div class="table-box" style="margin-top:20px; padding:20px;">
+    <!-- =========================
+         Attendance Period
+    ========================== -->
+    <div class="table-box attendance-period">
 
-        <div style="
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            gap:15px;
-        ">
+        <div class="period-content">
 
-            <div>
+            <div class="period-info">
 
-                <strong style="font-size:18px;">
+                <strong class="period-title">
                     Attendance Summary
                 </strong>
 
-                <p style="margin:5px 0 0 0; color:#789;">
+                <p class="period-description">
                     Select the period you want to view.
                 </p>
 
             </div>
 
 
-            <div style="display:flex; gap:10px;">
+            <div class="period-buttons">
 
                 <a
-                    href="<?php echo e(route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'week'])); ?>"
+                    href="<?php echo e(route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => 'week'
+                    ])); ?>"
                     class="btn"
                 >
                     Week
                 </a>
 
                 <a
-                    href="<?php echo e(route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'month'])); ?>"
+                    href="<?php echo e(route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => 'month'
+                    ])); ?>"
                     class="btn"
                 >
                     Month
                 </a>
 
                 <a
-                    href="<?php echo e(route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => '6months'])); ?>"
+                    href="<?php echo e(route('MDEmployeeDetail', [
+                        'id' => $employee->idEmployee,
+                        'period' => '6months'
+                    ])); ?>"
                     class="btn"
                 >
                     6 Months
@@ -175,9 +197,12 @@
     </div>
 
 
-    <!-- Attendance Cards -->
+    <!-- =========================
+         Attendance Summary Cards
+    ========================== -->
     <div class="cards">
 
+        <!-- Present -->
         <div class="card">
 
             <div class="label">
@@ -196,6 +221,7 @@
         </div>
 
 
+        <!-- Late -->
         <div class="card">
 
             <div class="label">
@@ -214,6 +240,7 @@
         </div>
 
 
+        <!-- Leave -->
         <div class="card">
 
             <div class="label">
@@ -232,6 +259,7 @@
         </div>
 
 
+        <!-- Absent -->
         <div class="card">
 
             <div class="label">
@@ -252,7 +280,9 @@
     </div>
 
 
-    <!-- Attendance Table -->
+    <!-- =========================
+         Attendance Table
+    ========================== -->
     <div class="table-box">
 
         <table>
@@ -284,86 +314,104 @@
 
             <tbody>
 
-            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
 
-                <?php
+                    <?php
 
-                    if (!$attendance->check_in) {
+                        if (!$attendance->check_in) {
 
-                        $status = 'Absent';
-                        $statusClass = 'red';
+                            $status = 'Absent';
+                            $statusClass = 'red';
 
-                    } elseif ($attendance->check_in <= '09:00:00') {
+                        } elseif ($attendance->check_in <= '09:00:00') {
 
-                        $status = 'On Time';
-                        $statusClass = 'green';
+                            $status = 'On Time';
+                            $statusClass = 'green';
 
-                    } else {
+                        } else {
 
-                        $status = 'Late';
-                        $statusClass = 'yellow';
+                            $status = 'Late';
+                            $statusClass = 'yellow';
 
-                    }
+                        }
 
-                ?>
-
-
-                <tr>
-
-                    <td>
-                        <?php echo e(optional($attendance->Date)->format('d/m/Y')); ?>
-
-                    </td>
+                    ?>
 
 
-                    <td>
-                        <?php echo e($attendance->check_in ?? '-'); ?>
+                    <tr>
 
-                    </td>
+                        <!-- Date -->
+                        <td>
+                            <?php echo e(optional($attendance->Date)->format('d/m/Y')); ?>
 
-
-                    <td>
-                        <?php echo e($attendance->check_out ?? '-'); ?>
-
-                    </td>
+                        </td>
 
 
-                    <td>
+                        <!-- Check In -->
+                        <td>
+                            <?php echo e($attendance->check_in ?? '-'); ?>
 
-                        <span class="status <?php echo e($statusClass); ?>">
-                            <?php echo e($status); ?>
-
-                        </span>
-
-                    </td>
-
-                </tr>
+                        </td>
 
 
-            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                        <!-- Check Out -->
+                        <td>
+                            <?php echo e($attendance->check_out ?? '-'); ?>
 
-                <tr>
+                        </td>
 
-                    <td colspan="4">
 
-                        <div class="empty">
-                            No attendance data for this period.
-                        </div>
+                        <!-- Status -->
+                        <td>
 
-                    </td>
+                            <span class="status <?php echo e($statusClass); ?>">
+                                <?php echo e($status); ?>
 
-                </tr>
+                            </span>
 
-            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        </td>
+
+                    </tr>
+
+
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+
+                    <tr>
+
+                        <td colspan="4">
+
+                            <div class="empty">
+                                No attendance data for this period.
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
             </tbody>
 
         </table>
 
     </div>
+
+
+    <!-- =========================
+         Back Button
+    ========================== -->
     <div class="form-actions">
-        <a class="btn gray" href="<?php echo e(route('MDEmployee')); ?>">Back to Employee</a>
+
+        <a
+            class="btn gray"
+            href="<?php echo e(route('MDEmployee')); ?>"
+        >
+            Back to Employee
+        </a>
+
     </div>
+
 </main>
+
 </body>
 </html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDEmployeeDetail.blade.php ENDPATH**/ ?>

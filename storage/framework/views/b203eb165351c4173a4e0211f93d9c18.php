@@ -22,11 +22,66 @@
         <div class="card"><div class="label">Completed</div><div class="value"><?php echo e($completed); ?></div></div>
     </div>
 
-    <form class="toolbar" method="GET">
-        <input type="text" name="search" value="<?php echo e($search); ?>" placeholder="Search Project Name, Code or Lead...">
-        <select name="status"><option value="">All Status</option><option value="In Progress" <?php if($status === 'In Progress'): echo 'selected'; endif; ?>>In Progress</option><option value="Completed" <?php if($status === 'Completed'): echo 'selected'; endif; ?>>Completed</option><option value="Review" <?php if($status === 'Review'): echo 'selected'; endif; ?>>Review</option></select>
-        <a class="btn" href="<?php echo e(route('MDCreateProject')); ?>">+ Add Project</a>
-    </form>
+    <form
+    action="<?php echo e(route('MDProject')); ?>"
+    method="GET"
+    class="toolbar"
+>
+
+    <input
+        type="text"
+        name="search"
+        value="<?php echo e($search); ?>"
+        placeholder="Search Project Name, Code or Lead..."
+    >
+
+    <select name="status">
+
+        <option value="">
+            All Status
+        </option>
+
+        <option
+            value="In Progress"
+            <?php echo e($status == 'In Progress' ? 'selected' : ''); ?>
+
+        >
+            In Progress
+        </option>
+
+        <option
+            value="Review"
+            <?php echo e($status == 'Review' ? 'selected' : ''); ?>
+
+        >
+            Review
+        </option>
+
+        <option
+            value="Completed"
+            <?php echo e($status == 'Completed' ? 'selected' : ''); ?>
+
+        >
+            Completed
+        </option>
+
+    </select>
+
+    <button
+        type="submit"
+        class="btn"
+    >
+        Search
+    </button>
+
+    <a
+        href="<?php echo e(route('MDCreateProject')); ?>"
+        class="btn"
+    >
+        + Add Project
+    </a>
+
+</form>
 
     <div class="table-box">
         <table>

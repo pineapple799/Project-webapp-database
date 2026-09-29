@@ -51,7 +51,7 @@ class Project extends Model
                     $newId = 'P00001';
                 } else {
                     $number = (int) substr($latest->idProject, 1);
-                    $newId = 'P'.str_pad((string) ($number + 1), 5, '0', STR_PAD_LEFT);
+                    $newId = 'PJ'.str_pad((string) ($number + 1), 5, '0', STR_PAD_LEFT);
                 }
 
                 $project->idProject = $newId;

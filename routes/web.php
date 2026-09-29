@@ -74,6 +74,7 @@ Route::middleware(['auth','role:R001'])->group(function () {
             Route::get('/md/employee/{id}', [MDcontroller::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
             Route::get('/md/team/{id}', [MDcontroller::class, 'MDTeamDetail'])->name('MDTeamDetail');
             Route::get('/md/project/{id}', [MDcontroller::class, 'MDProjectDetail'])->name('MDProjectDetail');
+            Route::post('/md/project/{id}/update',[MDcontroller::class, 'MDProjectUpdate'])->name('MDProjectUpdate');
             Route::get('/md/employee/info/{id}', [MDcontroller::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
 });
         

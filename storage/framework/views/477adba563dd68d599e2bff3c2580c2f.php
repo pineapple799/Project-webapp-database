@@ -1,43 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Department Head Dashboard</title>
 
     <link rel="stylesheet" href="<?php echo e(asset('css/MDdashboard.css')); ?>">
+
 </head>
+
 
 <body>
 
     <?php echo $__env->make('MD.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
+
     <main class="main">
 
-        <!-- Top Bar -->
+
+        <!-- =========================
+             Top Bar
+        ========================== -->
+
         <div class="topbar">
 
             <div class="crumb">
+
                 <?php echo e(auth()->user()->department->Department_name ?? 'Department'); ?>
 
+
                 / Dashboard
+
             </div>
 
+
             <div class="user">
+
                 <?php echo e(auth()->user()->Employee_Fname ?? ''); ?>
 
+
                 <?php echo e(auth()->user()->Employee_Lname ?? ''); ?>
+
 
             </div>
 
         </div>
 
 
-        <!-- Page Title -->
+
+        <!-- =========================
+             Page Title
+        ========================== -->
+
         <div class="page-title">
 
-            <h2>Department Head Dashboard</h2>
+            <h2>
+                Department Head Dashboard
+            </h2>
 
             <p>
                 Overview of your department's employees,
@@ -47,10 +69,16 @@
         </div>
 
 
-        <!-- Dashboard Cards -->
+
+        <!-- =========================
+             Dashboard Cards
+        ========================== -->
+
         <div class="cards">
 
+
             <!-- Total Employees -->
+
             <div class="card">
 
                 <div class="label">
@@ -69,7 +97,9 @@
             </div>
 
 
+
             <!-- On Time Today -->
+
             <div class="card">
 
                 <div class="label">
@@ -88,7 +118,9 @@
             </div>
 
 
+
             <!-- Late Today -->
+
             <div class="card">
 
                 <div class="label">
@@ -107,7 +139,9 @@
             </div>
 
 
+
             <!-- Leave Requests -->
+
             <div class="card">
 
                 <div class="label">
@@ -126,25 +160,34 @@
             </div>
 
         </div>
- <form
+
+
+
+        <!-- =========================
+             Search & Filter
+        ========================== -->
+
+        <form
             method="GET"
-            action="<?php echo e(route('MDEmployee')); ?>"
+            action="<?php echo e(route('MDashboard')); ?>"
         >
 
             <div class="toolbar">
 
 
-                <!-- Search -->
+                <!-- Search Employee -->
 
                 <input
                     type="text"
                     name="search"
                     value="<?php echo e($search ?? ''); ?>"
-                    placeholder="Search Employee, Role or Email..."
+                    placeholder="Search by name, employee ID or email..."
+                    autocomplete="off"
                 >
 
 
-                <!-- Status -->
+
+                <!-- Attendance Status -->
 
                 <select name="status">
 
@@ -153,7 +196,7 @@
                         <?php echo e(($status ?? 'all') == 'all' ? 'selected' : ''); ?>
 
                     >
-                        All
+                        All Status
                     </option>
 
 
@@ -195,6 +238,7 @@
                 </select>
 
 
+
                 <!-- Search Button -->
 
                 <button
@@ -204,109 +248,195 @@
                     Search
                 </button>
 
+
+
+                <!-- Clear Button -->
+
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(
+                    !empty($search)
+                    ||
+                    ($status ?? 'all') !== 'all'
+                ): ?>
+
+                    <a
+                        href="<?php echo e(route('MDashboard')); ?>"
+                        class="btn gray"
+                    >
+                        Clear
+                    </a>
+
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
             </div>
 
         </form>
 
-        <!-- Attendance Table -->
+
+
+        <!-- =========================
+             Attendance Table
+        ========================== -->
+
         <div class="table-box">
 
             <table>
 
+
+                <!-- Table Header -->
+
                 <thead>
 
                     <tr>
-                        <th>EMPLOYEE</th>
-                        <th>DATE</th>
-                        <th>CHECK IN</th>
-                        <th>CHECK OUT</th>
-                        <th>STATUS</th>
-                        <th>ACTION</th>
+
+                        <th>
+                            EMPLOYEE
+                        </th>
+
+                        <th>
+                            DATE
+                        </th>
+
+                        <th>
+                            CHECK IN
+                        </th>
+
+                        <th>
+                            CHECK OUT
+                        </th>
+
+                        <th>
+                            STATUS
+                        </th>
+
+                        <th>
+                            ACTION
+                        </th>
+
                     </tr>
 
                 </thead>
 
 
+
+                <!-- Table Body -->
+
                 <tbody>
+
 
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
 
+
                         <?php
 
-                            $status = !$attendance->check_in
-                                ? 'Absent'
-                                : (
-                                    $attendance->check_in <= '09:00:00'
-                                    ? 'On Time'
-                                    : 'Late'
-                                );
+                            if (!$attendance->check_in) {
+
+                                $status = 'Absent';
+                                $statusClass = 'red';
+
+                            } elseif ($attendance->check_in <= '09:00:00') {
+
+                                $status = 'On Time';
+                                $statusClass = 'green';
+
+                            } else {
+
+                                $status = 'Late';
+                                $statusClass = 'yellow';
+
+                            }
 
                         ?>
 
 
+
                         <tr>
 
+
                             <!-- Employee -->
+
                             <td>
+
                                 <?php echo e($attendance->employee->Employee_Fname ?? '-'); ?>
+
 
                                 <?php echo e($attendance->employee->Employee_Lname ?? ''); ?>
 
+
                             </td>
+
 
 
                             <!-- Date -->
+
                             <td>
+
                                 <?php echo e(optional($attendance->Date)->format('d/m/Y')); ?>
 
+
                             </td>
+
 
 
                             <!-- Check In -->
+
                             <td>
+
                                 <?php echo e($attendance->check_in ?? '-'); ?>
 
+
                             </td>
+
 
 
                             <!-- Check Out -->
+
                             <td>
+
                                 <?php echo e($attendance->check_out ?? '-'); ?>
+
 
                             </td>
 
 
+
                             <!-- Status -->
+
                             <td>
 
-                                <span class="status
-                                    <?php echo e($status == 'On Time'
-                                            ? 'green'
-                                            : (
-                                                $status == 'Late'
-                                                ? 'yellow'
-                                                : 'red'
-                                            )); ?>"
-                                >
+                                <span class="status <?php echo e($statusClass); ?>">
+
                                     <?php echo e($status); ?>
+
 
                                 </span>
 
                             </td>
 
 
+
                             <!-- Action -->
+
                             <td>
 
-                                <a
-                                    class="link"
-                                    href="<?php echo e(route(
-                                        'MDEmployeeDetail',
-                                        $attendance->employee->idEmployee
-                                    )); ?>"
-                                >
-                                    View Details
-                                </a>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($attendance->employee): ?>
+
+                                    <a
+                                        class="link"
+                                        href="<?php echo e(route(
+                                            'MDEmployeeDetail',
+                                            [
+                                                'id' => $attendance->employee->idEmployee
+                                            ]
+                                        )); ?>"
+                                    >
+                                        View Details
+                                    </a>
+
+                                <?php else: ?>
+
+                                    -
+
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                             </td>
 
@@ -315,19 +445,26 @@
 
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
 
+
+                        <!-- No Data -->
+
                         <tr>
 
                             <td colspan="6">
 
                                 <div class="empty">
+
                                     No attendance data
+
                                 </div>
 
                             </td>
 
                         </tr>
 
+
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
 
                 </tbody>
 
@@ -335,7 +472,9 @@
 
         </div>
 
+
     </main>
 
 </body>
+
 </html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MdDashboard.blade.php ENDPATH**/ ?>

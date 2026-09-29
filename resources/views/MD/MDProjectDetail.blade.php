@@ -13,14 +13,11 @@
 
 </head>
 
-
 <body>
 
     @include('MD.nav')
 
-
     <main class="main">
-
 
         <!-- TOP BAR -->
 
@@ -34,7 +31,6 @@
 
             </div>
 
-
             <div class="user">
 
                 {{ auth()->user()->Employee_Fname ?? '' }}
@@ -46,6 +42,18 @@
         </div>
 
 
+        <!-- SUCCESS -->
+
+        @if (session('success'))
+
+            <div class="alert">
+
+                {{ session('success') }}
+
+            </div>
+
+        @endif
+
 
         <!-- PAGE TITLE -->
 
@@ -56,17 +64,15 @@
             </h2>
 
             <p>
-                Project details and project information.
+                Project details
             </p>
 
         </div>
 
 
-
-        <!-- PROJECT INFORMATION -->
+        <!-- PROJECT SUMMARY -->
 
         <div class="cards">
-
 
             <div class="card">
 
@@ -78,12 +84,7 @@
                     {{ $project->idProject }}
                 </div>
 
-                <div class="small">
-                    Project identifier
-                </div>
-
             </div>
-
 
 
             <div class="card">
@@ -93,17 +94,10 @@
                 </div>
 
                 <div class="value">
-
                     {{ $project->Status ?? 'In Progress' }}
-
-                </div>
-
-                <div class="small">
-                    Current project status
                 </div>
 
             </div>
-
 
 
             <div class="card">
@@ -120,12 +114,7 @@
 
                 </div>
 
-                <div class="small">
-                    Project responsible
-                </div>
-
             </div>
-
 
 
             <div class="card">
@@ -148,85 +137,331 @@
 
                 </div>
 
-                <div class="small">
-                    Project deadline
-                </div>
-
             </div>
 
-
         </div>
-
 
 
         <!-- PROJECT INFORMATION -->
 
         <div class="form-box">
 
-            <div class="section-title">
-                Project Information
-            </div>
+    <p class="section-title">
+        Project Information
+    </p>
 
+    <div class="form-grid">
 
-            <div class="form-grid">
+        <!-- Project Name -->
+        <div class="form-group">
 
+            <label>
+                PROJECT NAME
+            </label>
 
-                <div class="form-group">
+            <div class="info-value">
 
-                    <label>
-                        Project Name
-                    </label>
-
-                    <input
-                        type="text"
-                        value="{{ $project->Project_name }}"
-                        readonly
-                    >
-
-                </div>
-
-
-
-                <div class="form-group">
-
-                    <label>
-                        Project Type
-                    </label>
-
-                    <input
-                        type="text"
-                        value="{{ $project->type_Project ?? '-' }}"
-                        readonly
-                    >
-
-                </div>
-
-
-
-                <div class="form-group full">
-
-                    <label>
-                        Description
-                    </label>
-
-                    <textarea readonly>{{ $project->Description ?? '-' }}</textarea>
-
-                </div>
-
+                {{ $project->Project_name }}
 
             </div>
 
         </div>
 
 
+        <!-- Project Type -->
+        <div class="form-group">
+
+            <label>
+                PROJECT TYPE
+            </label>
+
+            <div class="info-value">
+
+                {{ $project->type_Project ?? '-' }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Status -->
+        <div class="form-group">
+
+            <label>
+                STATUS
+            </label>
+
+            <div class="info-value">
+
+                {{ $project->Status ?? '-' }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Deadline -->
+        <div class="form-group">
+
+            <label>
+                DEADLINE
+            </label>
+
+            <div class="info-value">
+
+                {{ $project->Deadline ?? '-' }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="form-group full">
+
+            <label>
+                DESCRIPTION
+            </label>
+
+            <div class="info-value">
+
+                {{ $project->Description ?? '-' }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+        <!-- UPDATE PROJECT -->
+
+        <details>
+
+            <summary class="btn">
+                Update Project
+            </summary>
+
+
+            <br>
+
+
+            <div class="form-box" id="edit-project">
+
+    <p class="section-title">
+        Update Project
+    </p>
+
+    <form
+        action="{{ route('MDProjectUpdate', $project->idProject) }}"
+        method="POST"
+    >
+
+        @csrf
+
+        <div class="form-grid">
+
+            <!-- Project Name -->
+            <div class="form-group">
+
+                <label>
+                    PROJECT NAME
+                </label>
+
+                <input
+                    type="text"
+                    name="Project_name"
+                    value="{{ old('Project_name', $project->Project_name) }}"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Project Type -->
+            <div class="form-group">
+
+                <label>
+                    PROJECT TYPE
+                </label>
+
+                <input
+                    type="text"
+                    name="type_Project"
+                    value="{{ old('type_Project', $project->type_Project) }}"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="form-group">
+
+                <label>
+                    STATUS
+                </label>
+
+                <select
+                    name="Status"
+                    class="info-value"
+                >
+
+                    <option
+                        value="In Progress"
+                        {{ old('Status', $project->Status) == 'In Progress' ? 'selected' : '' }}
+                    >
+                        In Progress
+                    </option>
+
+                    <option
+                        value="Review"
+                        {{ old('Status', $project->Status) == 'Review' ? 'selected' : '' }}
+                    >
+                        Review
+                    </option>
+
+                    <option
+                        value="Completed"
+                        {{ old('Status', $project->Status) == 'Completed' ? 'selected' : '' }}
+                    >
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Deadline -->
+            <div class="form-group">
+
+                <label>
+                    DEADLINE
+                </label>
+
+                <input
+                    type="date"
+                    name="Deadline"
+                    value="{{ old('Deadline', $project->Deadline) }}"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Responsible -->
+            <div class="form-group">
+
+                <label>
+                    RESPONSIBLE
+                </label>
+
+                <select
+                    name="ProjectleaderByEmployee"
+                    class="info-value"
+                >
+
+                    @foreach ($employees as $employee)
+
+                        <option
+                            value="{{ $employee->idEmployee }}"
+                            {{ old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee) == $employee->idEmployee ? 'selected' : '' }}
+                        >
+
+                            {{ $employee->Employee_Fname }}
+                            {{ $employee->Employee_Lname }}
+
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+
+            <!-- Main Team -->
+            <div class="form-group">
+
+                <label>
+                    MAIN TEAM
+                </label>
+
+                <select
+                    name="Team_idTeam"
+                    class="info-value"
+                >
+
+                    @foreach ($teams as $team)
+
+                        <option
+                            value="{{ $team->idTeam }}"
+                            {{ old('Team_idTeam', $currentTeam->Team_idTeam ?? '') == $team->idTeam ? 'selected' : '' }}
+                        >
+
+                            {{ $team->TeamName }}
+
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="form-group full">
+
+                <label>
+                    DESCRIPTION
+                </label>
+
+                <textarea
+                    name="Description"
+                    class="info-value"
+                >{{ old('Description', $project->Description) }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- Update Button -->
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Update Project
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+                </form>
+
+            </div>
+
+        </details>
+
 
         <br>
 
 
-
         <!-- TEAMS -->
 
+         <!-- PROJECT TEAMS -->
+
         <div class="table-box">
+
 
             <div style="padding: 17px;">
 
@@ -235,6 +470,7 @@
                 </div>
 
             </div>
+
 
 
             <table>
@@ -290,6 +526,7 @@
 
                         </tr>
 
+
                     @empty
 
                         <tr>
@@ -297,7 +534,9 @@
                             <td colspan="3">
 
                                 <div class="empty">
+
                                     No teams assigned to this project.
+
                                 </div>
 
                             </td>
@@ -318,9 +557,10 @@
 
 
 
-        <!-- TASKS -->
+        <!-- PROJECT TASKS -->
 
         <div class="table-box">
+
 
             <div style="padding: 17px;">
 
@@ -329,6 +569,7 @@
                 </div>
 
             </div>
+
 
 
             <table>
@@ -365,8 +606,11 @@
                         <tr>
 
                             <td>
+
                                 {{ $task->Task_name ?? '-' }}
+
                             </td>
+
 
                             <td>
 
@@ -378,15 +622,22 @@
 
                             </td>
 
-                            <td>
-                                {{ $task->Weight ?? '-' }}
-                            </td>
 
                             <td>
+
+                                {{ $task->Weight ?? '-' }}
+
+                            </td>
+
+
+                            <td>
+
                                 {{ $task->Description ?? '-' }}
+
                             </td>
 
                         </tr>
+
 
                     @empty
 
@@ -395,7 +646,9 @@
                             <td colspan="4">
 
                                 <div class="empty">
+
                                     No tasks found.
+
                                 </div>
 
                             </td>
@@ -409,7 +662,6 @@
             </table>
 
         </div>
-
 
 
         <!-- BACK -->
@@ -427,7 +679,6 @@
 
 
     </main>
-
 
 </body>
 

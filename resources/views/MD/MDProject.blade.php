@@ -22,11 +22,63 @@
         <div class="card"><div class="label">Completed</div><div class="value">{{ $completed }}</div></div>
     </div>
 
-    <form class="toolbar" method="GET">
-        <input type="text" name="search" value="{{ $search }}" placeholder="Search Project Name, Code or Lead...">
-        <select name="status"><option value="">All Status</option><option value="In Progress" @selected($status === 'In Progress')>In Progress</option><option value="Completed" @selected($status === 'Completed')>Completed</option><option value="Review" @selected($status === 'Review')>Review</option></select>
-        <a class="btn" href="{{ route('MDCreateProject') }}">+ Add Project</a>
-    </form>
+    <form
+    action="{{ route('MDProject') }}"
+    method="GET"
+    class="toolbar"
+>
+
+    <input
+        type="text"
+        name="search"
+        value="{{ $search }}"
+        placeholder="Search Project Name, Code or Lead..."
+    >
+
+    <select name="status">
+
+        <option value="">
+            All Status
+        </option>
+
+        <option
+            value="In Progress"
+            {{ $status == 'In Progress' ? 'selected' : '' }}
+        >
+            In Progress
+        </option>
+
+        <option
+            value="Review"
+            {{ $status == 'Review' ? 'selected' : '' }}
+        >
+            Review
+        </option>
+
+        <option
+            value="Completed"
+            {{ $status == 'Completed' ? 'selected' : '' }}
+        >
+            Completed
+        </option>
+
+    </select>
+
+    <button
+        type="submit"
+        class="btn"
+    >
+        Search
+    </button>
+
+    <a
+        href="{{ route('MDCreateProject') }}"
+        class="btn"
+    >
+        + Add Project
+    </a>
+
+</form>
 
     <div class="table-box">
         <table>

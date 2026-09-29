@@ -25,55 +25,150 @@ class MDcontroller extends Controller
     // Dashboard
     // =========================
 
-    public function dashboard()
-    {
-        $departmentId = $this->departmentId();
+   public function dashboard(Request $request)
+{
+    $departmentId = $this->departmentId();
 
-        $totalEmployee = Employee::where(
+    // รับค่าจาก Search
+    $search = $request->input('search');
+    $status = $request->input('status', 'all');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Total Employee
+    |--------------------------------------------------------------------------
+    */
+
+    $totalEmployee = Employee::where(
+        'Primary_Department_id',
+        $departmentId
+    )->count();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Attendance
+    |--------------------------------------------------------------------------
+    */
+
+    $query = Attendance::with('employee')
+        ->whereHas('employee', function ($q) use ($departmentId) {
+            $q->where(
+                'Primary_Department_id',
+                $departmentId
+            );
+        });
+
+
+    // Search
+    if (!empty($search)) {
+
+        $query->whereHas('employee', function ($q) use ($search) {
+
+            $q->where('Employee_Fname', 'like', '%' . $search . '%')
+              ->orWhere('Employee_Lname', 'like', '%' . $search . '%')
+              ->orWhere('idEmployee', 'like', '%' . $search . '%')
+              ->orWhere('email', 'like', '%' . $search . '%');
+
+        });
+
+    }
+
+
+    // Status
+    if ($status === 'on_time') {
+
+        $query->whereNotNull('check_in')
+              ->whereTime('check_in', '<=', '09:00:00');
+
+    } elseif ($status === 'late') {
+
+        $query->whereNotNull('check_in')
+              ->whereTime('check_in', '>', '09:00:00');
+
+    } elseif ($status === 'absent') {
+
+        $query->whereNull('check_in');
+
+    }
+
+
+    $attendances = $query
+        ->orderByDesc('Date')
+        ->orderByDesc('idAttendance')
+        ->take(10)
+        ->get();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | On Time Today
+    |--------------------------------------------------------------------------
+    */
+
+    $onTimeToday = Attendance::whereDate('Date', today())
+        ->whereHas('employee', function ($q) use ($departmentId) {
+            $q->where(
+                'Primary_Department_id',
+                $departmentId
+            );
+        })
+        ->whereNotNull('check_in')
+        ->whereTime('check_in', '<=', '09:00:00')
+        ->count();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Late Today
+    |--------------------------------------------------------------------------
+    */
+
+    $totalLate = Attendance::whereDate('Date', today())
+        ->whereHas('employee', function ($q) use ($departmentId) {
+            $q->where(
+                'Primary_Department_id',
+                $departmentId
+            );
+        })
+        ->whereNotNull('check_in')
+        ->whereTime('check_in', '>', '09:00:00')
+        ->count();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Leave
+    |--------------------------------------------------------------------------
+    */
+
+    $leave = LeaveRequest::whereHas('employee', function ($q) use ($departmentId) {
+        $q->where(
             'Primary_Department_id',
             $departmentId
-        )->count();
-
-        $attendances = Attendance::with('employee')
-            ->whereHas('employee', fn ($q) =>
-                $q->where('Primary_Department_id', $departmentId)
-            )
-            ->orderByDesc('Date')
-            ->orderByDesc('idAttendance')
-            ->take(10)
-            ->get();
-
-        $onTimeToday = Attendance::whereDate('Date', today())
-            ->whereHas('employee', fn ($q) =>
-                $q->where('Primary_Department_id', $departmentId)
-            )
-            ->whereNotNull('check_in')
-            ->whereTime('check_in', '<=', '09:00:00')
-            ->count();
-
-        $totalLate = Attendance::whereDate('Date', today())
-            ->whereHas('employee', fn ($q) =>
-                $q->where('Primary_Department_id', $departmentId)
-            )
-            ->whereNotNull('check_in')
-            ->whereTime('check_in', '>', '09:00:00')
-            ->count();
-
-        $leave = LeaveRequest::whereHas('employee', fn ($q) =>
-            $q->where('Primary_Department_id', $departmentId)
-        )->count();
-
-        return view(
-            'MD.MdDashboard',
-            compact(
-                'totalEmployee',
-                'onTimeToday',
-                'totalLate',
-                'leave',
-                'attendances'
-            )
         );
-    }
+    })->count();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Return Dashboard
+    |--------------------------------------------------------------------------
+    */
+
+    return view(
+        'MD.MdDashboard',
+        compact(
+            'totalEmployee',
+            'onTimeToday',
+            'totalLate',
+            'leave',
+            'attendances',
+            'search',
+            'status'
+        )
+    );
+}
 
     // =========================
     // Employee
@@ -1008,58 +1103,249 @@ public function MDProjectDetail($id)
     ])
     ->where('idProject', $id)
     ->whereHas('projectTeams.team', function ($query) use ($departmentId) {
-        $query->where('Department_idDepartment', $departmentId);
+        $query->where(
+            'Department_idDepartment',
+            $departmentId
+        );
     })
     ->firstOrFail();
 
-    return view('MD.MDProjectDetail', compact('project'));
+
+    // Employee ใน Department เดียวกัน
+    $employees = Employee::where(
+        'Primary_Department_id',
+        $departmentId
+    )
+    ->orderBy('Employee_Fname')
+    ->get();
+
+
+    // Team ใน Department เดียวกัน
+    $teams = Team::where(
+        'Department_idDepartment',
+        $departmentId
+    )
+    ->orderBy('TeamName')
+    ->get();
+
+
+    // Main Team ของ Project
+    $currentTeam = $project->projectTeams
+        ->where(
+            'Responsibility_type',
+            'Main Team'
+        )
+        ->first();
+
+
+    return view(
+        'MD.MDProjectDetail',
+        compact(
+            'project',
+            'employees',
+            'teams',
+            'currentTeam'
+        )
+    );
+}
+public function MDProjectUpdate(
+    Request $request,
+    $id
+) {
+    $departmentId = $this->departmentId();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ตรวจสอบ Project
+    |--------------------------------------------------------------------------
+    */
+
+    $project = Project::where(
+        'idProject',
+        $id
+    )
+    ->whereHas(
+        'projectTeams.team',
+        function ($query) use ($departmentId) {
+
+            $query->where(
+                'Department_idDepartment',
+                $departmentId
+            );
+
+        }
+    )
+    ->firstOrFail();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Validate
+    |--------------------------------------------------------------------------
+    */
+
+    $data = $request->validate([
+
+        'Project_name' =>
+            'required|string|max:255',
+
+        'type_Project' =>
+            'nullable|string|max:255',
+
+        'Status' =>
+            'nullable|string|max:45',
+
+        'Description' =>
+            'nullable|string|max:500',
+
+        'Deadline' =>
+            'nullable|date',
+
+        'ProjectleaderByEmployee' =>
+            'required|exists:Employee,idEmployee',
+
+        'Team_idTeam' =>
+            'required|exists:Team,idTeam',
+
+    ]);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ตรวจสอบ Employee
+    |--------------------------------------------------------------------------
+    */
+
+    Employee::where(
+        'idEmployee',
+        $data['ProjectleaderByEmployee']
+    )
+    ->where(
+        'Primary_Department_id',
+        $departmentId
+    )
+    ->firstOrFail();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ตรวจสอบ Team
+    |--------------------------------------------------------------------------
+    */
+
+    Team::where(
+        'idTeam',
+        $data['Team_idTeam']
+    )
+    ->where(
+        'Department_idDepartment',
+        $departmentId
+    )
+    ->firstOrFail();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Update
+    |--------------------------------------------------------------------------
+    */
+
+    DB::transaction(function () use (
+        $project,
+        $data
+    ) {
+
+        $project->update([
+
+            'Project_name' =>
+                $data['Project_name'],
+
+            'type_Project' =>
+                $data['type_Project'] ?? null,
+
+            'Status' =>
+                $data['Status'] ?? 'In Progress',
+
+            'Description' =>
+                $data['Description'] ?? null,
+
+            'Deadline' =>
+                $data['Deadline'] ?? null,
+
+            'ProjectleaderByEmployee' =>
+                $data['ProjectleaderByEmployee'],
+
+        ]);
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Update Main Team
+        |--------------------------------------------------------------------------
+        */
+
+        $projectTeam = $project->projectTeams()
+            ->where(
+                'Responsibility_type',
+                'Main Team'
+            )
+            ->first();
+
+
+        if ($projectTeam) {
+
+            $projectTeam->update([
+
+                'Team_idTeam' =>
+                    $data['Team_idTeam'],
+
+            ]);
+
+        } else {
+
+            ProjectTeam::create([
+
+                'Project_idProject' =>
+                    $project->idProject,
+
+                'Team_idTeam' =>
+                    $data['Team_idTeam'],
+
+                'Responsibility_type' =>
+                    'Main Team',
+
+                'Start_date' =>
+                    today(),
+
+            ]);
+
+        }
+
+    });
+
+
+    return redirect()
+        ->route(
+            'MDProjectDetail',
+            ['id' => $project->idProject]
+        )
+        ->with(
+            'success',
+            'Project updated successfully.'
+        );
 }
 public function MDEmployeeInfo($id)
 {
     $departmentId = $this->departmentId();
 
-    $employee = Employee::with([
-        'role',
-        'department',
-        'attendances',
-        'leaveRequests'
-    ])
-    ->where('idEmployee', $id)
-    ->where('Primary_Department_id', $departmentId)
-    ->firstOrFail();
-
-
-    $attendances = $employee->attendances
-        ->sortByDesc('Date');
-
-
-    $totalPresent = $attendances
-        ->whereNotNull('check_in')
-        ->count();
-
-
-    $totalLate = $attendances
-        ->whereNotNull('check_in')
-        ->filter(function ($attendance) {
-
-            return $attendance->check_in > '09:00:00';
-
-        })
-        ->count();
-
-
-    $totalLeave = $employee->leaveRequests->count();
-
+    $employee = Employee::where('idEmployee', $id)
+        ->where('Primary_Department_id', $departmentId)
+        ->firstOrFail();
 
     return view(
         'MD.MDEmployeeInfo',
-        compact(
-            'employee',
-            'attendances',
-            'totalPresent',
-            'totalLate',
-            'totalLeave'
-        )
+        compact('employee')
     );
 }
 }

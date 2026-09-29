@@ -13,14 +13,11 @@
 
 </head>
 
-
 <body>
 
     <?php echo $__env->make('MD.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-
     <main class="main">
-
 
         <!-- TOP BAR -->
 
@@ -35,7 +32,6 @@
 
             </div>
 
-
             <div class="user">
 
                 <?php echo e(auth()->user()->Employee_Fname ?? ''); ?>
@@ -49,6 +45,19 @@
         </div>
 
 
+        <!-- SUCCESS -->
+
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success')): ?>
+
+            <div class="alert">
+
+                <?php echo e(session('success')); ?>
+
+
+            </div>
+
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
 
         <!-- PAGE TITLE -->
 
@@ -60,17 +69,15 @@
             </h2>
 
             <p>
-                Project details and project information.
+                Project details
             </p>
 
         </div>
 
 
-
-        <!-- PROJECT INFORMATION -->
+        <!-- PROJECT SUMMARY -->
 
         <div class="cards">
-
 
             <div class="card">
 
@@ -83,12 +90,7 @@
 
                 </div>
 
-                <div class="small">
-                    Project identifier
-                </div>
-
             </div>
-
 
 
             <div class="card">
@@ -98,18 +100,11 @@
                 </div>
 
                 <div class="value">
-
                     <?php echo e($project->Status ?? 'In Progress'); ?>
 
-
-                </div>
-
-                <div class="small">
-                    Current project status
                 </div>
 
             </div>
-
 
 
             <div class="card">
@@ -128,12 +123,7 @@
 
                 </div>
 
-                <div class="small">
-                    Project responsible
-                </div>
-
             </div>
-
 
 
             <div class="card">
@@ -157,70 +147,31 @@
 
                 </div>
 
-                <div class="small">
-                    Project deadline
-                </div>
-
             </div>
 
-
         </div>
-
 
 
         <!-- PROJECT INFORMATION -->
 
         <div class="form-box">
 
-            <div class="section-title">
-                Project Information
-            </div>
+    <p class="section-title">
+        Project Information
+    </p>
 
+    <div class="form-grid">
 
-            <div class="form-grid">
+        <!-- Project Name -->
+        <div class="form-group">
 
+            <label>
+                PROJECT NAME
+            </label>
 
-                <div class="form-group">
+            <div class="info-value">
 
-                    <label>
-                        Project Name
-                    </label>
-
-                    <input
-                        type="text"
-                        value="<?php echo e($project->Project_name); ?>"
-                        readonly
-                    >
-
-                </div>
-
-
-
-                <div class="form-group">
-
-                    <label>
-                        Project Type
-                    </label>
-
-                    <input
-                        type="text"
-                        value="<?php echo e($project->type_Project ?? '-'); ?>"
-                        readonly
-                    >
-
-                </div>
-
-
-
-                <div class="form-group full">
-
-                    <label>
-                        Description
-                    </label>
-
-                    <textarea readonly><?php echo e($project->Description ?? '-'); ?></textarea>
-
-                </div>
+                <?php echo e($project->Project_name); ?>
 
 
             </div>
@@ -228,14 +179,312 @@
         </div>
 
 
+        <!-- Project Type -->
+        <div class="form-group">
+
+            <label>
+                PROJECT TYPE
+            </label>
+
+            <div class="info-value">
+
+                <?php echo e($project->type_Project ?? '-'); ?>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Status -->
+        <div class="form-group">
+
+            <label>
+                STATUS
+            </label>
+
+            <div class="info-value">
+
+                <?php echo e($project->Status ?? '-'); ?>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Deadline -->
+        <div class="form-group">
+
+            <label>
+                DEADLINE
+            </label>
+
+            <div class="info-value">
+
+                <?php echo e($project->Deadline ?? '-'); ?>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="form-group full">
+
+            <label>
+                DESCRIPTION
+            </label>
+
+            <div class="info-value">
+
+                <?php echo e($project->Description ?? '-'); ?>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+        <!-- UPDATE PROJECT -->
+
+        <details>
+
+            <summary class="btn">
+                Update Project
+            </summary>
+
+
+            <br>
+
+
+            <div class="form-box" id="edit-project">
+
+    <p class="section-title">
+        Update Project
+    </p>
+
+    <form
+        action="<?php echo e(route('MDProjectUpdate', $project->idProject)); ?>"
+        method="POST"
+    >
+
+        <?php echo csrf_field(); ?>
+
+        <div class="form-grid">
+
+            <!-- Project Name -->
+            <div class="form-group">
+
+                <label>
+                    PROJECT NAME
+                </label>
+
+                <input
+                    type="text"
+                    name="Project_name"
+                    value="<?php echo e(old('Project_name', $project->Project_name)); ?>"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Project Type -->
+            <div class="form-group">
+
+                <label>
+                    PROJECT TYPE
+                </label>
+
+                <input
+                    type="text"
+                    name="type_Project"
+                    value="<?php echo e(old('type_Project', $project->type_Project)); ?>"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="form-group">
+
+                <label>
+                    STATUS
+                </label>
+
+                <select
+                    name="Status"
+                    class="info-value"
+                >
+
+                    <option
+                        value="In Progress"
+                        <?php echo e(old('Status', $project->Status) == 'In Progress' ? 'selected' : ''); ?>
+
+                    >
+                        In Progress
+                    </option>
+
+                    <option
+                        value="Review"
+                        <?php echo e(old('Status', $project->Status) == 'Review' ? 'selected' : ''); ?>
+
+                    >
+                        Review
+                    </option>
+
+                    <option
+                        value="Completed"
+                        <?php echo e(old('Status', $project->Status) == 'Completed' ? 'selected' : ''); ?>
+
+                    >
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Deadline -->
+            <div class="form-group">
+
+                <label>
+                    DEADLINE
+                </label>
+
+                <input
+                    type="date"
+                    name="Deadline"
+                    value="<?php echo e(old('Deadline', $project->Deadline)); ?>"
+                    class="info-value"
+                >
+
+            </div>
+
+
+            <!-- Responsible -->
+            <div class="form-group">
+
+                <label>
+                    RESPONSIBLE
+                </label>
+
+                <select
+                    name="ProjectleaderByEmployee"
+                    class="info-value"
+                >
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $employees; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $employee): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+
+                        <option
+                            value="<?php echo e($employee->idEmployee); ?>"
+                            <?php echo e(old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee) == $employee->idEmployee ? 'selected' : ''); ?>
+
+                        >
+
+                            <?php echo e($employee->Employee_Fname); ?>
+
+                            <?php echo e($employee->Employee_Lname); ?>
+
+
+                        </option>
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+
+                </select>
+
+            </div>
+
+
+            <!-- Main Team -->
+            <div class="form-group">
+
+                <label>
+                    MAIN TEAM
+                </label>
+
+                <select
+                    name="Team_idTeam"
+                    class="info-value"
+                >
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $teams; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $team): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+
+                        <option
+                            value="<?php echo e($team->idTeam); ?>"
+                            <?php echo e(old('Team_idTeam', $currentTeam->Team_idTeam ?? '') == $team->idTeam ? 'selected' : ''); ?>
+
+                        >
+
+                            <?php echo e($team->TeamName); ?>
+
+
+                        </option>
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+
+                </select>
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="form-group full">
+
+                <label>
+                    DESCRIPTION
+                </label>
+
+                <textarea
+                    name="Description"
+                    class="info-value"
+                ><?php echo e(old('Description', $project->Description)); ?></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- Update Button -->
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Update Project
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+                </form>
+
+            </div>
+
+        </details>
+
 
         <br>
 
 
-
         <!-- TEAMS -->
 
+         <!-- PROJECT TEAMS -->
+
         <div class="table-box">
+
 
             <div style="padding: 17px;">
 
@@ -244,6 +493,7 @@
                 </div>
 
             </div>
+
 
 
             <table>
@@ -303,6 +553,7 @@
 
                         </tr>
 
+
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
 
                         <tr>
@@ -310,7 +561,9 @@
                             <td colspan="3">
 
                                 <div class="empty">
+
                                     No teams assigned to this project.
+
                                 </div>
 
                             </td>
@@ -331,9 +584,10 @@
 
 
 
-        <!-- TASKS -->
+        <!-- PROJECT TASKS -->
 
         <div class="table-box">
+
 
             <div style="padding: 17px;">
 
@@ -342,6 +596,7 @@
                 </div>
 
             </div>
+
 
 
             <table>
@@ -378,9 +633,12 @@
                         <tr>
 
                             <td>
+
                                 <?php echo e($task->Task_name ?? '-'); ?>
 
+
                             </td>
+
 
                             <td>
 
@@ -393,17 +651,24 @@
 
                             </td>
 
+
                             <td>
+
                                 <?php echo e($task->Weight ?? '-'); ?>
+
 
                             </td>
 
+
                             <td>
+
                                 <?php echo e($task->Description ?? '-'); ?>
+
 
                             </td>
 
                         </tr>
+
 
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
 
@@ -412,7 +677,9 @@
                             <td colspan="4">
 
                                 <div class="empty">
+
                                     No tasks found.
+
                                 </div>
 
                             </td>
@@ -426,7 +693,6 @@
             </table>
 
         </div>
-
 
 
         <!-- BACK -->
@@ -444,7 +710,6 @@
 
 
     </main>
-
 
 </body>
 
