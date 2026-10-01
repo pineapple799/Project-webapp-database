@@ -8,10 +8,13 @@ use Illuminate\Notifications\Notifiable;
 class Employee extends Authenticatable
 {
     use Notifiable;
-    
+
     protected $table = 'employees';
+
     protected $primaryKey = 'idEmployee';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     protected $fillable = [

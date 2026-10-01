@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management System</title>
+    <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    @include('Emp.nav')
+
+    <main class="emp-main">
+        <h1>Leave Management System</h1>
+        <p class="subtitle">Manage your leaves and view history</p>
+
+        <div class="leave-grid">
+
+            {{-- Leave Request Form --}}
+            <div class="leave-card">
+                <h2>Leave Request Form</h2>
+                <form action="{{ route('leave.store') }}" method="POST">
+                    @csrf
+                    @php
+                        $leaveTypeLabels = [
+                            'TL1' => 'Sick Leave',
+                            'TL2' => 'Annual Leave',
+                            'TL3' => 'Personal Leave',
+                            'TL4' => 'Maternity Leave',
+                            'TL5' => 'Ordination Leave',
+                        ];
+                    @endphp
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" name="start_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>To Date</label>
+                            <input type="date" name="end_date">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Reason</label>
+                        <textarea name="reason" placeholder="Please specify your reason..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="leave_type">Leave Type</label>
+                        <select name="type_Leave_idtype_Leave" id="leave_type" class="select-button" required>
+                            <option value="" disabled selected>Select leave type</option>
+                            @foreach ($leaveTypes as $type)
+                                <option value="{{ $type->idtype_Leave }}">
+                                    {{ $leaveTypeLabels[$type->idtype_Leave] ?? $type->Type_Leave_Name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+
+            {{-- Leave History --}}
+            <div class="leave-card">
+                <h2>Leave History</h2>
+                <table class="leave-history-table">
+                    <thead>
+                        <tr>
+                            <th>Leave Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($LeaveRequests as $LeaveRequest)
+                        <tr>
+                            <td class="leave-date">
+                                {{ \Carbon\Carbon::parse($LeaveRequest->start_date)->format('d M Y') }}
+                                @if ($LeaveRequest->end_date)
+                                    - {{ \Carbon\Carbon::parse($LeaveRequest->end_date)->format('d M Y') }}
+                                @endif
+                            </td>
+                            <td>{{ $LeaveRequest->reason }}</td>
+                            <td>
+                                @if ($LeaveRequest->Status === 'Approved')
+                                    <span class="leave-status leave-status-approved"><i class="fa-solid fa-circle-check"></i> Approved</span>
+                                @elseif ($LeaveRequest->Status === 'Rejected')
+                                    <span class="leave-status leave-status-rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>
+                                @else
+                                    <span class="leave-status leave-status-pending"><i class="fa-solid fa-circle-exclamation"></i> Pending</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="3" class="text-muted">No leave requests yet.</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

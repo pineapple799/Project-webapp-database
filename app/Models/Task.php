@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\DB;
 
 class Task extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'Task';
     protected $primaryKey = 'idTask';
@@ -17,7 +16,6 @@ class Task extends Model
 
     const CREATED_AT = 'createdAt';
     const UPDATED_AT = 'updatedAt';
-    const DELETED_AT = 'deleteAt';
 
     protected $fillable = [
         'idTask',

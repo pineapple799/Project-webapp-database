@@ -3,17 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+
 use Illuminate\Support\Facades\DB;
 
 class Attendance extends Model
 {
-    use SoftDeletes;
+    
 
     protected $table = 'Attendance';
     protected $primaryKey = 'idAttendance';
     public $incrementing = false;
     protected $keyType = 'string';
+
 
     protected $fillable = [
         'idAttendance',

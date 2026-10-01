@@ -63,9 +63,9 @@ return [
 
     'providers' => [
         'users' => [
-        'driver' => 'eloquent',
-        'model' => App\Models\Employee::class,
-    ],
+            'driver' => 'eloquent',
+            'model' => Employee::class,
+        ],
 
         // 'users' => [
         //     'driver' => 'database',
