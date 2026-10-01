@@ -3,6 +3,7 @@
 use App\Http\Controllers\HRcontroller;
 use App\Http\Controllers\TLcontroller;
 use App\Http\Controllers\Empcontroller;
+use App\Http\Controllers\MDcontroller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -19,13 +20,12 @@ Route::get('/', function () {
     if ($user->idRole === 'R002') {
         return redirect()->route('TLDashboard');
     }
+    if ($user->idRole === 'R003') {
+        return redirect()->route('MdDashboard');
+    }
     if ($user->idRole === 'R004') {
         return redirect()->route('EmpDashboard');
     }
-
-    // if ($user->idRole === 'R03') {
-    //     return redirect()->route('EmpDashboard');
-    // }
 
     abort(403);
     
@@ -42,34 +42,38 @@ Route::middleware(['auth','role:R001'])->group(function () {
     Route::get('/hr/editdashboard', [HRcontroller::class, 'editdashboard'])->name('HrEditDashboard');
     Route::get('/hr/edit/{Employee}', [HRcontroller::class, 'edit'])->name('HrEdit');
     
-
-//---------------------------------------- Update -------------------------------------------------
+    
+    //---------------------------------------- Update -------------------------------------------------
     Route::post('/hr/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('leave.approved');
     Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
     Route::put('/hr/edit/{Employee}', [HRcontroller::class, 'update'])->name('HrUpdate');
-        
-
-
+    
     
     
     });
     
-        
+    
 Route::middleware(['auth','role:R002'])->group(function () {
     Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
-        
+    Route::get('/tl/assigntask', [TLcontroller::class, 'assignTask'])->name('TLAssignTask');        
+    Route::get('/tl/addproject', [TLcontroller::class, 'addProject'])->name('TLAddProject');  
+    
+    
+    Route::post('/tl/addproject/store', [TLcontroller::class, 'store'])->name('TLstore');        
+    
     });
 
 
-Route::middleware(['auth','role:R003'])->group(function () {
+Route::middleware(['auth' , 'role:R003'])->group(function () {
+    Route::get('/md/dashboard', [MDcontroller::class, "dashboard"])->name('MdDashboard');
+    
+    });
+
+Route::middleware(['auth','role:R004'])->group(function () {
     Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
-        
-    });
 
+});
 
-    // Route::middleware(['auth' , 'role:R03'])->group(function () {
-        
-    //     });
         
 
 require __DIR__.'/settings.php';
