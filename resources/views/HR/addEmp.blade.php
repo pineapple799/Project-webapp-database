@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
-    <link rel="stylesheet" href="{{ asset('css/addEmp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
 </head>
 <body>
     @include('HR.nav')
 
     <div class="main-content">
-        <h1 class="header">Add Employee</h1>
+        <div class="header">
+            <h1>Add Employee</h1>
+            <p>Fill in the information below to register a new employee in the system.</p>
+        </div>
+
         <hr>
 
         <div class="form">

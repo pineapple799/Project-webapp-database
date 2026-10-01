@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management</title>
 
-    <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
     <script>
         function toggleFilter() {

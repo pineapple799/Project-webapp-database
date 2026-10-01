@@ -11,12 +11,11 @@
 
 <body>
     <nav>
-        <h1>HR</h1>
+        <h1>TeamLeader</h1>
         <p>Management Suite</p>
         <ul>
             <li><a href="<?php echo e(route('TLDashboard')); ?>">Dashboard</a></li>
-            <li><a href="<?php echo e(route('TLAddProject')); ?>">Add Project</a></li>
-            <li><a href="<?php echo e(route('TLAssignTask')); ?>">Assign Task</a></li>
+            <li><a href="<?php echo e(route('TLmyProject')); ?>">My Projects</a></li>
             <li><a href="#">Edit Project</a></li>
             <li><a href="#">Task</a></li>
             <li><a href="#">Leave</a></li>

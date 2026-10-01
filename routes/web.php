@@ -54,13 +54,12 @@ Route::middleware(['auth','role:R001'])->group(function () {
     
     
 Route::middleware(['auth','role:R002'])->group(function () {
-    Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
-    Route::get('/tl/assigntask', [TLcontroller::class, 'assignTask'])->name('TLAssignTask');        
-    Route::get('/tl/addproject', [TLcontroller::class, 'addProject'])->name('TLAddProject');  
-    
-    
-    Route::post('/tl/addproject/store', [TLcontroller::class, 'store'])->name('TLstore');        
-    
+    Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');            
+    // Route::get('/tl/assignTask', [TLcontroller::class, 'assignTask'])->name('TLassignTask');  
+    Route::get('/tl/addTask/{idProject}', [TLcontroller::class, 'addTask'])->name('TLaddTask');  
+    Route::get('/tl/myproject', [TLcontroller::class, 'myProject'])->name('TLmyProject');  
+    Route::post('/tl/addTask/store', [TLcontroller::class, 'TL_store'])->name('TLstore');        
+    Route::delete('/tl/task/{idTask}', [TLcontroller::class, 'deleteTask'])->name('TLdeleteTask');
     });
 
 

@@ -11,12 +11,11 @@
 
 <body>
     <nav>
-        <h1>HR</h1>
+        <h1>TeamLeader</h1>
         <p>Management Suite</p>
         <ul>
             <li><a href="{{ route('TLDashboard') }}">Dashboard</a></li>
-            <li><a href="{{ route('TLAddProject') }}">Add Project</a></li>
-            <li><a href="{{ route('TLAssignTask') }}">Assign Task</a></li>
+            <li><a href="{{ route('TLmyProject') }}">My Projects</a></li>
             <li><a href="#">Edit Project</a></li>
             <li><a href="#">Task</a></li>
             <li><a href="#">Leave</a></li>

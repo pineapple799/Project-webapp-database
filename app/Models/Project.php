@@ -15,10 +15,6 @@ class Project extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    const CREATED_AT = 'createdAt';
-    const UPDATED_AT = 'updatedAt';
-    const DELETED_AT = 'deleteAt';
-
     protected $fillable = [
         'idProject',
         'Project_name',
@@ -54,8 +50,7 @@ class Project extends Model
         });
     }
 
-    public function tasks()
-    {
+    public function tasks(){
         return $this->hasMany(Task::class, 'idProject', 'idProject');
     }
 
