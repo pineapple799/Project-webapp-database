@@ -13,7 +13,7 @@
             </a>
         </li>
         <li>
-            <a href="<?php echo e(url('/tasks')); ?>" class="<?php echo e(request()->is('tasks') ? 'active' : ''); ?>">
+            <a href="<?php echo e(route('EmpTask')); ?>" class="<?php echo e(request()->is('tasks') ? 'active' : ''); ?>">
                 <i class="fa-solid fa-clipboard-list"></i> Tasks
             </a>
         </li>

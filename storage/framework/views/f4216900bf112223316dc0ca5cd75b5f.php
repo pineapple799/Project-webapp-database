@@ -14,7 +14,7 @@
     <main class="emp-main">
 
     <div class="dashboard-header">
-        <h1>Dashboard</h1>
+        <h1 class="">Attendance Dashboard</h1>
         <p>Attendance Overview, Assigned Tasks, And Leave History</p>
     </div>
 

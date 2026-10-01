@@ -13,7 +13,7 @@
             </a>
         </li>
         <li>
-            <a href="{{ url('/tasks') }}" class="{{ request()->is('tasks') ? 'active' : '' }}">
+            <a href="{{ route('EmpTask') }}" class="{{ request()->is('tasks') ? 'active' : '' }}">
                 <i class="fa-solid fa-clipboard-list"></i> Tasks
             </a>
         </li>

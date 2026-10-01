@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LeaveSystemController;
 use App\Http\Controllers\AttendanceEmpController;
+use App\Http\Controllers\TaskEmployeeController;
 
 Route::get('/', function () {
     if (!Auth::check()) {
@@ -71,6 +72,7 @@ Route::middleware(['auth','role:R001'])->group(function () {
         Route::get('/emp/leave', [LeaveSystemController::class, 'index'])->name('LeaveSystem');
         Route::post('/emp/leave', [LeaveSystemController::class, 'store'])->name('leave.store');
         Route::get('/emp/Attendance', [AttendanceEmpController::class, 'index'])->name('EmpAttendance');
+        Route::get('/emp/Task', [TaskEmployeeController::class, 'index'])->name('EmpTask');
     });
 
 
