@@ -141,18 +141,18 @@ class Employee extends Authenticatable
     // งานที่ถูกมอบหมาย 
     public function tasks()
     {
-        return $this->belongsToMany(
-            Task::class,
-            'TaskAssignment',
-            'Employee_idEmployee',
-            'Task_idTask'
-        )->withPivot(['idTaskAssignment']);
+        return $this->belongsToMany(Task::class,'TaskAssignment','Employee_idEmployee','Task_idTask')->withPivot(['idTaskAssignment']);
     }
 
     // บันทึกเวลาเข้า-ออกงาน
     public function attendances()
     {
         return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
+    }
+
+    public function taskassignment()
+    {
+        return $this->hasMany(TaskAssignment::class, 'Employee_idEmployee', 'idEmployee');
     }
 
 }

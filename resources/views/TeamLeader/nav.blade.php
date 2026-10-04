@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nav Bar</title>
-    <link rel="stylesheet" href="{{ asset('css/nav.css')  }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/nav.css')  }}">
 </head>
 
 <body>
@@ -16,7 +16,7 @@
         <ul>
             <li><a href="{{ route('TLDashboard') }}">Dashboard</a></li>
             <li><a href="{{ route('TLmyProject') }}">My Projects</a></li>
-            <li><a href="#">Edit Project</a></li>
+            <li><a href="{{ route('TLassignTask') }}">Assign Task</a></li>
             <li><a href="#">Task</a></li>
             <li><a href="#">Leave</a></li>
         </ul>

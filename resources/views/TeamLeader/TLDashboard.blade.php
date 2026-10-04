@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
     <title>Team Leader Dashboard</title>
 </head>
@@ -16,6 +16,18 @@
             <h1>Team Leader Dashboard</h1>
             <h2>Attendance Overview</h2>
         </header>
+        
+        @if (session("success"))    
+            <div class="flash-success">
+                {{session("success")}}
+            </div>
+        @elseif (session("error"))
+            <div class="flash-error">
+                {{session("error")}}
+            </div>
+        @endif
+
+
         <section class="stats-container">
             <div class="stat-card">
                 <div class="stat-info">
@@ -119,7 +131,7 @@
                     </div>
 
                     <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width:{{ $project->progress }}%;"
+                        <div class="progress-bar" role="progressbar" style="width:{{ $project->progress }};"
                             aria-valuenow="{{ $project->progress }}" aria-valuemin="0" aria-valuemax="100">
                             {{ $project->progress }}%
                         </div>

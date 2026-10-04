@@ -12,7 +12,9 @@
 body {
     display: flex;
     min-height: 100vh;
+
     background-color: #f3f2ff;
+    color: #0f172a;
 }
 
 button,
@@ -20,6 +22,10 @@ input,
 select,
 textarea {
     font-family: inherit;
+}
+
+a {
+    color: inherit;
 }
 
 
@@ -30,6 +36,7 @@ textarea {
 .main-content {
     flex: 1;
     min-width: 0;
+
     padding: 40px 60px;
 }
 
@@ -43,35 +50,42 @@ textarea {
 }
 
 .header-section h1 {
+    margin-bottom: 8px;
+
     font-size: 48px;
     font-weight: 700;
+
     color: #153594;
-    margin-bottom: 8px;
 }
 
 .header-section p {
-    font-size: 18px;
-    color: #64748b;
     margin-bottom: 40px;
+
+    font-size: 18px;
+
+    color: #64748b;
 }
 
 
 /* =========================================================
    SIMPLE HEADER
-   สำหรับ Add Employee / Edit Employee
+   Add Employee / Edit Employee
 ========================================================= */
 
 .header {
-    color: #0f172a;
+    margin-bottom: 12px;
+
     font-size: 36px;
     font-weight: 700;
-    margin-bottom: 12px;
+
+    color: #0f172a;
 }
 
 .main-content > hr {
+    margin-bottom: 30px;
+
     border: none;
     border-top: 1px solid #dbe1ea;
-    margin-bottom: 30px;
 }
 
 
@@ -97,42 +111,39 @@ textarea {
 ========================================================= */
 
 .stat-card {
-    background: #ffffff;
-
-    border: 1.5px solid #cbd5e1;
-
-    border-radius: 16px;
-
-    padding: 24px 20px;
-
     min-height: 130px;
 
     display: flex;
-
     align-items: center;
 
     gap: 16px;
+
+    padding: 24px 20px;
+
+    background: #ffffff;
+
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
 }
 
 
 /* =========================================================
-   ICON
+   STAT ICON
 ========================================================= */
 
 .icon-bg {
     width: 54px;
     height: 54px;
 
-    border-radius: 50%;
+    flex-shrink: 0;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
-    font-size: 20px;
+    border-radius: 50%;
 
-    flex-shrink: 0;
+    font-size: 20px;
 }
 
 .bg-blue {
@@ -166,18 +177,16 @@ textarea {
 }
 
 .stat-title {
+    margin-bottom: 4px;
+
     font-size: 13px;
-
-    color: #64748b;
-
     font-weight: 500;
 
-    margin-bottom: 4px;
+    color: #64748b;
 }
 
 .stat-value {
     font-size: 28px;
-
     font-weight: 700;
 
     color: #0f172a;
@@ -189,39 +198,34 @@ textarea {
 ========================================================= */
 
 .filter-card {
-    background: #ffffff;
-
-    border: 1px solid #e2e8f0;
-
-    border-radius: 16px;
-
-    padding: 16px 20px;
-
-    margin-top: 24px;
-
     display: flex;
+    align-items: center;
 
     gap: 16px;
 
-    align-items: center;
+    margin-top: 24px;
+    padding: 16px 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
 }
 
 .search-box {
     flex: 2;
 
     display: flex;
-
     align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 16px;
 
     background: #f8fafc;
 
     border: 1px solid #e2e8f0;
-
     border-radius: 10px;
-
-    padding: 10px 16px;
-
-    gap: 10px;
 
     color: #94a3b8;
 }
@@ -230,30 +234,28 @@ textarea {
     width: 100%;
 
     border: none;
+    outline: none;
 
     background: transparent;
 
-    outline: none;
+    color: #1e293b;
 
     font-size: 14px;
-
-    color: #1e293b;
 }
 
 .filter-select {
     flex: 1;
 
+    padding: 10px 16px;
+
     background: #ffffff;
 
     border: 1px solid #cbd5e1;
-
     border-radius: 10px;
 
-    padding: 10px 16px;
+    color: #475569;
 
     font-size: 14px;
-
-    color: #475569;
 
     outline: none;
 
@@ -268,28 +270,24 @@ textarea {
 .filter-box {
     display: none;
 
-    background: #ffffff;
-
+    margin-top: 10px;
     padding: 15px;
 
+    background: #ffffff;
+
     border: 1px solid #ddd;
-
     border-radius: 8px;
-
-    margin-top: 10px;
 }
 
 .filter-box form {
     display: flex;
-
-    align-items: end;
+    align-items: flex-end;
 
     gap: 15px;
 }
 
 .filter-item {
     display: flex;
-
     flex-direction: column;
 }
 
@@ -297,40 +295,37 @@ textarea {
     margin-bottom: 5px;
 
     font-size: 14px;
-
     color: #334155;
 }
 
 .filter-item select {
     padding: 8px 12px;
 
-    border: 1px solid #ccc;
-
-    border-radius: 6px;
-
     background-color: #ffffff;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
 }
 
 .apply-filter {
     padding: 8px 15px;
 
     border: none;
-
     border-radius: 6px;
-
-    cursor: pointer;
 
     background-color: #4055bd;
 
     color: #ffffff;
+
+    cursor: pointer;
 }
 
 .reset-filter {
     padding: 8px 15px;
 
-    text-decoration: none;
-
     color: #475569;
+
+    text-decoration: none;
 }
 
 
@@ -341,15 +336,14 @@ textarea {
 .table-card {
     width: 100%;
 
-    background: #ffffff;
-
-    border: 1px solid #e2e8f0;
-
-    border-radius: 16px;
-
     margin-top: 20px;
 
     overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
 }
 
 
@@ -359,9 +353,7 @@ textarea {
 
 .table-header {
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
 
     padding: 18px 24px;
@@ -371,32 +363,29 @@ textarea {
 
 .table-header h2 {
     font-size: 20px;
+    font-weight: 600;
 
     color: #0f172a;
-
-    font-weight: 600;
 }
 
 .filter-btn {
     display: flex;
-
     align-items: center;
 
     gap: 7px;
 
     padding: 8px 14px;
 
-    border: 1px solid #cbd5e1;
-
     background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
 
     color: #475569;
 
-    border-radius: 7px;
+    font-size: 13px;
 
     cursor: pointer;
-
-    font-size: 13px;
 }
 
 
@@ -406,7 +395,6 @@ textarea {
 
 .attendance-table {
     width: 100%;
-
     min-width: 750px;
 
     border-collapse: collapse;
@@ -433,11 +421,11 @@ textarea {
 .attendance-table td {
     padding: 16px 24px;
 
+    color: #475569;
+
     border-top: 1px solid #f1f5f9;
 
     vertical-align: middle;
-
-    color: #475569;
 }
 
 
@@ -447,7 +435,6 @@ textarea {
 
 .emp-profile {
     display: flex;
-
     align-items: center;
 
     gap: 12px;
@@ -457,38 +444,35 @@ textarea {
     color: #0f172a;
 }
 
-.avatar-img {
-    width: 40px;
-    height: 40px;
-
-    border-radius: 50%;
-
-    object-fit: cover;
-}
-
+.avatar-img,
 .avatar-initials {
     width: 40px;
     height: 40px;
 
+    flex-shrink: 0;
+
     border-radius: 50%;
+}
+
+.avatar-img {
+    object-fit: cover;
+}
+
+.avatar-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     background-color: #334155;
 
     color: #ffffff;
 
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-weight: 600;
-
     font-size: 14px;
+    font-weight: 600;
 }
 
 .emp-name {
     font-weight: 700;
-
     color: #0f172a;
 }
 
@@ -498,7 +482,6 @@ textarea {
 
 .time-text {
     color: #0f172a;
-
     font-weight: 600;
 }
 
@@ -508,32 +491,28 @@ textarea {
 ========================================================= */
 
 .status-badge {
+    display: inline-block;
+
     padding: 4px 12px;
 
     border-radius: 20px;
 
     font-size: 12px;
-
     font-weight: 600;
-
-    display: inline-block;
 }
 
 .status-ontime {
     background-color: #bfdbfe;
-
     color: #1d4ed8;
 }
 
 .status-late {
     background-color: #fee2e2;
-
     color: #dc2626;
 }
 
 .status-leave {
     background-color: #e0e7ff;
-
     color: #4338ca;
 }
 
@@ -552,12 +531,11 @@ textarea {
 
 
 /* =========================================================
-   BUTTONS IN TABLE
+   MANAGEMENT BUTTONS
 ========================================================= */
 
 .management-buttons {
     display: flex;
-
     align-items: center;
 
     gap: 8px;
@@ -565,14 +543,12 @@ textarea {
 
 .btn-approved,
 .btn-reject {
-    border: none;
-
-    border-radius: 6px;
-
     padding: 7px 12px;
 
-    font-size: 12px;
+    border: none;
+    border-radius: 6px;
 
+    font-size: 12px;
     font-weight: 600;
 
     cursor: pointer;
@@ -580,13 +556,11 @@ textarea {
 
 .btn-approved {
     background-color: #dcfce7;
-
     color: #15803d;
 }
 
 .btn-reject {
     background-color: #fee2e2;
-
     color: #dc2626;
 }
 
@@ -597,9 +571,7 @@ textarea {
 
 .pagination-container {
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
 
     margin-top: 20px;
@@ -611,33 +583,31 @@ textarea {
 
 .pagination-buttons {
     display: flex;
+    align-items: center;
 
     gap: 6px;
-
-    align-items: center;
 }
 
 .page-btn {
     min-width: 36px;
-
     height: 36px;
 
-    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
 
     background: #ffffff;
 
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
 
     color: #475569;
 
-    cursor: pointer;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
     font-weight: 500;
+
+    cursor: pointer;
 }
 
 .page-btn.active {
@@ -696,21 +666,19 @@ textarea {
 
 /* =========================================================
    FORM CONTAINER
-   สำหรับ Add Employee / Edit Employee
+   Add Employee
 ========================================================= */
 
 .form {
     width: 100%;
-
     max-width: 900px;
+
+    padding: 32px;
 
     background-color: #ffffff;
 
     border: 1px solid #cbd5e1;
-
     border-radius: 12px;
-
-    padding: 32px;
 }
 
 .form form {
@@ -723,15 +691,13 @@ textarea {
 ========================================================= */
 
 .form form h2 {
-    font-size: 20px;
+    margin-top: 28px;
+    margin-bottom: 20px;
 
+    font-size: 20px;
     font-weight: 600;
 
     color: #102865;
-
-    margin-bottom: 20px;
-
-    margin-top: 28px;
 }
 
 .form form h2:first-of-type {
@@ -743,10 +709,6 @@ textarea {
    FORM GROUP
 ========================================================= */
 
-/*
-   รองรับ div ที่ไม่มี class ใน Blade ปัจจุบัน
-*/
-
 .form form > div {
     margin-bottom: 18px;
 }
@@ -757,7 +719,6 @@ textarea {
     margin-bottom: 7px;
 
     font-size: 13px;
-
     font-weight: 600;
 
     color: #334155;
@@ -775,16 +736,14 @@ textarea {
 .form form select,
 .form form textarea {
     width: 100%;
-
     min-height: 40px;
 
     padding: 9px 12px;
 
-    border: 1px solid #cbd5e1;
-
-    border-radius: 7px;
-
     background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
 
     color: #334155;
 
@@ -806,7 +765,6 @@ textarea {
 
 .form form input[type="radio"] {
     width: auto;
-
     min-height: auto;
 
     margin-right: 5px;
@@ -826,16 +784,14 @@ textarea {
 
     padding: 10px 18px;
 
-    border: none;
-
-    border-radius: 7px;
-
     background-color: #4055bd;
+
+    border: none;
+    border-radius: 7px;
 
     color: #ffffff;
 
     font-size: 13px;
-
     font-weight: 600;
 
     cursor: pointer;
@@ -847,15 +803,13 @@ textarea {
 ========================================================= */
 
 .error-box {
-    padding: 12px 15px;
-
     margin-bottom: 20px;
-
-    border-radius: 7px;
+    padding: 12px 15px;
 
     background-color: #fee2e2;
 
     border: 1px solid #fecaca;
+    border-radius: 7px;
 
     color: #b91c1c;
 
@@ -868,9 +822,8 @@ textarea {
 ========================================================= */
 
 .alert {
-    padding: 12px 15px;
-
     margin-bottom: 20px;
+    padding: 12px 15px;
 
     border-radius: 7px;
 
@@ -887,67 +840,84 @@ textarea {
 
 
 /* =========================================================
-   EDIT EMPLOYEE PAGE
+   EDIT EMPLOYEE
 ========================================================= */
 
-.main-content > form {
+.edit-section {
     width: 100%;
+    max-width: 1000px;
 
-    max-width: 900px;
+    margin-bottom: 24px;
+    padding: 28px;
 
     background-color: #ffffff;
 
     border: 1px solid #cbd5e1;
-
     border-radius: 12px;
-
-    padding: 28px;
-
-    margin-bottom: 30px;
 }
 
-.main-content > h2 {
-    color: #102865;
+.edit-section-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
 
-    font-size: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
 
+.edit-section-header h2 {
+    margin-bottom: 6px;
+
+    font-size: 21px;
     font-weight: 600;
 
-    margin-bottom: 18px;
+    color: #102865;
 }
 
-.main-content > form > div {
-    margin-bottom: 18px;
-}
-
-.main-content > form label {
-    display: block;
-
+.edit-section-header p {
     font-size: 13px;
 
+    color: #64748b;
+}
+
+.edit-form {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.edit-form .form-group {
+    margin-bottom: 20px;
+}
+
+.edit-form .form-group > label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
     font-weight: 600;
 
     color: #334155;
-
-    margin-bottom: 7px;
 }
 
-.main-content > form input[type="text"],
-.main-content > form input[type="email"],
-.main-content > form input[type="password"],
-.main-content > form select,
-.main-content > form textarea {
+.edit-form input[type="text"],
+.edit-form input[type="email"],
+.edit-form select,
+.edit-form textarea {
     width: 100%;
-
     min-height: 40px;
 
     padding: 9px 12px;
 
-    border: 1px solid #cbd5e1;
-
-    border-radius: 7px;
-
     background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
 
     color: #334155;
 
@@ -956,35 +926,71 @@ textarea {
     outline: none;
 }
 
-.main-content > form textarea {
+.edit-form textarea {
     min-height: 100px;
 
     resize: vertical;
 }
 
-.main-content > form input[type="radio"] {
+
+/* =========================================================
+   GENDER
+========================================================= */
+
+.gender-group {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 40px;
+}
+
+.radio-label {
+    display: flex !important;
+    align-items: center;
+
+    gap: 6px;
+
+    margin: 0 !important;
+
+    color: #475569 !important;
+
+    font-size: 13px !important;
+    font-weight: 400 !important;
+}
+
+.radio-label input {
     width: auto;
 
     min-height: auto;
-
-    margin-right: 5px;
 }
 
-.main-content > form input[type="submit"] {
+
+/* =========================================================
+   FORM ACTION
+========================================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 10px;
+}
+
+.btn-primary {
     min-width: 120px;
 
     padding: 10px 18px;
 
-    border: none;
-
-    border-radius: 7px;
-
     background-color: #4055bd;
+
+    border: none;
+    border-radius: 7px;
 
     color: #ffffff;
 
     font-size: 13px;
-
     font-weight: 600;
 
     cursor: pointer;
@@ -996,15 +1002,13 @@ textarea {
 ========================================================= */
 
 dialog {
-    border: none;
-
-    border-radius: 10px;
+    width: 320px;
+    max-width: calc(100% - 30px);
 
     padding: 20px;
 
-    width: 320px;
-
-    max-width: calc(100% - 30px);
+    border: none;
+    border-radius: 10px;
 }
 
 dialog::backdrop {
@@ -1014,10 +1018,10 @@ dialog::backdrop {
 dialog textarea {
     width: 100%;
 
+    margin-top: 10px;
     padding: 9px 10px;
 
     border: 1px solid #cbd5e1;
-
     border-radius: 7px;
 
     resize: vertical;
@@ -1025,285 +1029,4 @@ dialog textarea {
     outline: none;
 
     font-size: 13px;
-
-    margin-top: 10px;
 }
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 1100px) {
-
-    .main-content {
-        padding: 30px;
-    }
-
-    .stats-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .stat-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .filter-card {
-        flex-wrap: wrap;
-    }
-
-    .search-box {
-        min-width: 100%;
-    }
-
-    .form {
-        max-width: 100%;
-    }
-}
-
-
-@media (max-width: 700px) {
-
-    .main-content {
-        padding: 24px 18px;
-    }
-
-    .header-section h1 {
-        font-size: 34px;
-    }
-
-    .header-section p {
-        font-size: 14px;
-
-        margin-bottom: 25px;
-    }
-
-    .stats-container {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-container {
-        grid-template-columns: 1fr;
-    }
-
-    .filter-card {
-        flex-direction: column;
-
-        align-items: stretch;
-    }
-
-    .search-box,
-    .filter-select {
-        width: 100%;
-    }
-
-    .table-card {
-        overflow-x: auto;
-    }
-
-    .table-header {
-        padding: 15px 18px;
-    }
-
-    .pagination-container {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 12px;
-    }
-
-    .form {
-        padding: 20px;
-    }
-
-    .main-content > form {
-        padding: 20px;
-    }
-
-    .management-buttons {
-        flex-direction: column;
-
-        align-items: flex-start;
-    }
-}
-
-
-@media (max-width: 450px) {
-
-    .main-content {
-        padding: 18px 14px;
-    }
-
-    .header-section h1 {
-        font-size: 28px;
-    }
-
-    .header {
-        font-size: 30px;
-    }
-
-    .stat-card {
-        padding: 18px;
-    }
-
-    .form {
-        padding: 16px;
-    }
-
-    .main-content > form {
-        padding: 16px;
-    }
-
-    .table-header {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 12px;
-    }
-
-    .filter-btn {
-        width: 100%;
-
-        justify-content: center;
-    }
-
-    /* =========================================================
-   EDIT EMPLOYEE
-========================================================= */
-
-.edit-section {
-    width: 100%;
-    max-width: 1000px;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 24px;
-}
-
-.edit-section-header {
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.edit-section-header h2 {
-    font-size: 21px;
-    font-weight: 600;
-    color: #102865;
-    margin-bottom: 6px;
-}
-
-.edit-section-header p {
-    font-size: 13px;
-    color: #64748b;
-}
-
-.edit-form {
-    width: 100%;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.edit-form .form-group {
-    margin-bottom: 20px;
-}
-
-.edit-form .form-group > label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 7px;
-}
-
-.edit-form input[type="text"],
-.edit-form input[type="email"],
-.edit-form select,
-.edit-form textarea {
-    width: 100%;
-    min-height: 40px;
-    padding: 9px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    background-color: #ffffff;
-    color: #334155;
-    font-size: 13px;
-    outline: none;
-}
-
-.edit-form textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-.gender-group {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    min-height: 40px;
-}
-
-.radio-label {
-    display: flex !important;
-    align-items: center;
-    gap: 6px;
-    margin: 0 !important;
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    color: #475569 !important;
-}
-
-.radio-label input {
-    width: auto;
-    min-height: auto;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 10px;
-}
-
-.btn-primary {
-    min-width: 120px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 7px;
-    background-color: #4055bd;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-@media (max-width: 700px) {
-    .edit-section {
-        padding: 20px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .gender-group {
-        gap: 15px;
-    }
-
-    .form-actions {
-        justify-content: stretch;
-    }
-
-    .btn-primary {
-        width: 100%;
-    }
-}
-}
-

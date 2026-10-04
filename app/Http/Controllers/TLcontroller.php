@@ -8,6 +8,7 @@ use App\Models\Member;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\LeaveRequest;
+use App\Models\TaskAssignment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -15,11 +16,14 @@ use Illuminate\Support\Facades\DB;
 class TLcontroller extends Controller
 {
     //
-    public function addTask($idProject){
-        return view('TeamLeader.TLaddTask', compact('idProject'));
+    public function addTask($idProject)
+    {
+        $Tasks = Task::where('idProject', $idProject)->orderBy('Weight', 'DESC')->get();
+        return view('TeamLeader.TLaddTask', compact('idProject', 'Tasks'));
     }
 
-    public function deleteTask($idTask){
+    public function deleteTask($idTask)
+    {
         try {
             $task = Task::findOrFail($idTask);
             $task->delete();
@@ -29,37 +33,70 @@ class TLcontroller extends Controller
         }
     }
 
-    public function assignTask(){
-        return view('TeamLeader.TLassignTask');
+    public function assignTask()
+    {
+        $user = Auth::user();
+        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->get();
+        ;
+        return view('TeamLeader.TLassignTask', compact('Projects'));
     }
 
-    public function myProject(){
+    public function assignToEmp($idProject)
+    {
+        $Tasks = Task::where('idProject', $idProject)->orderBy('Weight', 'DESC')->get();
+        // $Task_count = $Tasks->count();
+        $Project = Project::findOrFail($idProject);
+
+        $Team = Team::where('Employee_idLeader', $Project->responsible_idEmployee)->firstOrFail();
+        $Members = Member::where('Team_idTeam', $Team->idTeam)->with('Employee')->get();
+
+        foreach ($Members as $Member) {
+            $EmployeeId = $Member->Employee->idEmployee;
+            $Assignments = TaskAssignment::where('Employee_idEmployee',$EmployeeId)->with('Task')->get();
+            $Member->task_count = $Assignments->count();
+            
+            $workload = 0;
+            foreach ($Assignments as $Assignment) {
+                $workload += $Assignment->Task->Weight ?? 0;
+            }
+            $Member->workload = $workload;
+        }
+        return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members'));
+    }
+
+
+
+    
+    public function myProject()
+    {
         $user = Auth::user();
-        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->get();;
-        $In_progress_count = 0 ; 
-        $Pending_count = 0 ;
-        $Completed_count = 0 ; 
+        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->get();
+        ;
+        $In_progress_count = 0;
+        $Pending_count = 0;
+        $Completed_count = 0;
 
         foreach ($Projects as $Project) {
-            if($Project -> status == "Pending") {
-                $Pending_count += 1 ; 
-            }
-            
-            if($Project -> status == "In Progress") {
-                $In_progress_count += 1 ; 
+            if ($Project->status == "Pending") {
+                $Pending_count += 1;
             }
 
-            if($Project -> status == "Completed") {
-                $Completed_count += 1 ; 
+            if ($Project->status == "In Progress") {
+                $In_progress_count += 1;
             }
 
+            if ($Project->status == "Completed") {
+                $Completed_count += 1;
             }
-            
-            return view('TeamLeader.TLmyProject', compact('Projects' , 'In_progress_count' , 'Completed_count' , 'Pending_count'));
+
         }
-            
 
-    public function TL_store(Request $request){
+        return view('TeamLeader.TLmyProject', compact('Projects', 'In_progress_count', 'Completed_count', 'Pending_count'));
+    }
+
+
+    public function TL_store(Request $request)
+    {
         try {
             $validated = $request->validate([
                 'tasks' => 'required|array|min:1',
@@ -94,13 +131,53 @@ class TLcontroller extends Controller
             }
 
             DB::commit();
-            return redirect()->route('TLDashboard')->with('success', 'Create Project Success');
+            return redirect()->route('TLmyProject')->with('success', 'Create Project Success');
 
         } catch (\Throwable $e) {
             DB::rollBack();
             return redirect()->back()->withInput()->with('error', 'Something Error: ' . $e->getMessage());
         }
     }
+
+
+    public function assign_store(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'task_id' => 'required',
+                'employees' => 'required|array',
+                'employees.*' => 'exists:Employee,idEmployee',
+            ]);
+
+            DB::beginTransaction();
+
+            foreach ($validated['employees'] as $employee) {
+                $TaskAssignment = new TaskAssignMent;
+
+                $lastNumber_T = TaskAssignMent::selectRaw("MAX(CAST(SUBSTR(idTaskAssignment, 3) AS INTEGER)) as max_number")->value('max_number');
+                $number_T = ($lastNumber_T ?? 0) + 1;
+                $TaskAssignment->idTaskAssignment = 'TA' . str_pad($number_T, 4, '0', STR_PAD_LEFT);
+                $TaskAssignment->Task_idTask = $validated['task_id'];
+                $TaskAssignment->Employee_idEmployee = $employee;
+
+                $TaskAssignment->save();
+
+            }
+
+            Task::where('idTask', $validated['task_id'])->update(['Status' => 'In Progress']);
+            DB::commit();
+            return redirect()->route('TLassignTask')->with('success', 'AssignTask Success');
+
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return redirect()->back()->withInput()->with('error', 'Something Error: ' . $e->getMessage());
+        }
+    }
+
+
+
+
+
 
     public function dashboard()
     {
@@ -141,10 +218,11 @@ class TLcontroller extends Controller
             $project->progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2) : 0;
             $totalTasks += $total;
             $completedTasks += $completed;
-        }
 
-        if ($project->progress == 100) {
-            Project::where('idProject', $project->idProject)->update(['status' => 'Completed']);
+            if ($project->progress == 100) {
+                Project::where('idProject', $project->idProject)->update(['status' => 'Completed']);
+            }
+
         }
         $pendingTasks = $totalTasks - $completedTasks;
         return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects'));

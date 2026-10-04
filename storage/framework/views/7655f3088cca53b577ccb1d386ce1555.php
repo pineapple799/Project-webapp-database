@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
     <link rel="stylesheet" href="<?php echo e(asset('css/TL.css')); ?>">
     <title>Team Leader Dashboard</title>
 </head>
@@ -16,6 +16,20 @@
             <h1>Team Leader Dashboard</h1>
             <h2>Attendance Overview</h2>
         </header>
+        
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session("success")): ?>    
+            <div class="flash-success">
+                <?php echo e(session("success")); ?>
+
+            </div>
+        <?php elseif(session("error")): ?>
+            <div class="flash-error">
+                <?php echo e(session("error")); ?>
+
+            </div>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+
         <section class="stats-container">
             <div class="stat-card">
                 <div class="stat-info">
@@ -127,7 +141,7 @@
                     </div>
 
                     <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width:<?php echo e($project->progress); ?>%;"
+                        <div class="progress-bar" role="progressbar" style="width:<?php echo e($project->progress); ?>;"
                             aria-valuenow="<?php echo e($project->progress); ?>" aria-valuemin="0" aria-valuemax="100">
                             <?php echo e($project->progress); ?>%
                         </div>

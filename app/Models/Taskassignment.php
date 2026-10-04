@@ -11,7 +11,7 @@ class TaskAssignment extends Model
     protected $primaryKey = 'idTaskAssignment';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
         'idTaskAssignment',

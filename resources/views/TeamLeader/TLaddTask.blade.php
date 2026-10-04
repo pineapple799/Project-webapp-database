@@ -142,6 +142,34 @@
 
             <span class="task-count" id="taskCount">1 Task</span>
         </div>
+        
+        <div class="table-card">
+            <table class="attendance-table">
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Weight</th>
+                </tr>    
+
+                @forelse($Tasks as $Task)
+                <tr>
+                    <td>{{ $Task->NameTask }}</td>
+                    <td>{{ $Task->Status}}</td>
+                    <td>{{ $Task->created_at }}</td>
+                    <td>{{ $Task->Weight }}%</td>
+                </tr>        
+                @empty
+                <td>
+                    <td colspan="2">
+                        <p>Empty</p>
+                    </td>
+                </td>
+                @endforelse
+            </table>
+    </div>
+    
+
 
         <form method="POST" action="{{ route('TLstore') }}">
             @csrf
