@@ -5,6 +5,7 @@ use App\Http\Controllers\EmployeeAttendanceController;
 use App\Http\Controllers\EmployeeEmployeeLeaveHistoryController;
 use App\Http\Controllers\Empcontroller;
 use App\Http\Controllers\HRcontroller;
+
 use App\Http\Controllers\HrDashboardController;
 use App\Http\Controllers\HrEmployeeLeaveHistoryController;
 use App\Http\Controllers\HrProfileOverviewEmployeeController;
@@ -12,8 +13,13 @@ use App\Http\Controllers\LeaveSystemController;
 use App\Http\Controllers\MDcontroller;
 use App\Http\Controllers\TaskEmployeeController;
 use App\Http\Controllers\TLcontroller;
+=======
+use App\Http\Controllers\TLcontroller;
+use App\Http\Controllers\Empcontroller;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     if (!Auth::check()) {
@@ -35,7 +41,8 @@ Route::get('/', function () {
     }
 
     abort(403);
-})->name('home');
+
+    })->name('home');
 
 
 // ---------------------------------- HR (R001) ----------------------------------
@@ -53,10 +60,7 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
     Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
     Route::put('/hr/edit/{Employee}', [HRcontroller::class, 'update'])->name('HrUpdate');
 
-
-    Route::get('/HrEmployeeLeaveHistory', [HrEmployeeLeaveHistoryController::class, 'index'])
-        ->name('HrEmployeeLeaveHistory');
-    
+    Route::get('/HrEmployeeLeaveHistory', [HrEmployeeLeaveHistoryController::class, 'index'])->name('HrEmployeeLeaveHistory');
     });
     
 // ---------------------------------- TL (R002) ----------------------------------
@@ -107,6 +111,8 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     Route::get('/EmployeeEmployeeLeaveHistory', [EmployeeEmployeeLeaveHistoryController::class, 'index'])->name('EmployeeEmployeeLeaveHistory');
     Route::get('/EmployeeAttendance', [EmployeeAttendanceController::class, 'index'])->name('attendance');
 });
+
+
 
 
 require __DIR__.'/settings.php';

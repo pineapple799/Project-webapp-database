@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Attendance extends Model
 {
@@ -26,7 +26,7 @@ class Attendance extends Model
     protected $casts = [
         'Date' => 'date',
     ];
-     protected static function boot()
+    protected static function boot()
     {
         parent::boot();
 

@@ -8,15 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('Department', function (Blueprint $table) {
-            $table->char('idDepartment', 6)->primary();
-            $table->string('DepartmentName', 45);
+        Schema::create('type_Leave', function (Blueprint $table) {
+            $table->char('idtype_Leave', 3)->primary();
+            $table->string('Type_Leave_Name', 255);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('Department');
+        Schema::dropIfExists('type_Leave');
     }
 };

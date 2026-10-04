@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Role extends Model
 {
@@ -13,12 +15,11 @@ class Role extends Model
     protected $primaryKey = 'idRole';
     public $incrementing = false;
     protected $keyType = 'string';
-    
+
     protected $fillable = [
         'idRole',
         'Role_name',
     ];
-
     protected static function boot()
     {
         parent::boot();

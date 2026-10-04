@@ -10,13 +10,14 @@ return new class extends Migration
     {
         Schema::create('Task', function (Blueprint $table) {
             $table->char('idTask', 6)->primary();
-            $table->string('NameTask', 45);
-            $table->string('Status', 45)->nullable();
+            $table->string('NameTask', 255);
+            $table->string('Status', 255)->nullable();
+            $table->integer('Weight')->nullable();
             $table->char('idProject', 6);
             $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('idProject')->references('idProject')->on('Project')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('idProject')->references('idProject')->on('Project');
         });
     }
 

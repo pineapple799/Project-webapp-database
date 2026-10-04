@@ -12,12 +12,12 @@ return new class extends Migration
             $table->char('idLeaveDocument', 6)->primary();
             $table->string('file_name', 255);
             $table->string('file_path', 255);
-            $table->dateTime('uploaded_at')->nullable()->useCurrent();
+            $table->dateTime('uploaded_at')->nullable();
             $table->char('LeaveRequest_idLeaveRequest', 6);
             $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('LeaveRequest_idLeaveRequest')->references('idLeaveRequest')->on('LeaveRequest')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('LeaveRequest_idLeaveRequest')->references('idLeaveRequest')->on('LeaveRequest');
         });
     }
 

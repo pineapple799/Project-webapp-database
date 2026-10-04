@@ -10,15 +10,14 @@ return new class extends Migration
     {
         Schema::create('Team', function (Blueprint $table) {
             $table->char('idTeam', 6)->primary();
-            $table->string('TeamName', 45);
+            $table->string('TeamName', 255);
             $table->char('Department_idDepartment', 6);
             $table->char('Employee_idLeader', 6);
             $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('Department_idDepartment')->references('idDepartment')->on('Department')
-                ->cascadeOnUpdate()->restrictOnDelete();
-            $table->foreign('Employee_idLeader')->references('idEmployee')->on('Employee')
-                ->cascadeOnUpdate()->restrictOnDelete();
+            $table->foreign('Department_idDepartment')->references('idDepartment')->on('Department');
+            $table->foreign('Employee_idLeader')->references('idEmployee')->on('Employee');
         });
     }
 

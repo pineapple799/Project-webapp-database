@@ -15,9 +15,9 @@ return new class extends Migration
             $table->time('check_in')->nullable();
             $table->time('check_out')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('idEmployee')->references('idEmployee')->on('Employee')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('idEmployee')->references('idEmployee')->on('Employee');
         });
     }
 

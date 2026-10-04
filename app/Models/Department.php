@@ -4,20 +4,23 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'Department';
     protected $primaryKey = 'idDepartment';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
+    public $timestamps = true;
+
 
     protected $fillable = [
         'idDepartment',
         'DepartmentName',
     ];
-
     protected static function boot()
     {
         parent::boot();

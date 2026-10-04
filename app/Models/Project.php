@@ -59,10 +59,6 @@ class Project extends Model
         });
     }
 
-    public function tasks(){
-        return $this->hasMany(Task::class, 'idProject', 'idProject');
-    }
-
     public function projectLeader()
 {
     return $this->belongsTo(
@@ -82,13 +78,14 @@ public function responsible()
     );
 }
 
-public function projectTeams()
-{
-    return $this->hasMany(
-        ProjectTeam::class,
-        'Project_idProject',
-        'idProject'
-    );
-}
+    public function projectTeams()
+    {
+        return $this->hasMany(ProjectTeam::class, 'Project_idProject', 'idProject');
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class, 'idProject', 'idProject');
+    }
 
 }

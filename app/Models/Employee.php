@@ -107,43 +107,27 @@ class Employee extends Authenticatable
 
     public function memberships()
     {
-        return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
+        return $this->belongsTo(Employee::class, 'manager_id', 'idEmployee');
     }
 
-    // ทีมทั้งหมดที่สังกัด 
-    public function teams()
+    public function attendances()
     {
-        return $this->belongsToMany(
-            Team::class,
-            'Member',
-            'Employee_idEmployee',
-            'Team_idTeam'
-        )->withPivot(['idMember', 'Joined_at', 'Left_at', 'Is_primary']);
+        return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
     }
 
-    // ทีมที่เป็นหัวหน้า
-    public function ledTeams()
-    {
-        return $this->hasMany(Team::class, 'Employee_idLeader', 'idEmployee');
-    }
-
-    // คำขอลาที่ยื่นเอง
     public function leaveRequests()
     {
         return $this->hasMany(LeaveRequest::class, 'idEmployee', 'idEmployee');
     }
 
-    // งานที่ถูกมอบหมาย 
     public function tasks()
     {
         return $this->belongsToMany(Task::class,'TaskAssignment','Employee_idEmployee','Task_idTask')->withPivot(['idTaskAssignment']);
     }
 
-    // บันทึกเวลาเข้า-ออกงาน
-
-    public function attendances()
+    public function receivedLeaveRequests()
     {
-        return $this->hasMany(Attendance::class, 'idEmployee', 'idEmployee');
+        return $this->hasMany(LeaveRequest::class, 'hr_received_by', 'idEmployee');
     }
 
     public function taskassignment()
@@ -151,9 +135,4 @@ class Employee extends Authenticatable
         return $this->hasMany(TaskAssignment::class, 'Employee_idEmployee', 'idEmployee');
     }
 
-
-    public function receivedLeaveRequests()
-    {
-        return $this->hasMany(LeaveRequest::class, 'hr_received_by', 'idEmployee');
-    }
 }

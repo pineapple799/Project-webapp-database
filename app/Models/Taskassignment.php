@@ -3,22 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class TaskAssignment extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'TaskAssignment';
-    protected $primaryKey = 'idTaskAssignment';
+    protected $primaryKey = 'idTaskAssignmentcol';
     public $incrementing = false;
     protected $keyType = 'string';
     public $timestamps = true;
 
     protected $fillable = [
-        'idTaskAssignment',
-        'Employee_idEmployee',
-        'Task_idTask',
+        'idTaskAssignmentcol',
+        'idTask',
+        'idMember',
     ];
-
     protected static function boot()
     {
         parent::boot();
@@ -53,5 +55,10 @@ class TaskAssignment extends Model
     public function task()
     {
         return $this->belongsTo(Task::class, 'Task_idTask', 'idTask');
+    }
+
+    public function member()
+    {
+        return $this->belongsTo(Member::class, 'idMember', 'idMember');
     }
 }

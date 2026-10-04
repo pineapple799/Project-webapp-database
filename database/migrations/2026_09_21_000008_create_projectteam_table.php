@@ -12,15 +12,14 @@ return new class extends Migration
             $table->char('idProjectTeam', 6)->primary();
             $table->char('Project_idProject', 6);
             $table->char('Team_idTeam', 6);
-            $table->string('Responsibility_type', 45)->nullable();
+            $table->string('Responsibility_type', 255)->nullable();
             $table->date('Start_date')->nullable();
             $table->date('End_date')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('Project_idProject')->references('idProject')->on('Project')
-                ->cascadeOnUpdate()->cascadeOnDelete();
-            $table->foreign('Team_idTeam')->references('idTeam')->on('Team')
-                ->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreign('Project_idProject')->references('idProject')->on('Project');
+            $table->foreign('Team_idTeam')->references('idTeam')->on('Team');
         });
     }
 
