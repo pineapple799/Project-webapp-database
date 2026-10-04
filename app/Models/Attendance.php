@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+
 use Illuminate\Support\Facades\DB;
 
 class Attendance extends Model
 {
-    use SoftDeletes;
+    
 
     protected $table = 'Attendance';
     protected $primaryKey = 'idAttendance';
@@ -23,19 +23,15 @@ class Attendance extends Model
         'check_out',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'Date' => 'date',
-        ];
-    }
-
-    protected static function boot()
+    protected $casts = [
+        'Date' => 'date',
+    ];
+     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($attendance) {
-            if (!empty($attendance->idAttendance)) {
+            if (! empty($attendance->idAttendance)) {
                 return;
             }
 
@@ -45,11 +41,11 @@ class Attendance extends Model
                     ->lockForUpdate()
                     ->first();
 
-                if (!$latest) {
+                if (! $latest) {
                     $newId = 'ATT001';
                 } else {
                     $number = (int) substr($latest->idAttendance, 3);
-                    $newId = 'ATT' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                    $newId = 'ATT'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
                 }
 
                 $attendance->idAttendance = $newId;

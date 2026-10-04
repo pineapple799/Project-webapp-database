@@ -12,7 +12,7 @@
     @include('HR.nav')
 
     @if (session('success'))
-        <p>eiei</p>
+        <p>{{ session('success') }}</p>
     @endif
 
     <main class="main-content">
@@ -20,6 +20,7 @@
             <h1>HR Dashboard</h1>
             <p>Overview and detailed employee attendence history.</p>
         </header>
+
         <section class="stats-container">
             <div class="stat-card">
                 <div class="icon-bg bg-blue">
@@ -27,7 +28,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Employees</span>
-                    <h2 class="stat-value"><?php echo $totalEmployee ?? '1,245'; ?></h2>
+                    <h2 class="stat-value">{{ $totalEmployee ?? '1,245' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
@@ -36,7 +37,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">On Time Today</span>
-                    <h2 class="stat-value"><?php echo $onTimeToday ?? '1,180'; ?></h2>
+                    <h2 class="stat-value">{{ $onTimeToday ?? '1,180' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
@@ -45,7 +46,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Late</span>
-                    <h2 class="stat-value"><?php echo $totalLate ?? '42'; ?></h2>
+                    <h2 class="stat-value">{{ $totalLate ?? '42' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
@@ -54,63 +55,39 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Absent/Leave</span>
-                    <h2 class="stat-value"><?php echo $leave ?? '23'; ?></h2>
+                    <h2 class="stat-value">{{ $leave ?? '23' }}</h2>
                 </div>
             </div>
         </section>
-        <?php
-        // ตัวอย่างข้อมูลจำลอง (ในอนาคตเปลี่ยนส่วนนี้เป็น mysqli_query หรือ PDO ดึงจาก Database)
-            $attendances = [
-                [
-                    'avatar' => 'https://i.pravatar.cc/100?img=5',
-                    'name' => 'Somchai Jaidee',
-                    'emp_id' => 'EMP-1023',
-                    'date' => 'Oct 24, 2023',
-                    'clock_in' => '08:45 AM',
-                    'clock_out' => '17:15 PM',
-                    'status' => 'On-time',
-                    'status_class' => 'status-ontime'
-                ],
-                [
-                    'avatar' => 'https://i.pravatar.cc/100?img=12',
-                    'name' => 'Maliwan Srisuk',
-                    'emp_id' => 'EMP-2144',
-                    'date' => 'Oct 24, 2023',
-                    'clock_in' => '09:15 AM',
-                    'clock_out' => '18:00 PM',
-                    'status' => 'Late',
-                    'status_class' => 'status-late'
-                ],
-                [
-                    'avatar' => '', // กรณีไม่มีรูป จะแสดงอักษรย่อ (Initials)
-                    'initials' => 'PK',
-                    'name' => 'Pornchai K.',
-                    'emp_id' => 'EMP-0899',
-                    'date' => 'Oct 24, 2023',
-                    'clock_in' => '-',
-                    'clock_out' => '-',
-                    'status' => 'Leave',
-                    'status_class' => 'status-leave'
-                ]
-            ];
-        ?>
-        <!-- Filter Bar -->
-        <div class="filter-card">
+
+        {{-- Filter Bar --}}
+        <form method="GET" class="filter-card">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Search Employee ID or Name">
+                <input type="text" name="search" id="search-input" value="{{ request('search') }}" placeholder="Search Employee ID or Name">
             </div>
-            <select class="filter-select">
+            <select class="filter-select" name="department" onchange="this.form.submit()">
                 <option value="">All Departments</option>
+                @foreach ($departments as $dept)
+                    <option value="{{ $dept->idDepartment }}" @selected(request('department') == $dept->idDepartment)>
+                        {{ $dept->DepartmentName }}
+                    </option>
+                @endforeach
             </select>
-            <select class="filter-select">
-                <option value="today">Today</option>
+            <select class="filter-select" name="date_filter" onchange="this.form.submit()">
+                <option value="today" @selected(request('date_filter', 'today') == 'today')>Today</option>
+                <option value="yesterday" @selected(request('date_filter') == 'yesterday')>Yesterday</option>
             </select>
-            <select class="filter-select">
+            <select class="filter-select" name="status" onchange="this.form.submit()">
                 <option value="">All Statuses</option>
+                <option value="On-time" @selected(request('status') == 'On-time')>On-time</option>
+                <option value="Late" @selected(request('status') == 'Late')>Late</option>
+                <option value="Leave" @selected(request('status') == 'Leave')>Leave</option>
+                <option value="Absent" @selected(request('status') == 'Absent')>Absent</option>
             </select>
-        </div>
-        <!-- Table Card -->
+        </form>
+
+        {{-- Table Card --}}
         <div class="table-card">
             <table class="attendance-table">
                 <thead>
@@ -125,44 +102,82 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($attendances as $row): ?>
+                    @foreach ($attendances as $row)
                     <tr>
                         <td class="emp-profile">
-                            <?php if (!empty($row['avatar'])): ?>
-                                <img src="<?php echo $row['avatar']; ?>" alt="Avatar" class="avatar-img">
-                            <?php else: ?>
-                                <div class="avatar-initials"><?php echo $row['initials']; ?></div>
-                            <?php endif; ?>
-                            <span class="emp-name"><?php echo $row['name']; ?></span>
+                            @if (!empty($row['avatar']))
+                                <img src="{{ $row['avatar'] }}" alt="Avatar" class="avatar-img">
+                            @else
+                                <div class="avatar-initials">{{ $row['initials'] }}</div>
+                            @endif
+                            <span class="emp-name">{{ $row['name'] }}</span>
                         </td>
-                        <td class="text-muted"><?php echo $row['emp_id']; ?></td>
-                        <td class="text-muted"><?php echo $row['date']; ?></td>
-                        <td><strong class="time-text"><?php echo $row['clock_in']; ?></strong></td>
-                        <td class="text-muted"><?php echo $row['clock_out']; ?></td>
+                        <td class="text-muted">{{ $row['emp_id'] }}</td>
+                        <td class="text-muted">{{ $row['date'] }}</td>
+                        <td><strong class="time-text">{{ $row['clock_in'] }}</strong></td>
+                        <td class="text-muted">{{ $row['clock_out'] }}</td>
                         <td>
-                            <span class="status-badge <?php echo $row['status_class']; ?>">
-                                <?php echo $row['status']; ?>
+                            <span class="status-badge {{ $row['status_class'] }}">
+                                {{ $row['status'] }}
                             </span>
                         </td>
-                        <td><a href="#" class="action-link">View profile</a></td>
+                        <td><a href="{{ route('Profile_Overview', ['id' => $row['emp_id']]) }}" class="action-link">View profile</a></td>
                     </tr>
-                    <?php endforeach; ?>
+                    @endforeach
                 </tbody>
             </table>
         </div>
-        <!-- Pagination Section -->
+
+        {{-- Pagination Section --}}
         <div class="pagination-container">
-            <div class="pagination-info">Showing 1 to 10 of 1,245 entries</div>
+            <div class="pagination-info">
+                Showing {{ $employeesPage->firstItem() ?? 0 }} to {{ $employeesPage->lastItem() ?? 0 }}
+                of {{ $employeesPage->total() }} entries
+            </div>
             <div class="pagination-buttons">
-                <button class="page-btn" disabled><i class="fa-solid fa-angle-left"></i></button>
-                <button class="page-btn active">1</button>
-                <button class="page-btn">2</button>
-                <button class="page-btn">3</button>
-                <span class="page-dots">...</span>
-                <button class="page-btn">125</button>
-                <button class="page-btn"><i class="fa-solid fa-angle-right"></i></button>
+
+                {{-- Previous button --}}
+                @if ($employeesPage->onFirstPage())
+                    <button class="page-btn" disabled><i class="fa-solid fa-angle-left"></i></button>
+                @else
+                    <a href="{{ $employeesPage->previousPageUrl() }}" class="page-btn">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </a>
+                @endif
+
+                {{-- One link per page number, simple loop, no dots --}}
+                @for ($page = 1; $page <= $employeesPage->lastPage(); $page++)
+                    @if ($page == $employeesPage->currentPage())
+                        <button class="page-btn active">{{ $page }}</button>
+                    @else
+                        <a href="{{ $employeesPage->url($page) }}" class="page-btn">{{ $page }}</a>
+                    @endif
+                @endfor
+
+                {{-- Next button --}}
+                @if ($employeesPage->hasMorePages())
+                    <a href="{{ $employeesPage->nextPageUrl() }}" class="page-btn">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </a>
+                @else
+                    <button class="page-btn" disabled><i class="fa-solid fa-angle-right"></i></button>
+                @endif
+
             </div>
         </div>
     </main>
+
+    <script>
+        // Wait until the user stops typing for 500ms, then auto-submit the search
+        const searchInput = document.getElementById('search-input');
+        let debounceTimer;
+
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounceTimer); // cancel the previous "wait and submit" if still typing
+            debounceTimer = setTimeout(function () {
+                searchInput.form.submit();
+            }, 500); // 500ms = half a second pause before submitting
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,596 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #F3F2FF;
+    min-height: 100vh;
+}
+
+/* --- Sidebar (matches sidebar-nav from nav.css, extended with a subtitle + active state) --- */
+.emp-nav {
+    width: 260px;
+    min-height: 100vh;
+    padding: 40px 30px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.emp-nav h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.emp-nav .nav-subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.emp-nav ul {
+    list-style: none;
+}
+
+.emp-nav li {
+    margin-top: 6px;
+}
+
+.emp-nav li a {
+    text-decoration: none;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.emp-nav li a:hover {
+    background-color: #f1f5f9;
+}
+
+.emp-nav li a.active {
+    background-color: #334EAC;
+    color: #ffffff;
+}
+
+.emp-nav .logout-container {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.emp-nav .logout-btn {
+    text-decoration: none;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.emp-nav .logout-btn:hover {
+    color: #dc2626;
+}
+
+/* --- Main content --- */
+.emp-main {
+    flex: 1;
+    padding: 40px 60px;
+}
+
+.emp-main h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.emp-main .subtitle {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* --- Two-column card layout --- */
+.leave-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.leave-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.leave-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* --- Leave Request Form --- */
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #334EAC;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn-submit {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    background-color: #172d6e;
+}
+
+.select-button {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 36px 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    outline: none;
+}
+
+.select-button:hover {
+    border-color: #334EAC;
+}
+
+.select-button:focus {
+    border-color: #334EAC;
+}
+
+/* --- Leave History table --- */
+.leave-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.leave-history-table thead {
+    background-color: #eef1fb;
+}
+
+.leave-history-table th {
+    text-align: left;
+    padding: 12px 16px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.leave-history-table td {
+    padding: 14px 16px;
+    border-top: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+.leave-history-table .leave-date {
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+/* Status badges */
+.leave-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.leave-status-approved {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.leave-status-pending {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.leave-status-rejected {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* =========================================================
+   Dashboard / Attendance page
+   Add this to emp.css (uses the same color system:
+   bg #F3F2FF, primary #334EAC / #1e3a8a, border #e2e8f0)
+   ========================================================= */
+
+/* --- Header --- */
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.dashboard-header p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+/* --- Grid layout (Attendance | Tasks) --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+/* --- Shared card shell --- */
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-title h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: #eef1fb;
+    color: #334EAC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.see-all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334EAC;
+    text-decoration: none;
+}
+
+.see-all:hover {
+    color: #1e3a8a;
+}
+
+/* --- Attendance table --- */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.attendance-table thead th {
+    text-align: left;
+    padding: 12px 16px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.attendance-table tbody td {
+    padding: 16px;
+    border-top: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+.attendance-table tbody tr:first-child td {
+    border-top: none;
+}
+
+.attendance-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.attendance-status.normal {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.attendance-status.late {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.attendance-status.absent {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* --- Assigned tasks list --- */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.task-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.task-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.task-top h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.task-top i {
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.task-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.task-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.task-status.in-progress {
+    background-color: #334EAC;
+    color: #ffffff;
+}
+
+.task-status.pending {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.task-status.completed {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.task-due {
+    font-size: 13px;
+    font-weight: 600;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --- Leave History (dashboard summary card) --- */
+.leave-card-dashboard .card-header {
+    margin-bottom: 20px;
+}
+
+.leave-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.8fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.leave-list {
+    display: contents;
+}
+
+.leave-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.leave-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.leave-item-header strong {
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.leave-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.leave-status-approved {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.leave-status-pending {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.leave-status-rejected {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.leave-date {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.leave-reason {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.leave-balance {
+    background-color: #dfe3fb;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.leave-balance h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+.leave-balance p {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.balance-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1e3a8a;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.balance-number span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-content {
+        grid-template-columns: 1fr;
+    }
+}

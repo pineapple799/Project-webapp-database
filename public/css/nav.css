@@ -1,3 +1,7 @@
+/* =========================================
+NAVIGATION
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -74,4 +78,209 @@ li a:hover {
 }
 .logout-btn i {
     font-size: 20px;
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 230px;
+    height: 100vh;
+
+    padding: 28px 20px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #e4e2ec;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+nav h1 {
+    margin-left: 12px;
+    margin-bottom: 2px;
+
+    color: #153594;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+nav p {
+    margin-left: 12px;
+
+    color: #6b7080;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   MENU
+========================================= */
+
+nav ul {
+    list-style: none;
+
+    margin-top: 38px;
+
+    padding: 0;
+}
+
+nav li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   MENU LINK
+========================================= */
+
+nav li a {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 44px;
+
+    padding: 0 14px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #4b5060;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Hover */
+
+nav li a:hover {
+    background: #eef2ff;
+
+    color: #24489f;
+}
+
+
+nav li a {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 44px;
+
+    padding: 0 14px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #4b5060;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Hover */
+nav li a:hover {
+    background: #eef2ff;
+    color: #24489f;
+}
+
+
+/* Current Page */
+nav li a.active {
+    background: #334eac;
+    color: #ffffff;
+
+    box-shadow: 0 3px 8px rgba(51, 78, 172, 0.18);
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logout-container {
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #e5e7ef;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 42px;
+
+    padding: 0 14px;
+
+    gap: 10px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #555a68;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fff1f1;
+
+    color: #d94a4a;
+}
+
+.logout-btn i {
+    font-size: 14px;
+}
+
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    nav {
+        width: 210px;
+    }
 }
