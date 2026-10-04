@@ -5,7 +5,6 @@ use App\Http\Controllers\EmployeeAttendanceController;
 use App\Http\Controllers\EmployeeEmployeeLeaveHistoryController;
 use App\Http\Controllers\Empcontroller;
 use App\Http\Controllers\HRcontroller;
-
 use App\Http\Controllers\HrDashboardController;
 use App\Http\Controllers\HrEmployeeLeaveHistoryController;
 use App\Http\Controllers\HrProfileOverviewEmployeeController;
@@ -13,10 +12,6 @@ use App\Http\Controllers\LeaveSystemController;
 use App\Http\Controllers\MDcontroller;
 use App\Http\Controllers\TaskEmployeeController;
 use App\Http\Controllers\TLcontroller;
-=======
-use App\Http\Controllers\TLcontroller;
-use App\Http\Controllers\Empcontroller;
-
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
