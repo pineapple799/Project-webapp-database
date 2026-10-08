@@ -12,7 +12,7 @@
 </head>
 
 <body>
-@include('layouts.navEmployee')
+@include('Emp.nav')
     <!-- Main -->
     <main class="main">
 

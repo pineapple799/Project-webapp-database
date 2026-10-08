@@ -490,7 +490,7 @@ a {
    STATUS
 ========================================================= */
 
-.status-badge {
+.Status-badge {
     display: inline-block;
 
     padding: 4px 12px;
@@ -501,17 +501,17 @@ a {
     font-weight: 600;
 }
 
-.status-ontime {
+.Status-ontime {
     background-color: #bfdbfe;
     color: #1d4ed8;
 }
 
-.status-late {
+.Status-late {
     background-color: #fee2e2;
     color: #dc2626;
 }
 
-.status-leave {
+.Status-leave {
     background-color: #e0e7ff;
     color: #4338ca;
 }

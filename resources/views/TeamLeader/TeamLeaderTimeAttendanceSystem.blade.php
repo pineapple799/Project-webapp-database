@@ -12,7 +12,7 @@
 </head>
 
 <body>
-@include('layouts.navTeamLeader')
+@include('TeamLeader.nav')
     <!-- Main -->
     <main class="main">
 
@@ -42,7 +42,7 @@
 
                 <div class="buttons">
 
-                    <form action="{{ route('attendance.clockIn') }}" method="POST">
+                    <form action="{{ route('TLattendance.clockIn') }}" method="POST">
                         @csrf
 
                         <button class="clock-in"
@@ -55,7 +55,7 @@
                     </form>
 
 
-                    <form action="{{ route('attendance.clockOut') }}" method="POST">
+                    <form action="{{ route('TLattendance.clockOut') }}" method="POST">
                         @csrf
 
                         <button class="clock-out"

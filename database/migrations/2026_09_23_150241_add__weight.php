@@ -8,28 +8,38 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // เพิ่ม column ใน tasks
-        Schema::table('ask', function (Blueprint $table) {
-            $table->text('Description')->nullable();
-            $table->decimal('Weight', 8, 2)->nullable();
-        });
+        // เพิ่ม Description เฉพาะถ้ายังไม่มี
+        if (!Schema::hasColumn('Task', 'Description')) {
+            Schema::table('Task', function (Blueprint $table) {
+                $table->text('Description')->nullable();
+            });
+        }
+
+        // Weight มีอยู่แล้วใน create_task_table
+        // ไม่ต้องเพิ่มซ้ำ
 
         // ลบ type_Project จาก Project
-        Schema::table('Project', function (Blueprint $table) {
-            $table->dropColumn('type_Project');
-        });
+        if (Schema::hasColumn('Project', 'type_Project')) {
+            Schema::table('Project', function (Blueprint $table) {
+                $table->dropColumn('type_Project');
+            });
+        }
     }
 
     public function down(): void
     {
-        // เอา column ใน tasks กลับคืน
-        Schema::table('Task', function (Blueprint $table) {
-            $table->dropColumn(['Description', 'Weight']);
-        });
+        if (Schema::hasColumn('Task', 'Description')) {
+            Schema::table('Task', function (Blueprint $table) {
+                $table->dropColumn('Description');
+            });
+        }
 
-        // เอา type_Project กลับคืน
-        Schema::table('Project', function (Blueprint $table) {
-            $table->string('type_Project')->nullable();
-        });
+        // Weight ไม่ลบ เพราะไม่ได้สร้างใน migration นี้
+
+        if (!Schema::hasColumn('Project', 'type_Project')) {
+            Schema::table('Project', function (Blueprint $table) {
+                $table->string('type_Project', 255)->nullable();
+            });
+        }
     }
 };

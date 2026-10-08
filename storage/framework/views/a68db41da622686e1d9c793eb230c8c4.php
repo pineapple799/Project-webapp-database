@@ -17,8 +17,8 @@
             <li><a href="<?php echo e(route('TLDashboard')); ?>">Dashboard</a></li>
             <li><a href="<?php echo e(route('TLmyProject')); ?>">My Projects</a></li>
             <li><a href="<?php echo e(route('TLassignTask')); ?>">Assign Task</a></li>
-            <li><a href="#">Task</a></li>
-            <li><a href="#">Leave</a></li>
+            <li><a href="<?php echo e(route('TLattendance')); ?>">Attendance</a></li>
+            <li><a href="<?php echo e(route('TLLeaveSystem')); ?>">Leave</a></li>
         </ul>
         <div class="logout-container">
             <form action="<?php echo e(route('logout')); ?>" method="POST">

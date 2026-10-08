@@ -86,11 +86,11 @@
                             <td>{{ $LeaveRequest->reason }}</td>
                             <td>
                                 @if ($LeaveRequest->Status === 'Approved')
-                                    <span class="leave-status leave-status-approved"><i class="fa-solid fa-circle-check"></i> Approved</span>
+                                    <span class="leave-Status leave-Status-approved"><i class="fa-solid fa-circle-check"></i> Approved</span>
                                 @elseif ($LeaveRequest->Status === 'Rejected')
-                                    <span class="leave-status leave-status-rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>
+                                    <span class="leave-Status leave-Status-rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>
                                 @else
-                                    <span class="leave-status leave-status-pending"><i class="fa-solid fa-circle-exclamation"></i> Pending</span>
+                                    <span class="leave-Status leave-Status-pending"><i class="fa-solid fa-circle-exclamation"></i> Pending</span>
                                 @endif
                             </td>
                         </tr>

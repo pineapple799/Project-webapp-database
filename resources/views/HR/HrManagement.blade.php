@@ -92,11 +92,11 @@
                     @csrf
                     <div class="filter-item">
                         <label>Status</label>
-                        <select name="status">
+                        <select name="Status">
                             <option value="">All</option>
-                            <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
-                            <option value="Approved" {{ request('status') == 'Approved' ? 'selected' : '' }}>Approved</option>
-                            <option value="Rejected" {{ request('status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
+                            <option value="Pending" {{ request('Status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                            <option value="Approved" {{ request('Status') == 'Approved' ? 'selected' : '' }}>Approved</option>
+                            <option value="Rejected" {{ request('Status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                         </select>
                     </div>
 

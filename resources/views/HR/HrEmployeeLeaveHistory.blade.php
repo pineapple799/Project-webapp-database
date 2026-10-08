@@ -56,23 +56,23 @@
 
     <!-- Status -->
     <div class="filter-group">
-        <label for="status">Status</label>
+        <label for="Status">Status</label>
 
-        <select name="status" id="status" class="filter-select">
+        <select name="Status" id="Status" class="filter-select">
             <option value="">All</option>
 
             <option value="Pending"
-                {{ request('status') == 'Pending' ? 'selected' : '' }}>
+                {{ request('Status') == 'Pending' ? 'selected' : '' }}>
                 Pending
             </option>
 
             <option value="Approved"
-                {{ request('status') == 'Approved' ? 'selected' : '' }}>
+                {{ request('Status') == 'Approved' ? 'selected' : '' }}>
                 Approved
             </option>
 
             <option value="Rejected"
-                {{ request('status') == 'Rejected' ? 'selected' : '' }}>
+                {{ request('Status') == 'Rejected' ? 'selected' : '' }}>
                 Rejected
             </option>
         </select>
@@ -134,7 +134,7 @@
                             <td class="text-muted">{{ $row->Type_Leave_Name }}</td>
                             <td class="text-muted">{{ $row->start_date }}</td>
                             <td>
-                                <span class="status-badge status-{{ strtolower($row->Status) }}">
+                                <span class="Status-badge Status-{{ strtolower($row->Status) }}">
                                     {{ $row->Status }}
                                 </span>
                             </td>

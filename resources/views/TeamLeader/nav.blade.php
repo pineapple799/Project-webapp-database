@@ -17,8 +17,8 @@
             <li><a href="{{ route('TLDashboard') }}">Dashboard</a></li>
             <li><a href="{{ route('TLmyProject') }}">My Projects</a></li>
             <li><a href="{{ route('TLassignTask') }}">Assign Task</a></li>
-            <li><a href="#">Task</a></li>
-            <li><a href="#">Leave</a></li>
+            <li><a href="{{ route('TLattendance') }}">Attendance</a></li>
+            <li><a href="{{ route('TLLeaveSystem') }}">Leave</a></li>
         </ul>
         <div class="logout-container">
             <form action="{{ route('logout') }}" method="POST">

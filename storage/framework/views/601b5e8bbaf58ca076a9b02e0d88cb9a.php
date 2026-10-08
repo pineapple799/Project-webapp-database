@@ -10,6 +10,7 @@
 </head>
 
 <body>
+    
     <?php echo $__env->make('TeamLeader.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
     <main class="main-content">
         <header class="header-section">
@@ -32,22 +33,23 @@
 
         <section class="stat-container">
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $Projects; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $project): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($project->status == 'In Progress' || $project->status == 'Pending'): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($project->Status == 'In Progress' || $project->Status == 'Pending'): ?>
                     <div class="stat-card">
                         <a href="<?php echo e(route('TLassignToEmp', ['idProject' => $project['idProject']])); ?>">
                             <h2><?php echo e($project['Project_name']); ?></h2>
                             <h4>Project ID: <?php echo e($project['idProject']); ?></h4>
                             <p>Description : <?php echo e($project['Description']); ?></p>
+                            <p>Deadline : <?php echo e($project['Deadline']); ?></p>
                             <h5 class="
-                                <?php if($project->status == "Pending"): ?>
+                                <?php if($project->Status == "Pending"): ?>
                                     Pending
-                                <?php elseif($project->status == "In Progress"): ?>
+                                <?php elseif($project->Status == "In Progress"): ?>
                                     In-progress
                                 <?php else: ?>
                                     Completed
                                 <?php endif; ?>
                             
-                                "><?php echo e($project['status']); ?></h5>
+                                "><?php echo e($project['Status']); ?></h5>
                         </a>
                     </div>
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

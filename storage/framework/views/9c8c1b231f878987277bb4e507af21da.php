@@ -93,11 +93,11 @@
                     <?php echo csrf_field(); ?>
                     <div class="filter-item">
                         <label>Status</label>
-                        <select name="status">
+                        <select name="Status">
                             <option value="">All</option>
-                            <option value="Pending" <?php echo e(request('status') == 'Pending' ? 'selected' : ''); ?>>Pending</option>
-                            <option value="Approved" <?php echo e(request('status') == 'Approved' ? 'selected' : ''); ?>>Approved</option>
-                            <option value="Rejected" <?php echo e(request('status') == 'Rejected' ? 'selected' : ''); ?>>Rejected</option>
+                            <option value="Pending" <?php echo e(request('Status') == 'Pending' ? 'selected' : ''); ?>>Pending</option>
+                            <option value="Approved" <?php echo e(request('Status') == 'Approved' ? 'selected' : ''); ?>>Approved</option>
+                            <option value="Rejected" <?php echo e(request('Status') == 'Rejected' ? 'selected' : ''); ?>>Rejected</option>
                         </select>
                     </div>
 

@@ -167,23 +167,6 @@
 
         </div>
 
-
-        <!-- Project Type -->
-        <div class="form-group">
-
-            <label>
-                PROJECT TYPE
-            </label>
-
-            <div class="info-value">
-
-                {{ $project->type_Project ?? '-' }}
-
-            </div>
-
-        </div>
-
-
         <!-- Status -->
         <div class="form-group">
 
@@ -279,24 +262,6 @@
 
             </div>
 
-
-            <!-- Project Type -->
-            <div class="form-group">
-
-                <label>
-                    PROJECT TYPE
-                </label>
-
-                <input
-                    type="text"
-                    name="type_Project"
-                    value="{{ old('type_Project', $project->type_Project) }}"
-                    class="info-value"
-                >
-
-            </div>
-
-
             <!-- Status -->
             <div class="form-group">
 
@@ -360,7 +325,7 @@
                 </label>
 
                 <select
-                    name="ProjectleaderByEmployee"
+                    name="ProjectleaderByEmployee_idEmployee"
                     class="info-value"
                 >
 
@@ -368,7 +333,7 @@
 
                         <option
                             value="{{ $employee->idEmployee }}"
-                            {{ old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee) == $employee->idEmployee ? 'selected' : '' }}
+                            {{ old('ProjectleaderByEmployee_idEmployee', $project->ProjectleaderByEmployee_idEmployee) == $employee->idEmployee ? 'selected' : '' }}
                         >
 
                             {{ $employee->Employee_Fname }}
@@ -589,12 +554,7 @@
                         <th>
                             WEIGHT
                         </th>
-
-                        <th>
-                            DESCRIPTION
-                        </th>
-
-                    </tr>
+</tr>
 
                 </thead>
 
@@ -607,14 +567,14 @@
 
                             <td>
 
-                                {{ $task->Task_name ?? '-' }}
+                                {{ $task->NameTask ?? '-' }}
 
                             </td>
 
 
                             <td>
 
-                                <span class="status blue">
+                                <span class="Status blue">
 
                                     {{ $task->Status ?? 'In Progress' }}
 
@@ -628,22 +588,14 @@
                                 {{ $task->Weight ?? '-' }}
 
                             </td>
-
-
-                            <td>
-
-                                {{ $task->Description ?? '-' }}
-
-                            </td>
-
-                        </tr>
+</tr>
 
 
                     @empty
 
                         <tr>
 
-                            <td colspan="4">
+                            <td colspan="3">
 
                                 <div class="empty">
 

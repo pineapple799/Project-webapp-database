@@ -84,11 +84,11 @@
                                 </td>
                                 <td>
                                     @if (!$attendance)
-                                        <span class="status-badge status-leave">No Data</span>
+                                        <span class="Status-badge Status-leave">No Data</span>
                                     @elseif ($attendance->check_in >= '09:00:00')
-                                        <span class="status-badge status-late">Late</span>
+                                        <span class="Status-badge Status-late">Late</span>
                                     @else
-                                        <span class="status-badge status-ontime">On-Time</span>
+                                        <span class="Status-badge Status-ontime">On-Time</span>
                                     @endif
                                 </td>
                             </tr>
@@ -106,34 +106,50 @@
             <h2>Project Process</h2>
         </div>
 
+        <form method="GET" class="filter-card">
+            <select class="filter-select" name="status" onchange="this.form.submit()">
+                <option value="All">All</option>
+                <option value="In Progress" @selected(request('status') == 'In Progress')>In Progress</option>
+                <option value="Completed" @selected(request('status') == 'Completed')>Completed</option>
+            </select>
+        </form>
+        
         <section class="stat-container">
             @forelse($Projects as $project)
                 <div class="stat-card project-card">
                     <div class="project-header">
                         <h2>{{ $project['Project_name'] }}</h2>
-                        @if ($project['status'] === 'Completed')
-                            <span class="project-status status-completed">
-                                {{ $project['status'] }}
+                        @if ($project['Status'] === 'Completed')
+                            <span class="project-Status Status-completed">
+                                {{ $project['Status'] }}
                             </span>
-                        @elseif ($project['status'] === 'In Progress')
-                            <span class="project-status status-progress">
-                                {{ $project['status'] }}
+                        @elseif ($project['Status'] === 'In Progress')
+                            <span class="project-Status Status-progress">
+                                {{ $project['Status'] }}
                             </span>
                         @else
-                            <span class="project-status status-pending">
-                                {{ $project['status'] }}
+                            <span class="project-Status Status-pending">
+                                {{ $project['Status'] }}
                             </span>
                         @endif
                     </div>
                     <div class="project-details">
                         <p><strong>Project ID:</strong>{{ $project['idProject'] }}</p>
                         <p><strong>Description:</strong>{{ $project['Description'] }}</p>
+                        <p><strong>Deadline:</strong>{{ $project['Deadline'] }}</p>
                     </div>
 
+                    @php
+                        $totalWeight = $project->tasks->sum('Weight');
+                        $completedWeight = $project->tasks->where('Status', 'Completed')->sum('Weight');
+                        $progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2): 0;
+                    @endphp
+
                     <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width:{{ $project->progress }};"
-                            aria-valuenow="{{ $project->progress }}" aria-valuemin="0" aria-valuemax="100">
-                            {{ $project->progress }}%
+                        
+                        <div class="progress-bar" role="progressbar" style="width:{{ $progress }}%;"
+                            aria-valuenow="{{  $progress }}%" aria-valuemin="0" aria-valuemax="100">
+                            {{  $progress }}%
                         </div>
                     </div>
                 </div>

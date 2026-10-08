@@ -287,7 +287,7 @@ a {
 
     width: 100%;
 
-    margin-top: 24px;
+    margin: 24px 0px;
     padding: 16px 20px;
 
     background: #ffffff;
@@ -568,8 +568,8 @@ a {
    STATUS BADGE
 ========================================================= */
 
-.status-badge,
-.project-status {
+.Status-badge,
+.project-Status {
     display: inline-flex;
     align-items: center;
 
@@ -583,35 +583,35 @@ a {
     white-space: nowrap;
 }
 
-.status-ontime {
+.Status-ontime {
     background-color: #dbeafe;
     color: #1d4ed8;
 }
 
-.status-late {
+.Status-late {
     background-color: #fee2e2;
     color: #dc2626;
 }
 
-.status-leave {
+.Status-leave {
     background-color: #ede9fe;
     color: #6d28d9;
 }
 
-.status-completed,
-.project-status.completed {
+.Status-completed,
+.project-Status.completed {
     background-color: #dcfce7;
     color: #15803d;
 }
 
-.status-progress,
-.project-status.progress {
+.Status-progress,
+.project-Status.progress {
     background-color: #dbeafe;
     color: #2563eb;
 }
 
-.status-pending,
-.project-status.pending {
+.Status-pending,
+.project-Status.pending {
     background-color: #fef3c7;
     color: #b89100;
 }
@@ -1667,4 +1667,73 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .employee-box:has(input:checked) .employee-info h4 {
     color: #4255e8;
+}
+
+.form {
+    width: 100%;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.form input[type="text"],
+.form input[type="number"],
+.form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.form input[type="text"]:focus,
+.form input[type="number"]:focus,
+.form select:focus {
+    border-color: #4254de;
+    box-shadow: 0 0 0 3px rgba(66, 84, 222, 0.12);
+}
+
+.form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #4254de;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form input[type="submit"]:hover {
+    background: #3042c5;
+}
+
+.form input[type="submit"]:active {
+    transform: scale(0.98);
 }

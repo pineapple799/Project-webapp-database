@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class Member extends Model
@@ -30,32 +29,25 @@ class Member extends Model
         'Left_at' => 'date',
         'Is_primary' => 'boolean',
     ];
+
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($member) {
-            if (! empty($member->idMember)) {
+            if (!empty($member->idMember)) {
                 return;
             }
 
-            DB::transaction(function () use ($member) {
-                $latest = self::orderBy('idMember', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idMember', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (! $latest) {
-                    $newId = 'MEM001';
-                } else {
-                    $number = (int) substr($latest->idMember, 3);
-                    $newId = 'MEM'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
-                }
-
-                $member->idMember = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idMember, 1) : 0;
+            $member->idMember = 'M' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
-
 
     public function employee()
     {

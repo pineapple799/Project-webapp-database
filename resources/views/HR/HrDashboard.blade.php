@@ -78,12 +78,12 @@
                 <option value="today" @selected(request('date_filter', 'today') == 'today')>Today</option>
                 <option value="yesterday" @selected(request('date_filter') == 'yesterday')>Yesterday</option>
             </select>
-            <select class="filter-select" name="status" onchange="this.form.submit()">
+            <select class="filter-select" name="Status" onchange="this.form.submit()">
                 <option value="">All Statuses</option>
-                <option value="On-time" @selected(request('status') == 'On-time')>On-time</option>
-                <option value="Late" @selected(request('status') == 'Late')>Late</option>
-                <option value="Leave" @selected(request('status') == 'Leave')>Leave</option>
-                <option value="Absent" @selected(request('status') == 'Absent')>Absent</option>
+                <option value="On-time" @selected(request('Status') == 'On-time')>On-time</option>
+                <option value="Late" @selected(request('Status') == 'Late')>Late</option>
+                <option value="Leave" @selected(request('Status') == 'Leave')>Leave</option>
+                <option value="Absent" @selected(request('Status') == 'Absent')>Absent</option>
             </select>
         </form>
 
@@ -117,8 +117,8 @@
                         <td><strong class="time-text">{{ $row['clock_in'] }}</strong></td>
                         <td class="text-muted">{{ $row['clock_out'] }}</td>
                         <td>
-                            <span class="status-badge {{ $row['status_class'] }}">
-                                {{ $row['status'] }}
+                            <span class="Status-badge {{ $row['Status_class'] }}">
+                                {{ $row['Status'] }}
                             </span>
                         </td>
                         <td><a href="{{ route('Profile_Overview', ['id' => $row['emp_id']]) }}" class="action-link">View profile</a></td>

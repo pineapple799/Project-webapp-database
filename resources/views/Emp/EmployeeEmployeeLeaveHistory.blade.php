@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
 </head>
 <body>
-    @include('layouts.navEmployee')
+    @include('Emp.nav')
     <main class="main-content">
         <header class="header-section">
             <h1>Employee Leave History</h1>

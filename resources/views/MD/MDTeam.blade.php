@@ -38,7 +38,7 @@
                     <td>{{ $team->leader->Employee_Fname ?? '-' }} {{ $team->leader->Employee_Lname ?? '' }}</td>
                     <td>{{ $team->members_count }} members</td>
                     <td>{{ $team->project_teams_count }} projects</td>
-                    <td><span class="status green">Active</span></td>
+                    <td><span class="Status green">Active</span></td>
                     <td><a class="link" href="{{ route('MDTeamDetail', $team->idTeam) }}">View Details</a></td>
                 </tr>
             @empty

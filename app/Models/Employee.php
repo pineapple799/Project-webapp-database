@@ -43,33 +43,26 @@ class Employee extends Authenticatable
             'password_hash' => 'hashed',
         ];
     }
+
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($employee) {
-            if (! empty($employee->idEmployee)) {
+            if (!empty($employee->idEmployee)) {
                 return;
             }
 
-            DB::transaction(function () use ($employee) {
-                $latest = self::withTrashed()
-                    ->orderBy('idEmployee', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idEmployee', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (! $latest) {
-                    $newId = 'EMP001';
-                } else {
-                    $number = (int) substr($latest->idEmployee, 3);
-                    $newId = 'EMP'.str_pad((string) ($number + 1), 3, '0', STR_PAD_LEFT);
-                }
-
-                $employee->idEmployee = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idEmployee, 3) : 0;
+            $employee->idEmployee = 'EMP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
-    // Laravel looks for `password` by default; the column here is `password_hash`.
+
     public function getAuthPasswordName()
     {
         return 'password_hash';
@@ -107,7 +100,19 @@ class Employee extends Authenticatable
 
     public function memberships()
     {
-        return $this->belongsTo(Employee::class, 'manager_id', 'idEmployee');
+        return $this->hasMany(Member::class, 'Employee_idEmployee', 'idEmployee');
+    }
+
+    public function taskAssignments()
+    {
+        return $this->hasManyThrough(
+            TaskAssignment::class,
+            Member::class,
+            'Employee_idEmployee',
+            'idMember',
+            'idEmployee',
+            'idMember'
+        );
     }
 
     public function attendances()
@@ -120,19 +125,8 @@ class Employee extends Authenticatable
         return $this->hasMany(LeaveRequest::class, 'idEmployee', 'idEmployee');
     }
 
-    public function tasks()
-    {
-        return $this->belongsToMany(Task::class,'TaskAssignment','Employee_idEmployee','Task_idTask')->withPivot(['idTaskAssignment']);
-    }
-
     public function receivedLeaveRequests()
     {
         return $this->hasMany(LeaveRequest::class, 'hr_received_by', 'idEmployee');
     }
-
-    public function taskassignment()
-    {
-        return $this->hasMany(TaskAssignment::class, 'Employee_idEmployee', 'idEmployee');
-    }
-
 }

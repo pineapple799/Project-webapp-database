@@ -182,11 +182,11 @@
 
                 <!-- Attendance Status -->
 
-                <select name="status">
+                <select name="Status">
 
                     <option
                         value="all"
-                        {{ ($status ?? 'all') == 'all' ? 'selected' : '' }}
+                        {{ ($Status ?? 'all') == 'all' ? 'selected' : '' }}
                     >
                         All Status
                     </option>
@@ -194,7 +194,7 @@
 
                     <option
                         value="on_time"
-                        {{ ($status ?? '') == 'on_time' ? 'selected' : '' }}
+                        {{ ($Status ?? '') == 'on_time' ? 'selected' : '' }}
                     >
                         On Time
                     </option>
@@ -202,7 +202,7 @@
 
                     <option
                         value="late"
-                        {{ ($status ?? '') == 'late' ? 'selected' : '' }}
+                        {{ ($Status ?? '') == 'late' ? 'selected' : '' }}
                     >
                         Late
                     </option>
@@ -210,7 +210,7 @@
 
                     <option
                         value="leave"
-                        {{ ($status ?? '') == 'leave' ? 'selected' : '' }}
+                        {{ ($Status ?? '') == 'leave' ? 'selected' : '' }}
                     >
                         Leave
                     </option>
@@ -218,7 +218,7 @@
 
                     <option
                         value="absent"
-                        {{ ($status ?? '') == 'absent' ? 'selected' : '' }}
+                        {{ ($Status ?? '') == 'absent' ? 'selected' : '' }}
                     >
                         Absent
                     </option>
@@ -243,7 +243,7 @@
                 @if(
                     !empty($search)
                     ||
-                    ($status ?? 'all') !== 'all'
+                    ($Status ?? 'all') !== 'all'
                 )
 
                     <a
@@ -318,18 +318,18 @@
 
                             if (!$attendance->check_in) {
 
-                                $status = 'Absent';
-                                $statusClass = 'red';
+                                $Status = 'Absent';
+                                $StatusClass = 'red';
 
                             } elseif ($attendance->check_in <= '09:00:00') {
 
-                                $status = 'On Time';
-                                $statusClass = 'green';
+                                $Status = 'On Time';
+                                $StatusClass = 'green';
 
                             } else {
 
-                                $status = 'Late';
-                                $statusClass = 'yellow';
+                                $Status = 'Late';
+                                $StatusClass = 'yellow';
 
                             }
 
@@ -386,9 +386,9 @@
 
                             <td>
 
-                                <span class="status {{ $statusClass }}">
+                                <span class="Status {{ $StatusClass }}">
 
-                                    {{ $status }}
+                                    {{ $Status }}
 
                                 </span>
 

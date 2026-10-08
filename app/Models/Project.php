@@ -3,10 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Employee;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -22,61 +18,53 @@ class Project extends Model
     protected $fillable = [
         'idProject',
         'Project_name',
-        'type_Project',
         'Status',
         'Description',
+        'responsible_idEmployee',
         'Deadline',
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
     ];
 
     protected $casts = [
         'Deadline' => 'date',
     ];
+
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($project) {
-            if (! empty($project->idProject)) {
+            if (!empty($project->idProject)) {
                 return;
             }
 
-            DB::transaction(function () use ($project) {
-                $latest = self::withTrashed()
-                    ->orderBy('idProject', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idProject', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (! $latest) {
-                    $newId = 'P00001';
-                } else {
-                    $number = (int) substr($latest->idProject, 1);
-                    $newId = 'PJ'.str_pad((string) ($number + 1), 5, '0', STR_PAD_LEFT);
-                }
-
-                $project->idProject = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idProject, 1) : 0;
+            $project->idProject = 'P' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
 
     public function projectLeader()
-{
-    return $this->belongsTo(
-        Employee::class,
-        'ProjectleaderByEmployee',
-        'idEmployee'
-    );
-}
+    {
+        return $this->belongsTo(
+            Employee::class,
+            'ProjectleaderByEmployee_idEmployee',
+            'idEmployee'
+        );
+    }
 
-
-public function responsible()
-{
-    return $this->belongsTo(
-        Employee::class,
-        'ProjectleaderByEmployee',
-        'idEmployee'
-    );
-}
+    public function responsible()
+    {
+        return $this->belongsTo(
+            Employee::class,
+            'responsible_idEmployee',
+            'idEmployee'
+        );
+    }
 
     public function projectTeams()
     {
@@ -87,5 +75,4 @@ public function responsible()
     {
         return $this->hasMany(Task::class, 'idProject', 'idProject');
     }
-
 }

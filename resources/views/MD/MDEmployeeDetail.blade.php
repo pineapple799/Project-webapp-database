@@ -308,18 +308,18 @@
 
                         if (!$attendance->check_in) {
 
-                            $status = 'Absent';
-                            $statusClass = 'red';
+                            $Status = 'Absent';
+                            $StatusClass = 'red';
 
                         } elseif ($attendance->check_in <= '09:00:00') {
 
-                            $status = 'On Time';
-                            $statusClass = 'green';
+                            $Status = 'On Time';
+                            $StatusClass = 'green';
 
                         } else {
 
-                            $status = 'Late';
-                            $statusClass = 'yellow';
+                            $Status = 'Late';
+                            $StatusClass = 'yellow';
 
                         }
 
@@ -349,8 +349,8 @@
                         <!-- Status -->
                         <td>
 
-                            <span class="status {{ $statusClass }}">
-                                {{ $status }}
+                            <span class="Status {{ $StatusClass }}">
+                                {{ $Status }}
                             </span>
 
                         </td>

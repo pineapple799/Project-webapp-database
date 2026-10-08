@@ -450,7 +450,7 @@ body {
    STATUS BADGE
 ========================================= */
 
-.status-badge {
+.Status-badge {
     display: inline-flex;
 
     align-items: center;
@@ -474,7 +474,7 @@ body {
    PENDING
 ========================================= */
 
-.status-pending {
+.Status-pending {
     background: #FFF3CD;
     color: #9A6700;
 }
@@ -484,7 +484,7 @@ body {
    APPROVED
 ========================================= */
 
-.status-approved {
+.Status-approved {
     background: #DFF5E5;
     color: #247A3D;
 }
@@ -494,7 +494,7 @@ body {
    REJECTED
 ========================================= */
 
-.status-rejected {
+.Status-rejected {
     background: #FDE2E2;
     color: #C03939;
 }

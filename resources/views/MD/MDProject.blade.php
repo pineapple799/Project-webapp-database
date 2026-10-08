@@ -35,7 +35,7 @@
         placeholder="Search Project Name, Code or Lead..."
     >
 
-    <select name="status">
+    <select name="Status">
 
         <option value="">
             All Status
@@ -43,21 +43,21 @@
 
         <option
             value="In Progress"
-            {{ $status == 'In Progress' ? 'selected' : '' }}
+            {{ $Status == 'In Progress' ? 'selected' : '' }}
         >
             In Progress
         </option>
 
         <option
             value="Review"
-            {{ $status == 'Review' ? 'selected' : '' }}
+            {{ $Status == 'Review' ? 'selected' : '' }}
         >
             Review
         </option>
 
         <option
             value="Completed"
-            {{ $status == 'Completed' ? 'selected' : '' }}
+            {{ $Status == 'Completed' ? 'selected' : '' }}
         >
             Completed
         </option>
@@ -86,12 +86,12 @@
             <tbody>
             @forelse($projects as $project)
                 <tr>
-                    <td><strong>{{ $project->Project_name }}</strong><br><span class="link">{{ $project->type_Project ?? '-' }}</span></td>
+                    <td><strong>{{ $project->Project_name }}</strong></td>
                     <td>{{ $project->idProject }}</td>
                     <td>{{ $project->responsible->Employee_Fname ?? '-' }} {{ $project->responsible->Employee_Lname ?? '' }}</td>
                     <td>{{ $project->projectTeams->pluck('team.TeamName')->filter()->join(', ') ?: '-' }}</td>
                     <td>{{ optional($project->Deadline)->format('d/m/Y') ?? '-' }}</td>
-                    <td><span class="status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
+                    <td><span class="Status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
                     <td><a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a></td>
                 </tr>
             @empty

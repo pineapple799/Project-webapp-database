@@ -252,13 +252,13 @@
 
                                 @if ($member->Is_primary)
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         Team Leader
                                     </span>
 
                                 @else
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         Member
                                     </span>
 
@@ -378,19 +378,19 @@
 
                                 @if ($projectStatus == 'Completed')
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         Completed
                                     </span>
 
                                 @elseif ($projectStatus == 'Review')
 
-                                    <span class="status yellow">
+                                    <span class="Status yellow">
                                         Review
                                     </span>
 
                                 @else
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         {{ $projectStatus ?: 'In Progress' }}
                                     </span>
 
@@ -401,7 +401,7 @@
 
                             <td>
 
-                                {{ $projectTeam->project->type_Project ?? '-' }}
+                                -
 
                             </td>
 

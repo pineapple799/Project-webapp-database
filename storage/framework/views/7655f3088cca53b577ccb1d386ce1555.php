@@ -91,11 +91,11 @@
                                 </td>
                                 <td>
                                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!$attendance): ?>
-                                        <span class="status-badge status-leave">No Data</span>
+                                        <span class="Status-badge Status-leave">No Data</span>
                                     <?php elseif($attendance->check_in >= '09:00:00'): ?>
-                                        <span class="status-badge status-late">Late</span>
+                                        <span class="Status-badge Status-late">Late</span>
                                     <?php else: ?>
-                                        <span class="status-badge status-ontime">On-Time</span>
+                                        <span class="Status-badge Status-ontime">On-Time</span>
                                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                 </td>
                             </tr>
@@ -113,24 +113,32 @@
             <h2>Project Process</h2>
         </div>
 
+        <form method="GET" class="filter-card">
+            <select class="filter-select" name="status" onchange="this.form.submit()">
+                <option value="All">All</option>
+                <option value="In Progress" <?php if(request('status') == 'In Progress'): echo 'selected'; endif; ?>>In Progress</option>
+                <option value="Completed" <?php if(request('status') == 'Completed'): echo 'selected'; endif; ?>>Completed</option>
+            </select>
+        </form>
+        
         <section class="stat-container">
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $Projects; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $project): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                 <div class="stat-card project-card">
                     <div class="project-header">
                         <h2><?php echo e($project['Project_name']); ?></h2>
-                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($project['status'] === 'Completed'): ?>
-                            <span class="project-status status-completed">
-                                <?php echo e($project['status']); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($project['Status'] === 'Completed'): ?>
+                            <span class="project-Status Status-completed">
+                                <?php echo e($project['Status']); ?>
 
                             </span>
-                        <?php elseif($project['status'] === 'In Progress'): ?>
-                            <span class="project-status status-progress">
-                                <?php echo e($project['status']); ?>
+                        <?php elseif($project['Status'] === 'In Progress'): ?>
+                            <span class="project-Status Status-progress">
+                                <?php echo e($project['Status']); ?>
 
                             </span>
                         <?php else: ?>
-                            <span class="project-status status-pending">
-                                <?php echo e($project['status']); ?>
+                            <span class="project-Status Status-pending">
+                                <?php echo e($project['Status']); ?>
 
                             </span>
                         <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
@@ -138,12 +146,20 @@
                     <div class="project-details">
                         <p><strong>Project ID:</strong><?php echo e($project['idProject']); ?></p>
                         <p><strong>Description:</strong><?php echo e($project['Description']); ?></p>
+                        <p><strong>Deadline:</strong><?php echo e($project['Deadline']); ?></p>
                     </div>
 
+                    <?php
+                        $totalWeight = $project->tasks->sum('Weight');
+                        $completedWeight = $project->tasks->where('Status', 'Completed')->sum('Weight');
+                        $progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2): 0;
+                    ?>
+
                     <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width:<?php echo e($project->progress); ?>;"
-                            aria-valuenow="<?php echo e($project->progress); ?>" aria-valuemin="0" aria-valuemax="100">
-                            <?php echo e($project->progress); ?>%
+                        
+                        <div class="progress-bar" role="progressbar" style="width:<?php echo e($progress); ?>%;"
+                            aria-valuenow="<?php echo e($progress); ?>%" aria-valuemin="0" aria-valuemax="100">
+                            <?php echo e($progress); ?>%
                         </div>
                     </div>
                 </div>

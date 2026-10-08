@@ -73,26 +73,11 @@
                     disabled
                 >
             </div>
-
-
-            <!-- Project Type -->
-            <div class="form-group">
-                <label>PROJECT TYPE</label>
-
-                <input
-                    type="text"
-                    name="type_Project"
-                    value="{{ old('type_Project') }}"
-                    placeholder="Web Application, Data, AI..."
-                >
-            </div>
-
-
             <!-- Project Responsible -->
             <div class="form-group">
                 <label>PROJECT RESPONSIBLE</label>
 
-                <select name="ProjectleaderByEmployee" required>
+                <select name="ProjectleaderByEmployee_idEmployee" required>
 
                     <option value="">
                         Select Project Responsible
@@ -102,7 +87,7 @@
 
                         <option
                             value="{{ $employee->idEmployee }}"
-                            @selected(old('ProjectleaderByEmployee') == $employee->idEmployee)
+                            @selected(old('ProjectleaderByEmployee_idEmployee') == $employee->idEmployee)
                         >
                             {{ $employee->Employee_Fname }}
                             {{ $employee->Employee_Lname }}
@@ -112,7 +97,7 @@
 
                 </select>
 
-                @error('ProjectleaderByEmployee')
+                @error('ProjectleaderByEmployee_idEmployee')
                     <span class="error">{{ $message }}</span>
                 @enderror
 

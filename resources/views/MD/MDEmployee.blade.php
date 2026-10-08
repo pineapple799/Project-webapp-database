@@ -54,7 +54,7 @@
             </h2>
 
             <p>
-                View employees and their attendance status.
+                View employees and their attendance Status.
             </p>
 
         </div>
@@ -274,28 +274,28 @@
 
                                 @if ($employeeStatus == 'On Time')
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         On Time
                                     </span>
 
 
                                 @elseif ($employeeStatus == 'Late')
 
-                                    <span class="status yellow">
+                                    <span class="Status yellow">
                                         Late
                                     </span>
 
 
                                 @elseif ($employeeStatus == 'Leave')
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         Leave
                                     </span>
 
 
                                 @else
 
-                                    <span class="status red">
+                                    <span class="Status red">
                                         Absent
                                     </span>
 

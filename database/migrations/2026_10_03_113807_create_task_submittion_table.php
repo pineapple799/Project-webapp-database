@@ -23,7 +23,7 @@ return new class extends Migration
 
             $table->string('file')->nullable();
 
-            $table->string('status')->default('in_progress');
+            $table->string('Status')->default('in_progress');
             $table->timestamp('submitted_at')->nullable();
             $table->timestamps();
         });

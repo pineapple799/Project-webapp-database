@@ -33,19 +33,20 @@
                         <input type="text" name="tasks[${taskIndex}][task_name]" placeholder="Enter task name" required>
                     </div>
                 </div>
-
-                <div class="form-group">
-                    <label>Task Description</label>
-                    <div class="textarea-box">
-                        <textarea name="tasks[${taskIndex}][description]" placeholder="Describe this task" required></textarea>
-                    </div>
-                </div>
-
                 <div class="task-bottom-row">
                     <div class="form-group task-weight">
                         <label>Weight</label>
                         <div class="input-box">
                             <input type="number" name="tasks[${taskIndex}][weight]" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="task-bottom-row">
+                    <div class="form-group task-weight">
+                        <label>Deadline</label>
+                        <div class="input-box">
+                            <input type="date" name="tasks[${taskIndex}][deadline]" required>
                         </div>
                     </div>
                 </div>
@@ -197,26 +198,23 @@
                             <input type="text" name="tasks[0][task_name]" placeholder="Enter task name" required>
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Task Description</label>
-
-                        <div class="textarea-box">
-                            <textarea name="tasks[0][description]" placeholder="Describe this task" required></textarea>
-                        </div>
-                    </div>
-
                     <div class="task-bottom-row">
                         <div class="form-group task-weight">
                             <label>Weight</label>
-
                             <div class="input-box">
-                                <input type="number" name="tasks[0][weight]" placeholder="0-100" min="0" max="100"
-                                    required>
+                                <input type="number" name="tasks[0][weight]" placeholder="0-100" min="0" max="100"required>
                             </div>
                         </div>
                     </div>
-
+                    <br>
+                    <div class="task-bottom-row">
+                        <div class="form-group task-weight">
+                            <label>Deadline</label>
+                            <div class="input-box">
+                                <input type="date" name="tasks[0][deadline]" required>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

@@ -17,8 +17,8 @@
             <h1>Assign Task</h1>
             <p>Create and assign new tasks to maintain a balanced workload across your team.</p>
         </header>
-    
-        @if (session("success"))    
+
+        @if (session("success"))
             <div class="flash-success">
                 {{session("success")}}
             </div>
@@ -38,72 +38,78 @@
                     <th>Weight</th>
                 </tr>
 
-                @forelse($Tasks as $Task)
+                @forelse($Tasks as $row)
                     <tr>
-                        <td>{{ $Task->NameTask }}</td>
-                        <td>{{ $Task->Status}}</td>
-                        <td>{{ $Task->created_at }}</td>
-                        <td>{{ $Task->Weight }}%</td>
+                        <td>{{ $row->NameTask }}</td>
+                        <td>{{ $row->Status }}</td>
+                        <td>{{ $row->created_at }}</td>
+                        <td>{{ $row->Weight }}%</td>
                     </tr>
                 @empty
-                    <td>
-                    <td colspan="2">
-                        <p>Empty</p>
-                    </td>
-                    </td>
+                    <tr>
+                        <td colspan="4">
+                            <p>Empty</p>
+                        </td>
+                    </tr>
                 @endforelse
             </table>
         </div>
-        
-        
-        <div class="select">
-            <h4>Select Employee</h4>
-            <form action="{{ route("TLassign_store") }}" method="post">
-                @csrf
-                <select name="task_id" class="form-select" aria-label="Default select example" >
-                    <option value="" selected>-- Select Task --</option>
-                    @foreach ($Tasks as $Task)
-                        @if ($Task->Status == "In Progress")
-                            <option value="{{ $Task->idTask }}">
-                                {{ $Task->NameTask }}
-                            </option>    
-                        @endif
-                    @endforeach
-                </select>
+        <br>
 
+        <h4>Select Task</h4>
 
-                <div class="row">
-                    @foreach ($Members as $Member)
-                        <div class="col-md-4 mb-3">
-                            <label class="employee-box">
-                                <input type="checkbox" name="employees[]" value="{{ $Member->Employee->idEmployee }}">
-                                <div class="employee-info">
-                                    <h5>
-                                        {{ $Member->Employee->Employee_Fname }}
-                                        {{ $Member->Employee->Employee_Lname }}
-                                    </h5>
-                                    <p>
-                                        ID: {{ $Member->Employee->idEmployee }}
-                                        Task: {{$Member->task_count}}
-                                        Weight: {{$Member->workload}}
-                                    </p>
-                                </div>
-                            </label>
-                        </div>
-                    @endforeach
-                </div>
+        <form method="GET" class="filter-card">
+            <label>Team</label><br>
+            <select class="filter-select" name="Team" onchange="this.form.submit()">
+                @foreach ($Teams as $te)
+                <option value="{{ $te->idTeam }}" @selected($Team == $te->idTeam)>{{ $te->TeamName }}</option>
+                @endforeach
+            </select>
+            <label>Team</label><br>
+            <select class="filter-select" name="Task" onchange="this.form.submit()">
+                @foreach ($Tasks as $t)
+                    <option value="{{ $t->idTask }}" @selected($Task == $t->idTask)>{{ $t->NameTask }}</option>
+                @endforeach
+            </select>
+        </form>
 
+        @if ($Task)
+            <div class="select">
+                <form action="{{ route('TLassign_store') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="team_id" value="{{ $Team}}">
+                    <input type="hidden" name="task_id" value="{{ $Task }}">
 
+                    <div class="row">
+                        @foreach ($Members as $Member)
+                            @php
+                                $isAssigned = $Member->taskAssignments->contains('idTask', $Task);
+                            @endphp
 
-                <button type="submit" class="btn btn-primary" onclick="are_you_sure()">
-                    Assign Task
-                </button>
-            </form>
-        </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="employee-box">
+                                    <input type="checkbox" name="employees[]" value="{{ $Member->Employee->idEmployee }}" @checked($isAssigned)>
+                                    <div class="employee-info">
+                                        <h5>{{ $Member->Employee->Employee_Fname }} {{ $Member->Employee->Employee_Lname }}</h5>
+                                        <p>
+                                            ID: {{ $Member->Employee->idEmployee }}
+                                            Task: {{ $Member->task_count }}
+                                            Weight: {{ $Member->workload }}
+                                        </p>
+                                    </div>
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" onclick="return are_you_sure()">Save AssignTask</button>
+                </form>
+            </div>
+        @endif
 
         <script>
             function are_you_sure() {
-                return confirm("Are you sure you want to assign this task?");   
+                return confirm("Are you sure you want to assign this task?");
             }
         </script>
 

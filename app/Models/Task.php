@@ -4,14 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Facades\DB;
 
 class Task extends Model
 {
+    use SoftDeletes;
 
     protected $table = 'Task';
     protected $primaryKey = 'idTask';
@@ -21,27 +18,40 @@ class Task extends Model
 
     protected $fillable = [
         'idTask',
-        'Task_name',
+        'NameTask',
         'Status',
         'Weight',
-        'Description',
         'idProject',
+        'Deadline',
     ];
 
     protected $casts = [
-        'deleted_at' => 'datetime',
+        'Weight' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
 
-
     protected static function boot()
     {
-        return $this->belongsTo(
-            Project::class,
-            'idProject',
-            'idProject'
-        );
+        parent::boot();
+
+        static::creating(function ($task) {
+            if (!empty($task->idTask)) {
+                return;
+            }
+
+            $latest = self::withTrashed()
+                ->orderBy('idTask', 'desc')
+                ->lockForUpdate()
+                ->first();
+
+            $number = $latest ? (int) substr($latest->idTask, 3) : 0;
+            $task->idTask = 'TSK' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+
+            if (empty($task->Status)) {
+                $task->Status = 'Pending';
+            }
+        });
     }
 
     public function project()

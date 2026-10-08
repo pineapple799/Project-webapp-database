@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Department extends Model
 {
@@ -16,11 +16,11 @@ class Department extends Model
     protected $keyType = 'string';
     public $timestamps = true;
 
-
     protected $fillable = [
         'idDepartment',
         'DepartmentName',
     ];
+
     protected static function boot()
     {
         parent::boot();
@@ -30,20 +30,13 @@ class Department extends Model
                 return;
             }
 
-            DB::transaction(function () use ($department) {
-                $latest = self::orderBy('idDepartment', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idDepartment', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (!$latest) {
-                    $newId = 'DEP001';
-                } else {
-                    $number = (int) substr($latest->idDepartment, 3);
-                    $newId = 'DEP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
-                }
-
-                $department->idDepartment = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idDepartment, 1) : 0;
+            $department->idDepartment = 'D' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
 

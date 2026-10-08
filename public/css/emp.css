@@ -240,7 +240,7 @@ body {
 }
 
 /* Status badges */
-.leave-status {
+.leave-Status {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -250,17 +250,17 @@ body {
     font-weight: 600;
 }
 
-.leave-status-approved {
+.leave-Status-approved {
     background-color: #dcfce7;
     color: #16a34a;
 }
 
-.leave-status-pending {
+.leave-Status-pending {
     background-color: #ffedd5;
     color: #ea580c;
 }
 
-.leave-status-rejected {
+.leave-Status-rejected {
     background-color: #fee2e2;
     color: #dc2626;
 }
@@ -377,7 +377,7 @@ body {
     border-top: none;
 }
 
-.attendance-status {
+.attendance-Status {
     display: inline-flex;
     align-items: center;
     padding: 4px 12px;
@@ -386,17 +386,17 @@ body {
     font-weight: 600;
 }
 
-.attendance-status.normal {
+.attendance-Status.normal {
     background-color: #dcfce7;
     color: #16a34a;
 }
 
-.attendance-status.late {
+.attendance-Status.late {
     background-color: #ffedd5;
     color: #ea580c;
 }
 
-.attendance-status.absent {
+.attendance-Status.absent {
     background-color: #fee2e2;
     color: #dc2626;
 }
@@ -441,7 +441,7 @@ body {
     gap: 8px;
 }
 
-.task-status {
+.task-Status {
     display: inline-flex;
     align-items: center;
     padding: 4px 10px;
@@ -450,17 +450,17 @@ body {
     font-weight: 600;
 }
 
-.task-status.in-progress {
+.task-Status.in-progress {
     background-color: #334EAC;
     color: #ffffff;
 }
 
-.task-status.pending {
+.task-Status.pending {
     background-color: #f1f5f9;
     color: #475569;
 }
 
-.task-status.completed {
+.task-Status.completed {
     background-color: #dcfce7;
     color: #16a34a;
 }
@@ -509,7 +509,7 @@ body {
     color: #0f172a;
 }
 
-.leave-status {
+.leave-Status {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -520,17 +520,17 @@ body {
     white-space: nowrap;
 }
 
-.leave-status-approved {
+.leave-Status-approved {
     background-color: #dcfce7;
     color: #16a34a;
 }
 
-.leave-status-pending {
+.leave-Status-pending {
     background-color: #ffedd5;
     color: #ea580c;
 }
 
-.leave-status-rejected {
+.leave-Status-rejected {
     background-color: #fee2e2;
     color: #dc2626;
 }

@@ -8,27 +8,35 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Task
-        Schema::table('Task', function (Blueprint $table) {
-            $table->string('Description', 500)->nullable();
-        });
+        // ลบ Description จาก Task ถ้ามี
+        if (Schema::hasColumn('Task', 'Description')) {
+            Schema::table('Task', function (Blueprint $table) {
+                $table->dropColumn('Description');
+            });
+        }
 
-        // TaskAssignment
-        Schema::table('TaskAssignment', function (Blueprint $table) {
-            $table->char('AssignedByEmployee_idEmployee', 6)->nullable();
-        });
+        // ลบ AssignedByEmployee_idEmployee จาก TaskAssignment ถ้ามี
+        if (Schema::hasColumn('TaskAssignment', 'AssignedByEmployee_idEmployee')) {
+            Schema::table('TaskAssignment', function (Blueprint $table) {
+                $table->dropColumn('AssignedByEmployee_idEmployee');
+            });
+        }
     }
 
     public function down(): void
     {
-        // Task
-        Schema::table('Task', function (Blueprint $table) {
-            $table->dropColumn('Description');
-        });
+        // เอา Description กลับมาใน Task
+        if (!Schema::hasColumn('Task', 'Description')) {
+            Schema::table('Task', function (Blueprint $table) {
+                $table->string('Description', 500)->nullable();
+            });
+        }
 
-        // TaskAssignment
-        Schema::table('TaskAssignment', function (Blueprint $table) {
-            $table->dropColumn('AssignedByEmployee_idEmployee');
-        });
+        // เอา AssignedByEmployee_idEmployee กลับมาใน TaskAssignment
+        if (!Schema::hasColumn('TaskAssignment', 'AssignedByEmployee_idEmployee')) {
+            Schema::table('TaskAssignment', function (Blueprint $table) {
+                $table->char('AssignedByEmployee_idEmployee', 6)->nullable();
+            });
+        }
     }
 };

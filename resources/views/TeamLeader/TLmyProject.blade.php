@@ -13,7 +13,7 @@
     <main class="main-content">
         <header class="header-section">
             <h1>My Projects</h1>
-            <p>View your assigned projects, status, and progress.</p>
+            <p>View your assigned projects, Status, and progress.</p>
         </header>
 
         <section class="stats-container">
@@ -43,22 +43,22 @@
 
         <section class="stat-container">
             @forelse($Projects as $project)
-                @if ($project->status == 'In Progress' || $project->status == 'Pending')
+                @if ($project->Status == 'In Progress' || $project->Status == 'Pending')
                     <div class="stat-card">
                         <a href="{{ route('TLaddTask', ['idProject' => $project['idProject']]) }}">
                             <h2>{{ $project['Project_name'] }}</h2>
                             <h4>Project ID: {{ $project['idProject'] }}</h4>
                             <p>Description : {{ $project['Description'] }}</p>
                             <h5 class="
-                                @if ($project->status == "Pending")
+                                @if ($project->Status == "Pending")
                                     Pending
-                                @elseif($project->status == "In Progress")
+                                @elseif($project->Status == "In Progress")
                                     In-progress
                                 @else
                                     Completed
                                 @endif
                             
-                                ">{{ $project['status'] }}</h5>
+                                ">{{ $project['Status'] }}</h5>
                         </a>
                     </div>
                 @endif
