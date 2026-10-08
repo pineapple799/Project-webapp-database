@@ -172,7 +172,7 @@
 
                     </table>
 
-                    <a class="history-link" href="#">
+                    <a class="history-link" href="{{ route('EmployeeEmployeeLeaveHistory') }}">
                         View All History →
                     </a>
 

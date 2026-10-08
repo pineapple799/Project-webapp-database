@@ -48,7 +48,7 @@ class EMPcontroller
 
     public function employeeAttendance(Request $request)
     {
-        return $this->showAttendance('EmployeeTimeAttendanceSystem');
+        return $this->showAttendance('Emp.EmployeeTimeAttendanceSystem');
     }
 
     public function teamLeaderAttendance()
@@ -254,7 +254,7 @@ class EMPcontroller
             ->orderBy('LeaveRequest.start_date', 'desc')
             ->paginate(10)
             ->withQueryString();
-        return view('EmployeeEmployeeLeaveHistory', compact('attendances'));
+        return view('Emp.EmployeeEmployeeLeaveHistory', compact('attendances'));
     }
     public function tasks()
     {

@@ -88,9 +88,9 @@ Route::middleware(['auth', 'role:R003'])->group(function () {
 
 // -------------------- Employee (R004) --------------------
 Route::middleware(['auth', 'role:R004'])->group(function () {
-    Route::get('/emp/dashboard', [EMPcontroller::class, 'dashboard'])->name('EmpDashboard');
+    Route::get('/emp/dashboard', [EMPcontroller::class, 'attendance'])->name('EmpDashboard');
+    Route::get('/emp/attendance', [EMPcontroller::class, 'employeeAttendance'])->name('EmpAttendance');
     Route::get('/emp/task', [EMPcontroller::class, 'tasks'])->name('EmpTask');
-    Route::get('/emp/attendance', [EMPcontroller::class, 'attendance'])->name('EmpAttendance');
     Route::get('/emp/attendance/system', [EMPcontroller::class, 'employeeAttendance'])->name('attendance');
     Route::post('/emp/attendance/clock-in', [EMPcontroller::class, 'clockIn'])->name('attendance.clockIn');
     Route::post('/emp/attendance/clock-out', [EMPcontroller::class, 'clockOut'])->name('attendance.clockOut');

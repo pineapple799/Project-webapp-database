@@ -22,10 +22,6 @@ body {
 ========================================= */
 
 .main-content {
-    margin-left: 230px;
-
-    width: calc(100% - 230px);
-
     min-height: 100vh;
 
     padding: 38px 42px;
@@ -626,10 +622,6 @@ body {
     }
 
     .main-content {
-        margin-left: 200px;
-
-        width: calc(100% - 200px);
-
         padding: 25px 20px;
     }
 
@@ -652,9 +644,12 @@ body {
         height: auto;
     }
 
-    .main-content {
-        margin-left: 0;
+    /* nav ไม่ลอยแล้ว จึงไม่ต้องเว้นที่ซ้าย */
+    body {
+        padding-left: 0;
+    }
 
+    .main-content {
         width: 100%;
 
         padding: 20px;
