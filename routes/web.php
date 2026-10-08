@@ -4,10 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HrEmployeeLeaveHistoryController;
 use App\Http\Controllers\EmployeeEmployeeLeaveHistoryController;
 use App\Http\Controllers\EmployeeAttendanceController;
+use App\Http\Controllers\TaskEmployeeController;
+use App\Http\Controllers\Empcontroller;
 
 
-// Dashboard
-Route::view('/', 'HrDashboard')->name('dashboard');
+// Home
+Route::view('/', 'HrDashboard')->name('home');
 
 
 // HR Employee Leave History
@@ -15,15 +17,16 @@ Route::get('/HrEmployeeLeaveHistory', [HrEmployeeLeaveHistoryController::class, 
     ->name('HrEmployeeLeaveHistory');
 
 
-// Employee Leave History
-Route::get('/EmployeeEmployeeLeaveHistory', [EmployeeEmployeeLeaveHistoryController::class, 'index'])
-    ->name('EmployeeEmployeeLeaveHistory');
+Route::get(
+    '/emp/Task',
+    [TaskEmployeeController::class, 'index']
+)->name('EmpTask');
 
-
-// Employee Attendance
-Route::get('/EmployeeAttendance', [EmployeeAttendanceController::class, 'index'])
-    ->name('attendance');
-
+// Task Detail
+Route::get(
+    '/emp/Task/{id}',
+    [TaskEmployeeController::class, 'show']
+)->name('EmpTaskDetail');
 
 // Team Leader Attendance
 Route::get('/TeamLeaderAttendance', [EmployeeAttendanceController::class, 'teamLeader'])
@@ -38,7 +41,6 @@ Route::post('/Attendance/clock-in', [EmployeeAttendanceController::class, 'clock
 // Clock Out
 Route::post('/Attendance/clock-out', [EmployeeAttendanceController::class, 'clockOut'])
     ->name('attendance.clockOut');
-
 
 // Laravel Authentication Dashboard
 Route::middleware(['auth', 'verified'])->group(function () {
