@@ -26,7 +26,7 @@ class Project extends Model
         'Status',
         'Description',
         'Deadline',
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
     ];
 
     protected $casts = [
@@ -63,7 +63,7 @@ class Project extends Model
 {
     return $this->belongsTo(
         Employee::class,
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
         'idEmployee'
     );
 }
@@ -72,7 +72,7 @@ public function responsible()
 {
     return $this->belongsTo(
         Employee::class,
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
         'idEmployee'
     );
 }

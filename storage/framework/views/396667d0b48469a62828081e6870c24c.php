@@ -404,7 +404,7 @@
 
         <a
             class="btn gray"
-            href="<?php echo e(route('MDEmployee')); ?>"
+            href="<?php echo e(route('MDashboard')); ?>"
         >
             Back to Employee
         </a>

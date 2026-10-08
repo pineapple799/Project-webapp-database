@@ -388,7 +388,7 @@
 
         <a
             class="btn gray"
-            href="{{ route('MDEmployee') }}"
+            href="{{ route('MDashboard') }}"
         >
             Back to Employee
         </a>

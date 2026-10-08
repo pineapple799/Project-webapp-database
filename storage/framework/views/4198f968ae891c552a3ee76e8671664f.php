@@ -152,7 +152,7 @@
 
                             /*
                              * ============================
-                             * Attendance วันนี้
+                             * Today's attendance
                              * ============================
                              */
 
@@ -172,7 +172,7 @@
 
                             /*
                              * ============================
-                             * Leave วันนี้
+                             * Leave today
                              * ============================
                              */
 
@@ -377,4 +377,5 @@
 
 </body>
 
-</html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDEmployee.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDEmployee.blade.php ENDPATH**/ ?>

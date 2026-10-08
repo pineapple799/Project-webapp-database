@@ -386,7 +386,7 @@
 
                         <option
                             value="<?php echo e($employee->idEmployee); ?>"
-                            <?php echo e(old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee) == $employee->idEmployee ? 'selected' : ''); ?>
+                            <?php echo e(old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee_idEmployee) == $employee->idEmployee ? 'selected' : ''); ?>
 
                         >
 
@@ -713,4 +713,5 @@
 
 </body>
 
-</html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDProjectDetail.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDProjectDetail.blade.php ENDPATH**/ ?>
