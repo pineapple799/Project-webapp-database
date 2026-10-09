@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/taskemp.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"rel="stylesheet">
     <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Employee Attendance</title>
@@ -87,47 +88,52 @@
 
                 @foreach ($TaskAssigned as $TaskAssigns)
 
-                    <div class="task-item">
+                    @if ($TaskAssigns->task)
+                        <a href="{{ route('EmpTaskShow', $TaskAssigns->task->idTask) }}" class="task-item task-item-link">
 
-                        <div class="task-top">
+                            <div class="task-top">
+                                <h3>
+                                    {{ $TaskAssigns->task->NameTask ?? 'No task' }}
+                                </h3>
+                            </div>
 
-                            <h3>
-                                {{ $TaskAssigns->task->NameTask ?? 'No task' }}
-                            </h3>
+                            <div class="task-bottom">
 
-                            
+                                @php
+                                    $endDate = \Carbon\Carbon::parse(
+                                        $TaskAssigns->task->EndDate
+                                    );
 
-                        </div>
+                                    $daysLeft = $endDate->diffInDays(now(), false);
 
-                        <div class="task-bottom">
+                                    if ($daysLeft >= 0) {
+                                        $dueClass = 'due-urgent';
+                                    } elseif ($daysLeft >= -2) {
+                                        $dueClass = 'due-warning';
+                                    } else {
+                                        $dueClass = 'due-normal';
+                                    }
+                                @endphp
 
-                            @php
-                                $daysLeft = \Carbon\Carbon::parse($TaskAssigns->task->EndDate)->diffInDays(now(), false);
-                                // diffInDays(now(), false) is negative if EndDate is in the future
-                                if ($daysLeft >= 0) {
-                                    $dueClass = 'due-urgent';   // overdue or due today
-                                } elseif ($daysLeft >= -2) {
-                                    $dueClass = 'due-warning';  // due within 2 days
-                                } else {
-                                    $dueClass = 'due-normal';   // plenty of time
-                                }
-                            @endphp
+                                <span class="task-due {{ $dueClass }}">
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{ $endDate->format('d M') }}
+                                </span>
 
-                            <span class="task-due {{ $dueClass }}">
-                                <i class="fa-regular fa-clock"></i>
-                                {{ \Carbon\Carbon::parse($TaskAssigns->task->EndDate)->format('d M') }}
-                            </span>
+                                <span class="task-status in-progress">
+                                    {{ $TaskAssigns->task->Status ?? 'No status' }}
+                                </span>
 
-                            <span class="task-status in-progress">
-                                {{ $TaskAssigns->task->Status ?? 'No status' }}
-                            </span>
-                        </div>
+                            </div>
 
-                    </div>
+                        </a>
+                    @endif
 
                 @endforeach
 
             </div>
+
+
 
         </section>
 

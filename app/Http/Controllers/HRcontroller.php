@@ -244,7 +244,6 @@ class HRcontroller
                 }
 
                 $allRows[] = [
-                    'avatar' => '',
                     'initials' => $this->initials($fullName),
                     'name' => $fullName,
                     'emp_id' => $employee->idEmployee,
@@ -379,8 +378,7 @@ class HRcontroller
             $employee = Employee::with(['department', 'role'])->findOrFail($id);
             $fullname = trim($employee->Employee_Fname.' '.$employee->Employee_Lname);
             $initials = $this->initials($fullname);
-            $avatar = '';
-            return view('HR.HrProfileOverviewEmployee', compact('employee', 'initials', 'avatar'));
+            return view('HR.HrProfileOverviewEmployee', compact('employee', 'initials'));
         }
 
 
