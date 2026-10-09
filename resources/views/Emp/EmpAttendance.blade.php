@@ -189,20 +189,6 @@
 
             </div>
 
-
-            <div class="leave-balance">
-
-                <h3>Leave Balance</h3>
-
-                <p>2026 Calendar</p>
-
-                <div class="balance-number">
-                    7
-                    <span>/ 15 Days</span>
-                </div>
-
-            </div>
-
         </div>
 
     </section>

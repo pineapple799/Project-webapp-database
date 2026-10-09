@@ -248,3 +248,16 @@
 * {
     font-family: 'Inter', 'Noto Sans Thai', sans-serif;
 }
+
+a.task-card-full {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+a.task-card-full:hover {
+    border-color: #334EAC;
+    box-shadow: 0 4px 12px rgba(51, 78, 172, 0.12);
+    transform: translateY(-2px);
+}

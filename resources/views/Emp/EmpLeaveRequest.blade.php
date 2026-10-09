@@ -24,11 +24,11 @@
                     @csrf
                     @php
                         $leaveTypeLabels = [
-                            'TL1' => 'Sick Leave',
-                            'TL2' => 'Annual Leave',
-                            'TL3' => 'Personal Leave',
-                            'TL4' => 'Maternity Leave',
-                            'TL5' => 'Ordination Leave',
+                            'L01' => 'Annual Leave',
+                            'L02' => 'Sick Leave',
+                            'L03' => 'Personal Leave',
+                            'L04' => 'Maternity Leave',
+                            'L05' => 'Ordination Leave',
                         ];
                     @endphp
                     <div class="form-row">
