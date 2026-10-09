@@ -7,7 +7,7 @@ use App\Models\Employee;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class MDAttendanceController extends Controller
+class MDAttendanceController
 {
     public function MDAttendance()
     {

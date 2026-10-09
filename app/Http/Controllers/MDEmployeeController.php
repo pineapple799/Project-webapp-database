@@ -9,7 +9,7 @@ use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
-class MDEmployeeController extends Controller
+class MDEmployeeController
 {
     use ResolvesDepartment;
 

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
+    <title>Document</title>
+</head>
+
+
+<body>
+    @include('TeamLeader.nav')
+    
+    <main class="main-content">
+
+        <header class="header-section">
+            <h1>TL Task Management</h1>
+            <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
+        </header>
+
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        {{-- Table --}}
+        <div class="table-card">
+            <table class="attendance-table">
+
+                <thead>
+                    <tr>
+                        <th>TaskName</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>submitted_at</th>
+                        <th>Management</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+                    @forelse ($leaveRequests as $leq)
+                        <tr>
+                            <td class="emp-profile">
+                                {{ $leq->employee->Employee_Fname }} {{ $leq->employee->Employee_Lname }}
+                            </td>
+                            <td class="text-muted">
+                                {{ \Carbon\Carbon::parse($leq->start_date)->format('d') }}
+                                -
+                                {{ \Carbon\Carbon::parse($leq->end_date)->format('d M') }}
+                            </td>
+                            <td class="text-muted">
+                                {{$leq->typeLeave->Type_Leave_Name }}
+                            </td>
+                            <td class="text-muted">{{ $leq->reason }}</td>
+
+                            <td>{{ $leq->Status }}</td>
+                            @if ($leq->Status === 'Pending')
+
+                                <td class="management-buttons">
+                                    <form action="{{ route('TLleave.approved', $leq->idLeaveRequest)}}" method="POST"
+                                        style="display:inline;" onsubmit="return confirm('ยืนยันการอนุมัติใบลานี้หรือไม่?')">
+
+                                        @csrf
+                                        <button type="submit" class="btn-approved">Approved</button>
+                                    </form>
+
+                                    <button type="button" class="btn-reject"
+                                        onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
+                                        Reject
+                                    </button>
+
+                                    <dialog id="rejectModal{{ $leq->idLeaveRequest }}"
+                                        style="border-radius:8px; border:none; padding:20px; width:320px;">
+                                        <form action="{{ route('TLleave.reject', $leq) }}" method="POST">
+                                            @csrf
+                                            <p style="margin-top:0;"><strong>เหตุผลในการปฏิเสธ</strong></p>
+                                            <textarea name="reject_reason" rows="4" required
+                                                style="width:100%; box-sizing:border-box;"
+                                                placeholder="ระบุเหตุผล..."></textarea>
+
+                                            <div style="margin-top:12px; text-align:right;">
+                                                <button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button>
+                                                <button type="submit" class="btn-reject">ยืนยันปฏิเสธ</button>
+                                            </div>
+                                        </form>
+                                    </dialog>
+                                </td>
+
+                            @elseif($leq->Status === 'Rejected')
+                                <td>
+                                    <form action="">
+                                        @csrf
+                                        <button type="submit">View More</a></button>
+                                    </form>
+                                </td>
+
+                            @else
+                                <td>-</td>
+
+                            @endif
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-muted">Not Found</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+</body>
+</html>

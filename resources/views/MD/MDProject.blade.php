@@ -37,40 +37,39 @@
     >
 
     <select name="Status">
-
+        
         <option value="">
             All Status
         </option>
 
         <option
             value="In Progress"
-            {{ $Status == 'In Progress' ? 'selected' : '' }}
+            {{ $status == 'In Progress' ? 'selected' : '' }}
         >
             In Progress
         </option>
 
         <option
             value="Review"
-            {{ $Status == 'Review' ? 'selected' : '' }}
+            {{ $status == 'Review' ? 'selected' : '' }}
         >
             Review
         </option>
 
         <option
             value="Completed"
-            {{ $Status == 'Completed' ? 'selected' : '' }}
+            {{ $status == 'Completed' ? 'selected' : '' }}
         >
             Completed
         </option>
 
     </select>
-
     <button
-        type="submit"
-        class="btn"
+    type="submit"
+    class="btn"
     >
-        Search
-    </button>
+    Search
+</button>
 
     <a
         href="{{ route('MDCreateProject') }}"

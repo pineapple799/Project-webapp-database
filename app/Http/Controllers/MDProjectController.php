@@ -10,7 +10,7 @@ use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class MDProjectController extends Controller
+class MDProjectController
 {
     use ResolvesDepartment;
 
@@ -19,8 +19,7 @@ class MDProjectController extends Controller
         $departmentId = $this->departmentId();
 
         $search = trim($request->search ?? '');
-        $status = $request->status ?? '';
-
+        $status = $request->Status ?? '';
         $query = Project::with([
             'responsible',
             'projectTeams.team'
