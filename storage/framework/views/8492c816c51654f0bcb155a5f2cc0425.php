@@ -1,0 +1,61 @@
+<?php
+if (!function_exists('_8492c816c51654f0bcb155a5f2cc0425')):
+function _8492c816c51654f0bcb155a5f2cc0425($__blaze, $__data = [], $__slots = [], $__bound = [], $__keys = [], $__this = null) {
+$__env = $__blaze->env;
+$__slots['slot'] ??= new \Illuminate\View\ComponentSlot('');
+if (($__data['attributes'] ?? null) instanceof \Illuminate\View\ComponentAttributeBag) { $__data = $__data + $__data['attributes']->all(); unset($__data['attributes']); }
+extract($__slots, EXTR_SKIP); unset($__slots);
+extract($__data, EXTR_SKIP);
+$attributes = \Livewire\Blaze\Runtime\BlazeAttributeBag::make($__data, $__bound, $__keys);
+unset($__data, $__bound, $__keys);
+ob_start();
+?>
+
+
+
+<?php
+$__defaults = [
+    'variant' => null,
+    'size' => null,
+    'name' => null,
+];
+$variant ??= $attributes['variant'] ?? $__defaults['variant']; unset($attributes['variant']);
+$size ??= $attributes['size'] ?? $__defaults['size']; unset($attributes['size']);
+$name ??= $attributes['name'] ?? $__defaults['name']; unset($attributes['name']);
+unset($__defaults);
+?>
+
+<?php
+// We only want to show the name attribute on the checkbox if it has been set
+// manually, but not if it has been set from the wire:model attribute...
+$showName = isset($name);
+
+if (! isset($name)) {
+    $name = $attributes->whereStartsWith('wire:model')->first();
+}
+
+$classes = Flux::classes()
+    ->add('flex flex-wrap gap-2')
+    ;
+?>
+
+<?php if (!function_exists('_f62cf9d0cc27ef804acbbb2905acb1b4')) { $__blaze->compile('C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\vendor\livewire\flux\src/../stubs/resources/views/flux/with-field.blade.php', $__blaze->compiledPath.'/f62cf9d0cc27ef804acbbb2905acb1b4.php'); require $__blaze->compiledPath.'/f62cf9d0cc27ef804acbbb2905acb1b4.php'; } ?>
+<?php if (isset($__slotsf62cf9d0cc27ef804acbbb2905acb1b4)) { $__slotsStackf62cf9d0cc27ef804acbbb2905acb1b4[] = $__slotsf62cf9d0cc27ef804acbbb2905acb1b4; } ?>
+<?php if (isset($__attrsf62cf9d0cc27ef804acbbb2905acb1b4)) { $__attrsStackf62cf9d0cc27ef804acbbb2905acb1b4[] = $__attrsf62cf9d0cc27ef804acbbb2905acb1b4; } ?>
+<?php $__attrsf62cf9d0cc27ef804acbbb2905acb1b4 = ['attributes' => $attributes]; ?>
+<?php $__slotsf62cf9d0cc27ef804acbbb2905acb1b4 = []; ?>
+<?php $__blaze->pushData($__attrsf62cf9d0cc27ef804acbbb2905acb1b4); ?>
+<?php ob_start(); ?>
+    <ui-checkbox-group <?php echo e($attributes->class($classes)); ?> <?php if($showName): ?> name="<?php echo e($name); ?>" <?php endif; ?> data-flux-checkbox-group-buttons>
+        <?php echo e($slot); ?>
+
+    </ui-checkbox-group>
+<?php $__slotsf62cf9d0cc27ef804acbbb2905acb1b4['slot'] = new \Illuminate\View\ComponentSlot(trim(ob_get_clean()), []); ?>
+<?php $__blaze->pushSlots($__slotsf62cf9d0cc27ef804acbbb2905acb1b4); ?>
+<?php _f62cf9d0cc27ef804acbbb2905acb1b4($__blaze, $__attrsf62cf9d0cc27ef804acbbb2905acb1b4, $__slotsf62cf9d0cc27ef804acbbb2905acb1b4, ['attributes'], [], $__this ?? (isset($this) ? $this : null)); ?>
+<?php if (! empty($__slotsStackf62cf9d0cc27ef804acbbb2905acb1b4)) { $__slotsf62cf9d0cc27ef804acbbb2905acb1b4 = array_pop($__slotsStackf62cf9d0cc27ef804acbbb2905acb1b4); } ?>
+<?php if (! empty($__attrsStackf62cf9d0cc27ef804acbbb2905acb1b4)) { $__attrsf62cf9d0cc27ef804acbbb2905acb1b4 = array_pop($__attrsStackf62cf9d0cc27ef804acbbb2905acb1b4); } ?>
+<?php $__blaze->popData(); ?>
+<?php
+echo ltrim(ob_get_clean());
+} endif; ?><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\vendor\livewire\flux\stubs\resources\views\flux\checkbox\group\variants\buttons.blade.php ENDPATH**/ ?>

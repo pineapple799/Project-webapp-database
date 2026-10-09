@@ -330,7 +330,7 @@
 
                         <!-- Date -->
                         <td>
-                            {{ optional($attendance->Date)->format('d/m/Y') }}
+                            {{ $attendance->date_display }}
                         </td>
 
 

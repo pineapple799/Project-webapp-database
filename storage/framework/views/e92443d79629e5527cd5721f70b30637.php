@@ -134,16 +134,8 @@
 
                 <div class="value">
 
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($project->Deadline): ?>
+                    <?php echo e($deadlineDisplay); ?>
 
-                        <?php echo e(\Carbon\Carbon::parse($project->Deadline)->format('d/m/Y')); ?>
-
-
-                    <?php else: ?>
-
-                        -
-
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                 </div>
 
@@ -364,8 +356,20 @@
                     type="date"
                     name="Deadline"
                     value="<?php echo e(old('Deadline', $project->Deadline)); ?>"
+                    min="<?php echo e($project->Deadline && $project->Deadline->lt(today()) ? $project->Deadline->toDateString() : today()->toDateString()); ?>"
                     class="info-value"
                 >
+
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['Deadline'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                    <span class="error"><?php echo e($message); ?></span>
+                <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
             </div>
 

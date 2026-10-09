@@ -421,17 +421,7 @@
 
                             <td>
 
-                                @if ($projectTeam->project?->Deadline)
-
-                                    {{ \Carbon\Carbon::parse(
-                                        $projectTeam->project->Deadline
-                                    )->format('d/m/Y') }}
-
-                                @else
-
-                                    -
-
-                                @endif
+                                {{ $projectTeam->deadline_display }}
 
                             </td>
 

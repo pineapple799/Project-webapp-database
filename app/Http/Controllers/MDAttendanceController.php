@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\Employee;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -17,10 +18,28 @@ class MDAttendanceController extends Controller
             ->first();
         $attendances = Attendance::where('idEmployee', $employeeId)
             ->orderByDesc('Date')
-            ->paginate(15)
-            ->withQueryString();
+            ->get();
+        $todayDate = Carbon::today()->format('d/m/Y');
+        $clockInDisplay = $todayAttendance?->check_in
+            ? Carbon::parse($todayAttendance->check_in)->format('H:i')
+            : 'Not recorded';
+        $clockOutDisplay = $todayAttendance?->check_out
+            ? Carbon::parse($todayAttendance->check_out)->format('H:i')
+            : 'Not recorded';
 
-        return view('MD.MDAttendance', compact('todayAttendance', 'attendances'));
+        $attendances->each(function (Attendance $attendance): void {
+            $attendance->date_display = $attendance->Date?->format('d/m/Y');
+            $attendance->check_in_display = $attendance->check_in
+                ? Carbon::parse($attendance->check_in)->format('H:i')
+                : '—';
+            $attendance->check_out_display = $attendance->check_out
+                ? Carbon::parse($attendance->check_out)->format('H:i')
+                : '—';
+        });
+
+        return view('MD.MDAttendance', compact(
+            'todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'
+        ));
     }
 
     public function MDAttendanceClockIn()
@@ -52,7 +71,7 @@ class MDAttendanceController extends Controller
             return true;
         });
 
-        return back()->with(
+        return redirect()->route('MDAttendance')->with(
             $recorded ? 'success' : 'error',
             $recorded ? 'Clock-in recorded successfully.' : 'You have already clocked in today.'
         );
@@ -76,7 +95,7 @@ class MDAttendanceController extends Controller
             return true;
         });
 
-        return back()->with(
+        return redirect()->route('MDAttendance')->with(
             $recorded ? 'success' : 'error',
             $recorded ? 'Clock-out recorded successfully.' : 'Clock in first, and make sure you have not already clocked out.'
         );

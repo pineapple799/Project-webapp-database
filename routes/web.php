@@ -86,6 +86,7 @@ Route::middleware(['auth','role:R001'])->group(function () {
             Route::get('/md/project', [MDProjectController::class, 'MDProject'])->name('MDProject');
             Route::get('/md/project/create', [MDProjectController::class, 'MDCreateProject'])->name('MDCreateProject');
             Route::post('/md/project/create', [MDProjectController::class, 'MDProjectStore'])->name('MDProjectStore');
+            Route::delete('/md/project/{id}', [MDProjectController::class, 'MDProjectDelete'])->name('MDProjectDelete');
             Route::get('/md/employee/{id}', [MDEmployeeController::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
             Route::get('/md/team/{id}', [MDTeamController::class, 'MDTeamDetail'])->name('MDTeamDetail');
             Route::get('/md/project/{id}', [MDProjectController::class, 'MDProjectDetail'])->name('MDProjectDetail');

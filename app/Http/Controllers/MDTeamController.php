@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\Member;
 use App\Models\ProjectTeam;
 use App\Models\Team;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -241,6 +242,12 @@ class MDTeamController extends Controller
             ->reject(fn (Member $member) => $member->Employee_idEmployee === $team->Employee_idLeader)
             ->values()
     );
+
+    $team->projectTeams->each(function (ProjectTeam $projectTeam): void {
+        $projectTeam->deadline_display = $projectTeam->project?->Deadline
+            ? Carbon::parse($projectTeam->project->Deadline)->format('d/m/Y')
+            : '-';
+    });
 
     return view('MD.MDTeamDetail', compact('team'));
 }

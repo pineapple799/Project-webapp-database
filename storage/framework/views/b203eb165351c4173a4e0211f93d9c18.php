@@ -14,6 +14,9 @@
         <div class="user"><?php echo e(auth()->user()->Employee_Fname ?? ''); ?>  <?php echo e(auth()->user()->Employee_Lname ?? ''); ?></div>
     </div>
     <div class="page-title"><h2>Projects</h2><p>Overview and tracking of all active projects under your department.</p></div>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success')): ?>
+        <div class="alert"><?php echo e(session('success')); ?></div>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
     <div class="cards">
         <div class="card"><div class="label">Total Projects</div><div class="value"><?php echo e($totalProject); ?></div></div>
@@ -93,9 +96,18 @@
                     <td><?php echo e($project->idProject); ?></td>
                     <td><?php echo e($project->responsible->Employee_Fname ?? '-'); ?> <?php echo e($project->responsible->Employee_Lname ?? ''); ?></td>
                     <td><?php echo e($project->projectTeams->pluck('team.TeamName')->filter()->join(', ') ?: '-'); ?></td>
-                    <td><?php echo e(optional($project->Deadline)->format('d/m/Y') ?? '-'); ?></td>
+                    <td><?php echo e($project->deadline_display); ?></td>
                     <td><span class="status <?php echo e($project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue')); ?>"><?php echo e($project->Status ?? 'In Progress'); ?></span></td>
-                    <td><a class="link" href="<?php echo e(route('MDProjectDetail', $project->idProject)); ?>">View Details</a></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <a class="link" href="<?php echo e(route('MDProjectDetail', $project->idProject)); ?>">View Details</a>
+                            <form method="POST" action="<?php echo e(route('MDProjectDelete', $project->idProject)); ?>" onsubmit="return confirm('Delete this project and its related team and task records?')">
+                                <?php echo csrf_field(); ?>
+                                <?php echo method_field('DELETE'); ?>
+                                <button type="submit" class="link" style="border:0;background:none;color:#c54a4a;cursor:pointer;padding:0;">Delete</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                 <tr><td colspan="7"><div class="empty">No projects found</div></td></tr>

@@ -91,7 +91,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $leaveRequests; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $leaveRequest): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr>
                             <td><?php echo e(['L04' => 'Maternity Leave', 'L05' => 'Ordination Leave'][$leaveRequest->typeLeave?->idtype_Leave] ?? $leaveRequest->typeLeave?->Type_Leave_Name ?? '—'); ?></td>
-                            <td><?php echo e($leaveRequest->start_date?->format('d/m/Y')); ?> – <?php echo e($leaveRequest->end_date?->format('d/m/Y')); ?></td>
+                            <td><?php echo e($leaveRequest->dates_display); ?></td>
                             <td><?php echo e($leaveRequest->reason ?? '—'); ?></td>
                             <td><span class="status <?php echo e($leaveRequest->Status === 'Approved' ? 'green' : ($leaveRequest->Status === 'Rejected' ? 'red' : 'yellow')); ?>"><?php echo e($leaveRequest->Status); ?></span></td>
                             <td><?php echo e($leaveRequest->reject_reason ?? '—'); ?></td>

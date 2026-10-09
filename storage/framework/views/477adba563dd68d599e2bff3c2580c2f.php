@@ -370,7 +370,7 @@
 
                             <td>
 
-                                <?php echo e(optional($attendance->Date)->format('d/m/Y')); ?>
+                                <?php echo e($attendance->date_display); ?>
 
 
                             </td>
@@ -477,4 +477,5 @@
 
 </body>
 
-</html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MdDashboard.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MdDashboard.blade.php ENDPATH**/ ?>

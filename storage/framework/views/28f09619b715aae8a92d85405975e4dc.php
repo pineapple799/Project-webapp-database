@@ -13,23 +13,20 @@
             <div class="crumb"><?php echo e(auth()->user()->department->DepartmentName ?? 'Department'); ?> / My attendance</div>
             <div class="user"><?php echo e(auth()->user()->Employee_Fname); ?> <?php echo e(auth()->user()->Employee_Lname); ?></div>
         </div>
-
         <div class="page-title">
             <h2>Attendance</h2>
             <p>Record your attendance and view your attendance history.</p>
         </div>
-
         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success')): ?> <div class="alert"><?php echo e(session('success')); ?></div> <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('error')): ?> <div class="alert" style="background:#ffeded;color:#c54a4a"><?php echo e(session('error')); ?></div> <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
         <section class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));">
             <div class="card">
-                <div class="label">Today · <?php echo e(today()->format('d/m/Y')); ?></div>
+                <div class="label">Today · <?php echo e($todayDate); ?></div>
                 <div class="value" style="font-size:18px">
-                    Clock in: <?php echo e($todayAttendance?->check_in ? \Illuminate\Support\Carbon::parse($todayAttendance->check_in)->format('H:i') : 'Not recorded'); ?>
+                    Clock in: <?php echo e($clockInDisplay); ?>
 
                     <br>
-                    Clock out: <?php echo e($todayAttendance?->check_out ? \Illuminate\Support\Carbon::parse($todayAttendance->check_out)->format('H:i') : 'Not recorded'); ?>
+                    Clock out: <?php echo e($clockOutDisplay); ?>
 
                 </div>
                 <div class="form-actions" style="margin-top:16px">
@@ -65,9 +62,9 @@
                 <tbody>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr>
-                            <td><?php echo e($attendance->Date?->format('d/m/Y')); ?></td>
-                            <td><?php echo e($attendance->check_in ? \Illuminate\Support\Carbon::parse($attendance->check_in)->format('H:i') : '—'); ?></td>
-                            <td><?php echo e($attendance->check_out ? \Illuminate\Support\Carbon::parse($attendance->check_out)->format('H:i') : '—'); ?></td>
+                            <td><?php echo e($attendance->date_display); ?></td>
+                            <td><?php echo e($attendance->check_in_display); ?></td>
+                            <td><?php echo e($attendance->check_out_display); ?></td>
                             <td><?php echo e($attendance->check_out ? 'Complete' : ($attendance->check_in ? 'Clocked in' : 'No clock-in recorded')); ?></td>
                         </tr>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
@@ -76,7 +73,6 @@
                 </tbody>
             </table>
         </section>
-        <div class="pagination"><?php echo e($attendances->links()); ?></div>
     </main>
 </body>
 </html>

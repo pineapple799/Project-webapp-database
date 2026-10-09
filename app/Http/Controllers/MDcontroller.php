@@ -7,6 +7,7 @@ use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class MDcontroller extends Controller
@@ -86,6 +87,11 @@ class MDcontroller extends Controller
         ->orderByDesc('idAttendance')
         ->take(10)
         ->get();
+    $attendances->each(function (Attendance $attendance): void {
+        $attendance->date_display = $attendance->Date
+            ? Carbon::parse($attendance->Date)->format('d/m/Y')
+            : '-';
+    });
 
 
     /*

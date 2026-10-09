@@ -22,7 +22,7 @@
         <?php echo csrf_field(); ?>
         <p class="section-title">General Team Information</p>
         <div class="form-grid">
-            <div class="form-group full"><label>TEAM NAME</label><input type="text" name="TeamName" value="<?php echo e(old('TeamName')); ?>" placeholder="e.g. A.I. & Data Platform" required><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['TeamName'];
+            <div class="form-group full"><label for="team-name">TEAM NAME</label><input id="team-name" data-team-name type="text" name="TeamName" value="<?php echo e(old('TeamName')); ?>" maxlength="45" placeholder="e.g. AI & Data Platform" required><small>Use letters, numbers, spaces, and &amp; only.</small><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['TeamName'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
@@ -30,7 +30,7 @@ $message = $__bag->first($__errorArgs[0]); ?><span class="error"><?php echo e($m
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?></div>
-            <div class="form-group"><label>TEAM LEADER</label><select name="Employee_idLeader" required><option value="">Select Team Leader</option><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $employees; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $employee): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?><option value="<?php echo e($employee->idEmployee); ?>" <?php if(old('Employee_idLeader') == $employee->idEmployee): echo 'selected'; endif; ?>><?php echo e($employee->Employee_Fname); ?> <?php echo e($employee->Employee_Lname); ?></option><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?></select><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['Employee_idLeader'];
+            <div class="form-group"><label for="team-leader">TEAM LEADER (TL ROLE ONLY)</label><select id="team-leader" data-team-leader name="Employee_idLeader" required><option value="">Select Team Leader</option><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $teamLeaders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $employee): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?><option value="<?php echo e($employee->idEmployee); ?>" <?php if(old('Employee_idLeader') == $employee->idEmployee): echo 'selected'; endif; ?>><?php echo e($employee->Employee_Fname); ?> <?php echo e($employee->Employee_Lname); ?></option><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?></select><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['Employee_idLeader'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
@@ -43,13 +43,41 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
         <p class="section-title" style="margin-top:24px;">Assign Initial Members</p>
         <div class="check-list">
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $employees; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $employee): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                <label class="check-item"><input type="checkbox" name="members[]" value="<?php echo e($employee->idEmployee); ?>" <?php if(in_array($employee->idEmployee, old('members', []))): echo 'checked'; endif; ?>> <?php echo e($employee->Employee_Fname); ?> <?php echo e($employee->Employee_Lname); ?></label>
+                <label class="check-item"><input data-team-member type="checkbox" name="members[]" value="<?php echo e($employee->idEmployee); ?>" <?php if(in_array($employee->idEmployee, old('members', []))): echo 'checked'; endif; ?>> <?php echo e($employee->Employee_Fname); ?> <?php echo e($employee->Employee_Lname); ?></label>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
         </div>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['members'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><span class="error"><?php echo e($message); ?></span><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
         <div class="form-actions"><a class="btn gray" href="<?php echo e(route('MDTeam')); ?>">Cancel</a><button class="btn" type="submit">Save & Create Team</button></div>
     </form>
 </main>
+<script>
+    const teamNameInput = document.querySelector('[data-team-name]');
+    const teamNameAllowed = /^[\p{L}\p{N}\s&]*$/u;
+    teamNameInput.addEventListener('input', () => {
+        teamNameInput.setCustomValidity(teamNameAllowed.test(teamNameInput.value)
+            ? ''
+            : 'Use letters, numbers, spaces, and & only.');
+    });
+
+    const teamLeaderSelect = document.querySelector('[data-team-leader]');
+    const updateMemberOptions = () => {
+        document.querySelectorAll('[data-team-member]').forEach((checkbox) => {
+            const isLeader = checkbox.value === teamLeaderSelect.value;
+            if (isLeader) checkbox.checked = false;
+            checkbox.disabled = isLeader;
+        });
+    };
+    teamLeaderSelect.addEventListener('change', updateMemberOptions);
+    updateMemberOptions();
+</script>
 </body>
 </html>
 <?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDCreateTeam.blade.php ENDPATH**/ ?>

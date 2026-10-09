@@ -69,6 +69,19 @@
 
         </div>
 
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success')): ?>
+            <div class="alert"><?php echo e(session('success')); ?></div>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+        <div class="team-detail-actions">
+            <a class="btn" href="<?php echo e(route('MDTeamEdit', $team->idTeam)); ?>">Edit Team</a>
+            <form method="POST" action="<?php echo e(route('MDTeamDelete', $team->idTeam)); ?>" onsubmit="return confirm('Delete this team? Its member and project links will also be removed from active lists.')">
+                <?php echo csrf_field(); ?>
+                <?php echo method_field('DELETE'); ?>
+                <button class="btn btn-danger" type="submit">Delete Team</button>
+            </form>
+        </div>
+
 
 
         <!-- =========================
@@ -425,18 +438,8 @@
 
                             <td>
 
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($projectTeam->project?->Deadline): ?>
+                                <?php echo e($projectTeam->deadline_display); ?>
 
-                                    <?php echo e(\Carbon\Carbon::parse(
-                                        $projectTeam->project->Deadline
-                                    )->format('d/m/Y')); ?>
-
-
-                                <?php else: ?>
-
-                                    -
-
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                             </td>
 
@@ -499,7 +502,7 @@
 
     </main>
 
-
 </body>
 
-</html><?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDTeamDetail.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\Lenovo LOQ\Documents\GitHub\Project-webapp-database\resources\views/MD/MDTeamDetail.blade.php ENDPATH**/ ?>

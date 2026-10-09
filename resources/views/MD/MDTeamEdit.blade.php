@@ -78,7 +78,7 @@
 
             <div class="form-actions">
                 <button class="btn" type="submit">Save Changes</button>
-                <a class="btn gray" href="{{ route('MDTeam', $team->idTeam) }}">Cancel</a>
+                <a class="btn gray" href="{{ route('MDTeam', $team->idTeam) }}">Back to Team</a>
             </div>
         </form>
     </main>

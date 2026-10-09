@@ -87,7 +87,7 @@
                         <tr>
                             <td><?php echo e($leaveRequest->employee?->Employee_Fname); ?> <?php echo e($leaveRequest->employee?->Employee_Lname); ?><br><span class="link"><?php echo e($leaveRequest->employee?->idEmployee); ?></span></td>
                             <td><?php echo e(['L04' => 'Maternity Leave', 'L05' => 'Ordination Leave'][$leaveRequest->typeLeave?->idtype_Leave] ?? $leaveRequest->typeLeave?->Type_Leave_Name ?? '—'); ?></td>
-                            <td><?php echo e($leaveRequest->start_date?->format('d/m/Y')); ?> – <?php echo e($leaveRequest->end_date?->format('d/m/Y')); ?></td>
+                            <td><?php echo e($leaveRequest->dates_display); ?></td>
                             <td><?php echo e($leaveRequest->reason ?? '—'); ?></td>
                             <td>
                                 <div class="approval-actions">
