@@ -333,7 +333,7 @@
 
                         <option
                             value="{{ $employee->idEmployee }}"
-                            {{ old('ProjectleaderByEmployee_idEmployee', $project->ProjectleaderByEmployee_idEmployee) == $employee->idEmployee ? 'selected' : '' }}
+                            {{ old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee_idEmployee) == $employee->idEmployee ? 'selected' : '' }}
                         >
 
                             {{ $employee->Employee_Fname }}

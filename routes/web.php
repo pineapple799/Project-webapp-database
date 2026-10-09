@@ -1,9 +1,13 @@
 <?php
-
+use App\Http\Controllers\MDcontroller;
 use App\Http\Controllers\EMPcontroller;
 use App\Http\Controllers\HRcontroller;
-use App\Http\Controllers\MDcontroller;
 use App\Http\Controllers\TLcontroller;
+use App\Http\Controllers\MDEmployeeController;
+use App\Http\Controllers\MDAttendanceController;
+use App\Http\Controllers\MDLeaveController;
+use App\Http\Controllers\MDTeamController;
+use App\Http\Controllers\MDProjectController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +53,7 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
     Route::post('/hr/attendance/clock-out', [HRcontroller::class, 'clockOut'])->name('HRattendance.clockOut');
     });
     
+
     // -------------------- Team Leader (R002) --------------------
     Route::middleware(['auth', 'role:R002'])->group(function () {
         Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');
@@ -67,25 +72,50 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
 
         Route::get('/tl/leave', [TLcontroller::class, 'leave'])->name('TLLeaveSystem');
         Route::post('/tl/leave', [TLcontroller::class, 'leaveStore'])->name('TLleave.store');
+
 });
 
 // -------------------- MD (R003) --------------------
-Route::middleware(['auth', 'role:R003'])->group(function () {
-    Route::get('/md/dashboard', [MDcontroller::class, 'dashboard'])->name('MDashboard');
-    Route::get('/md/employee', [MDcontroller::class, 'MDEmployee'])->name('MDEmployee');
-    Route::get('/md/leave', [MDcontroller::class, 'MDLeave'])->name('MDLeave');
-    Route::get('/md/team', [MDcontroller::class, 'MDTeam'])->name('MDTeam');
-    Route::get('/md/team/create', [MDcontroller::class, 'MDCreateTeam'])->name('MDCreateTeam');
-    Route::post('/md/team/create', [MDcontroller::class, 'MDTeamStore'])->name('MDTeamStore');
-    Route::get('/md/project', [MDcontroller::class, 'MDProject'])->name('MDProject');
-    Route::get('/md/project/create', [MDcontroller::class, 'MDCreateProject'])->name('MDCreateProject');
-    Route::post('/md/project/create', [MDcontroller::class, 'MDProjectStore'])->name('MDProjectStore');
-    Route::get('/md/employee/{id}', [MDcontroller::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
-    Route::get('/md/team/{id}', [MDcontroller::class, 'MDTeamDetail'])->name('MDTeamDetail');
-    Route::get('/md/project/{id}', [MDcontroller::class, 'MDProjectDetail'])->name('MDProjectDetail');
-    Route::post('/md/project/{id}/update', [MDcontroller::class, 'MDProjectUpdate'])->name('MDProjectUpdate');
-    Route::get('/md/employee/info/{id}', [MDcontroller::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
-});
+    Route::middleware(['auth', 'role:R003'])->group(function () {
+        Route::get('/md/dashboard', [MDcontroller::class, 'dashboard'])->name('MDashboard');
+        Route::get('/md/employee', [MDEmployeeController::class, 'MDEmployee'])->name('MDEmployee');
+        Route::get('/md/attendance', [MDAttendanceController::class, 'MDAttendance'])->name('MDAttendance');
+        Route::post('/md/attendance/clock-in', [MDAttendanceController::class, 'MDAttendanceClockIn'])->name('MDAttendanceClockIn');
+        Route::post('/md/attendance/clock-out', [MDAttendanceController::class, 'MDAttendanceClockOut'])->name('MDAttendanceClockOut');
+        Route::get('/md/leave', [MDLeaveController::class, 'MDLeave'])->name('MDLeave');
+        Route::post('/md/leave', [MDLeaveController::class, 'MDLeaveStore'])->name('MDLeaveStore');
+        Route::get('/md/leave/approvals', [MDLeaveController::class, 'MDLeaveApprovals'])->name('MDLeaveApprovals');
+        Route::post('/md/leave/{id}/approve', [MDLeaveController::class, 'MDLeaveApprove'])->name('MDLeaveApprove');
+        Route::post('/md/leave/{id}/reject', [MDLeaveController::class, 'MDLeaveReject'])->name('MDLeaveReject');
+        Route::get('/md/team', [MDTeamController::class, 'MDTeam'])->name('MDTeam');
+        Route::get('/md/team/create', [MDTeamController::class, 'MDCreateTeam'])->name('MDCreateTeam');
+        Route::post('/md/team/create', [MDTeamController::class, 'MDTeamStore'])->name('MDTeamStore');
+        Route::get('/md/project', [MDProjectController::class, 'MDProject'])->name('MDProject');
+        Route::get('/md/project/create', [MDProjectController::class, 'MDCreateProject'])->name('MDCreateProject');
+        Route::post('/md/project/create', [MDProjectController::class, 'MDProjectStore'])->name('MDProjectStore');
+        Route::get('/md/employee/{id}', [MDEmployeeController::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
+        Route::get('/md/team/{id}', [MDTeamController::class, 'MDTeamDetail'])->name('MDTeamDetail');
+        Route::get('/md/project/{id}', [MDProjectController::class, 'MDProjectDetail'])->name('MDProjectDetail');
+        Route::post('/md/project/{id}/update',[MDProjectController::class, 'MDProjectUpdate'])->name('MDProjectUpdate');
+        Route::get('/md/employee/info/{id}', [MDEmployeeController::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
+    });
+
+// Route::middleware(['auth', 'role:R003'])->group(function () {
+//     Route::get('/md/dashboard', [MDcontroller::class, 'dashboard'])->name('MDashboard');
+//     Route::get('/md/employee', [MDcontroller::class, 'MDEmployee'])->name('MDEmployee');
+//     Route::get('/md/leave', [MDcontroller::class, 'MDLeave'])->name('MDLeave');
+//     Route::get('/md/team', [MDcontroller::class, 'MDTeam'])->name('MDTeam');
+//     Route::get('/md/team/create', [MDcontroller::class, 'MDCreateTeam'])->name('MDCreateTeam');
+//     Route::post('/md/team/create', [MDcontroller::class, 'MDTeamStore'])->name('MDTeamStore');
+//     Route::get('/md/project', [MDcontroller::class, 'MDProject'])->name('MDProject');
+//     Route::get('/md/project/create', [MDcontroller::class, 'MDCreateProject'])->name('MDCreateProject');
+//     Route::post('/md/project/create', [MDcontroller::class, 'MDProjectStore'])->name('MDProjectStore');
+//     Route::get('/md/employee/{id}', [MDcontroller::class, 'MDEmployeeDetail'])->name('MDEmployeeDetail');
+//     Route::get('/md/team/{id}', [MDcontroller::class, 'MDTeamDetail'])->name('MDTeamDetail');
+//     Route::get('/md/project/{id}', [MDcontroller::class, 'MDProjectDetail'])->name('MDProjectDetail');
+//     Route::post('/md/project/{id}/update', [MDcontroller::class, 'MDProjectUpdate'])->name('MDProjectUpdate');
+//     Route::get('/md/employee/info/{id}', [MDcontroller::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
+// });
 
 // -------------------- Employee (R004) --------------------
 Route::middleware(['auth', 'role:R004'])->group(function () {
@@ -104,3 +134,4 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
 });
 
 require __DIR__.'/settings.php';
+    

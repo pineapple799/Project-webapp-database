@@ -61,10 +61,11 @@ class Project extends Model
     {
         return $this->belongsTo(
             Employee::class,
-            'responsible_idEmployee',
+            'ProjectleaderByEmployee_idEmployee',
             'idEmployee'
         );
     }
+
 
     public function projectTeams()
     {
