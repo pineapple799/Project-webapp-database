@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <?php echo $__env->make('layouts.navTeamLeader', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <?php echo $__env->make('TeamLeader.nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
     <main class="main-content">
         <header class="header-section">

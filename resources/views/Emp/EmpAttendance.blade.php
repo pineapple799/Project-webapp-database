@@ -14,8 +14,18 @@
     <main class="emp-main">
 
     <div class="dashboard-header">
-        <h1 class="">Attendance</h1>
-        <p>Attendance Overview, Assigned Tasks, And Leave History</p>
+        <div>
+            <h1 class="">Dashboard</h1>
+            <p>Attendance Overview, Assigned Tasks, And Leave History</p>
+        </div>
+
+    @php $user = Auth::user(); @endphp
+    <div class="user-box">
+        <div class="user-info">
+            <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+            <span>{{ $user->idEmployee }} · Employee</span>
+        </div>
+    </div>
     </div>
 
     <div class="dashboard-grid">

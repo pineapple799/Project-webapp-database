@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Attendance;
 use App\Models\LeaveRequest;
 use App\Models\Typeleave;
+use App\Models\Taskassignment;
 use App\Models\Employee;
+use App\Models\Member;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -256,17 +258,21 @@ class EMPcontroller
             ->withQueryString();
         return view('Emp.EmployeeEmployeeLeaveHistory', compact('attendances'));
     }
-    public function tasks()
+
+    public function tasks(Request $request)
     {
-        /** @var Employee $employee */
-        $employee = Auth::user();
+        $allTasks = TaskAssignment::with('task')
+        ->whereHas('member', fn($q) => $q->where('Employee_idEmployee', Auth::id()))
+        ->get();
 
-        $Tasks = $employee
-            ->taskAssignments()
-            ->with('task')
-            ->get();
+        $pendingCount = $allTasks->where('task.Status', 'Pending')->count();
+        $submittedCount = $allTasks->where('task.Status', 'Submitted')->count();
+        $approvedCount = $allTasks->where('task.Status', 'Approved')->count();
 
-        return view('Emp.EmpTasks', compact('Tasks'));
+        $Tasks = $request->filled('status')
+        ? $allTasks->filter(fn($a) => $a->task?->Status === $request->status)
+        : $allTasks;
+        return view('Emp.EmpTasks', compact('Tasks', 'allTasks', 'pendingCount', 'submittedCount', 'approvedCount'));
     }
     public function leave()
     {
@@ -296,4 +302,27 @@ class EMPcontroller
         return redirect()->route('LeaveSystem')->with('success', 'Leave request submitted.');
     }
 
-}
+
+
+
+    public function taskShow($id)
+    {
+        $assignment = Taskassignment::with([
+            'task.project'
+        ])
+        ->where('Task_idTask', $id)
+        ->first();
+
+        if (!$assignment) {
+            return "ไม่พบ TaskAssignment ของ Task ID: " . $id;
+        }
+
+        $task = $assignment->task;
+
+        return view(
+            'Emp.emp_task_detail',
+            compact('task', 'assignment')
+        );
+        }
+    }
+

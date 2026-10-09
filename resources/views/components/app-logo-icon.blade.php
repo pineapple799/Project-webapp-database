@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 448 448"
     {{ $attributes }}>
-
     <image
-        href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBNXocgofZCQY9ydgSZyiNEefkfDG3e6xnDZa9kksQtg&s=10"
+        href="{{ asset('eiei.jpg') }}"
         width="500"
+        height="100%"
         preserveAspectRatio="xMidYMid slice"
     />
 </svg>

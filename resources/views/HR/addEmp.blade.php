@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
 </head>
@@ -11,12 +12,10 @@
     @include('HR.nav')
 
     <div class="main-content">
-        <div class="header">
+        <header class="header-section">
             <h1>Add Employee</h1>
             <p>Fill in the information below to register a new employee in the system.</p>
-        </div>
-
-        <hr>
+        </header>
 
         <div class="form">
         <form method="POST" action="{{ route('employees.store') }}">
