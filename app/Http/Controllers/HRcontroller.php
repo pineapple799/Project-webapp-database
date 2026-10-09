@@ -383,16 +383,6 @@ class HRcontroller
             return view('HR.HrProfileOverviewEmployee', compact('employee', 'initials', 'avatar'));
         }
 
-    private function profileInitials(?string $name): string
-        {
-            if (! $name) {
-                return '?';
-            }
-
-            $parts = explode(' ', trim($name));
-
-            return strtoupper(substr($parts[0], 0, 1).substr($parts[1] ?? '', 0, 1));
-        }
 
     public function hrAttendance()
     {

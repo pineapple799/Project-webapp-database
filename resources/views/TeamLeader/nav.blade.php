@@ -40,6 +40,11 @@
                     <i class="fa-solid fa-calendar-days"></i> Leave
                 </a>
             </li>
+            <li>
+                <a href="{{ route('TLManagement') }}"class="{{ request()->routeIs('TLManagement') ? 'active' : '' }}">
+                    <i class="fa-solid fa-calendar-days"></i> Management
+                </a>
+            </li>
 
             <!-- <li><a href="{{ route('TLDashboard') }}">Dashboard</a></li>
             <li><a href="{{ route('TLmyProject') }}">My Projects</a></li>

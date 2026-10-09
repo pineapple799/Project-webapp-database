@@ -128,11 +128,6 @@
             </div>
         @endif
 
-        @if($errors->any())
-            <div class="error-message">
-                <h3>{{ $errors->first() }}</h3>
-            </div>
-        @endif
 
         <div class="task-section-header">
             <div>

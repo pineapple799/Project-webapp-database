@@ -73,7 +73,7 @@
 
                         <span class="status-badge">
                             <i class="fa-solid fa-circle"></i>
-                            {{ $task->Status ?? 'No Status' }}
+                            {{ ucfirst($submission->status ?? 'Not Submitted') }}
                         </span>
 
                         <span class="task-id">
@@ -181,7 +181,7 @@
 
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                                <span>Choose a file to upload</span>
+                                <span class="upload-text">Choose a file to upload</span>
 
                                 <small>
                                     PDF, Word, ZIP, or other supported file formats
@@ -255,11 +255,8 @@
                                     </a>
                                 @endif
 
-                                @if ($submission->submitted_at)
-                                    <p class="submitted-time">
-                                        Last Submitted:
-                                        {{ $submission->submitted_at->format('d/m/Y H:i') }}
-                                    </p>
+                                @if ($submission?->submitted_at)
+                                    {{ $submission->submitted_at->format('d/m/Y H:i') }}
                                 @endif
 
                             </div>
@@ -281,6 +278,19 @@
         </div>
 
     </main>
+    
+    <script>
+        document.getElementById('file').addEventListener('change', function () {
+            const uploadText = document.querySelector('.task-upload-box .upload-text');
+
+            if (this.files.length > 0) {
+                uploadText.textContent = this.files[0].name;
+            } else {
+                uploadText.textContent = 'Choose a file to upload';
+            }
+        });
+    </script>
+
 
 </body>
 

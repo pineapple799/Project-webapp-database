@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
+use App\Models\Employee;
 use App\Models\Member;
 use App\Models\Project;
 use App\Models\Task;
@@ -10,6 +11,7 @@ use App\Models\TaskAssignment;
 use App\Models\Team;
 use App\Models\LeaveRequest;
 use App\Models\TypeLeave;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -85,38 +87,49 @@ class TLcontroller
         return view('TeamLeader.TLassignTask', compact('Projects'));
     }
 
-public function assignToEmp(Request $request, $idProject)
-{
-    $user = Auth::user();
-    $Tasks = Task::where('idProject', $idProject)->orderBy('Weight', 'DESC')->get();
+    public function assignToEmp(Request $request, $idProject){
+        $user = Auth::user();
+        $Tasks = Task::where('idProject', $idProject)->orderBy('Weight', 'DESC')->get();
 
-    $Task = $request->Task;
-    if (!$Task || !$Tasks->contains('idTask', $Task)) {
-        $Task = $Tasks->first()?->idTask;
+        $Task = $request->Task;
+        if (!$Task || !$Tasks->contains('idTask', $Task)) {
+            $Task = $Tasks->first()?->idTask;
+        }
+
+        $Teams = Team::where('Employee_idLeader', $user->idEmployee)
+            ->whereHas('projects', fn($q) => $q->where('Project.idProject', $idProject))
+            ->get();
+
+        $Team = $request->Team;
+        if (!$Team || !$Teams->contains('idTeam', $Team)) {
+            $Team = $Teams->first()->idTeam;
+        }
+
+        $Members = Member::where('Team_idTeam', $Team)
+            ->whereNull('Left_at')
+            ->with('employee', 'taskAssignments.task')
+            ->get();
+
+        foreach ($Members as $Member) {
+            $Assignments = $Member->taskAssignments;
+            $Member->task_count = $Assignments->count();
+            $Member->workload   = $Assignments->sum(fn($a) => $a->task?->Weight ?? 0);
+        }
+
+        return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members', 'Task', 'Teams', 'Team'));
     }
 
-    $Teams = Team::where('Employee_idLeader', $user->idEmployee)
-        ->whereHas('projects', fn($q) => $q->where('Project.idProject', $idProject))
-        ->get();
+    public function management(Request $request){
+                $user = Auth::user();
+                $member = Employee::where('manager_id' , $user->idEmployee)->get();
+                $leaveRequests = LeaveRequest::whereIn('idEmployee',$member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
+                $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
+                $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
+                $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
+                $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
+                return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
+            }
 
-    $Team = $request->Team;
-    if (!$Team || !$Teams->contains('idTeam', $Team)) {
-        $Team = $Teams->first()->idTeam;
-    }
-
-    $Members = Member::where('Team_idTeam', $Team)
-        ->whereNull('Left_at')
-        ->with('employee', 'taskAssignments.task')
-        ->get();
-
-    foreach ($Members as $Member) {
-        $Assignments = $Member->taskAssignments;
-        $Member->task_count = $Assignments->count();
-        $Member->workload   = $Assignments->sum(fn($a) => $a->task?->Weight ?? 0);
-    }
-
-    return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members', 'Task', 'Teams', 'Team'));
-}
 
 
 //------------------------------------- Delete ---------------------------------------

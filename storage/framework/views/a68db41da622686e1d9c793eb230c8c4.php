@@ -40,6 +40,11 @@
                     <i class="fa-solid fa-calendar-days"></i> Leave
                 </a>
             </li>
+            <li>
+                <a href="<?php echo e(route('TLManagement')); ?>"class="<?php echo e(request()->routeIs('TLManagement') ? 'active' : ''); ?>">
+                    <i class="fa-solid fa-calendar-days"></i> Management
+                </a>
+            </li>
 
             <!-- <li><a href="<?php echo e(route('TLDashboard')); ?>">Dashboard</a></li>
             <li><a href="<?php echo e(route('TLmyProject')); ?>">My Projects</a></li>

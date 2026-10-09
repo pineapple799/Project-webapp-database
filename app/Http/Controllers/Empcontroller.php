@@ -398,9 +398,7 @@ class EMPcontroller
             ]
         );
 
-        return redirect()
-            ->back()
-            ->with('success', 'ส่งงานเรียบร้อยแล้ว');
+        return redirect()->route('EmpTask')->with('success', 'ส่งงานเรียบร้อยแล้ว');
     }
 }
 
