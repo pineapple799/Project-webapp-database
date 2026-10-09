@@ -65,6 +65,19 @@
 
         </div>
 
+        @if (session('success'))
+            <div class="alert">{{ session('success') }}</div>
+        @endif
+
+        <div class="team-detail-actions">
+            <a class="btn" href="{{ route('MDTeamEdit', $team->idTeam) }}">Edit Team</a>
+            <form method="POST" action="{{ route('MDTeamDelete', $team->idTeam) }}" onsubmit="return confirm('Delete this team? Its member and project links will also be removed from active lists.')">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-danger" type="submit">Delete Team</button>
+            </form>
+        </div>
+
 
 
         <!-- =========================
@@ -479,7 +492,6 @@
 
 
     </main>
-
 
 </body>
 

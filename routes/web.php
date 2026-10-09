@@ -80,6 +80,9 @@ Route::middleware(['auth','role:R001'])->group(function () {
             Route::get('/md/team', [MDTeamController::class, 'MDTeam'])->name('MDTeam');
             Route::get('/md/team/create', [MDTeamController::class, 'MDCreateTeam'])->name('MDCreateTeam');
             Route::post('/md/team/create', [MDTeamController::class, 'MDTeamStore'])->name('MDTeamStore');
+            Route::get('/md/team/{id}/edit', [MDTeamController::class, 'MDTeamEdit'])->name('MDTeamEdit');
+            Route::put('/md/team/{id}', [MDTeamController::class, 'MDTeamUpdate'])->name('MDTeamUpdate');
+            Route::delete('/md/team/{id}', [MDTeamController::class, 'MDTeamDelete'])->name('MDTeamDelete');
             Route::get('/md/project', [MDProjectController::class, 'MDProject'])->name('MDProject');
             Route::get('/md/project/create', [MDProjectController::class, 'MDCreateProject'])->name('MDCreateProject');
             Route::post('/md/project/create', [MDProjectController::class, 'MDProjectStore'])->name('MDProjectStore');

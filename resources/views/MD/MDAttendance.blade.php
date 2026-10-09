@@ -13,15 +13,12 @@
             <div class="crumb">{{ auth()->user()->department->DepartmentName ?? 'Department' }} / My attendance</div>
             <div class="user">{{ auth()->user()->Employee_Fname }} {{ auth()->user()->Employee_Lname }}</div>
         </div>
-
         <div class="page-title">
             <h2>Attendance</h2>
             <p>Record your attendance and view your attendance history.</p>
         </div>
-
         @if (session('success')) <div class="alert">{{ session('success') }}</div> @endif
         @if (session('error')) <div class="alert" style="background:#ffeded;color:#c54a4a">{{ session('error') }}</div> @endif
-
         <section class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));">
             <div class="card">
                 <div class="label">Today · {{ today()->format('d/m/Y') }}</div>

@@ -7,6 +7,7 @@ use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MDcontroller extends Controller
 {
@@ -43,7 +44,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         });
 
 
@@ -98,7 +99,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         })
         ->whereNotNull('check_in')
         ->whereTime('check_in', '<=', '09:00:00')
@@ -116,7 +117,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         })
         ->whereNotNull('check_in')
         ->whereTime('check_in', '>', '09:00:00')

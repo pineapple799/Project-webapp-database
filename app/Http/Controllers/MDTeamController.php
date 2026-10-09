@@ -9,6 +9,7 @@ use App\Models\ProjectTeam;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class MDTeamController extends Controller
 {
@@ -22,7 +23,11 @@ class MDTeamController extends Controller
 
         $query = Team::with('leader')
             ->withCount([
-                'members',
+                'members' => fn ($members) => $members->whereColumn(
+                    'Member.Employee_idEmployee',
+                    '!=',
+                    'Team.Employee_idLeader'
+                ),
                 'projectTeams'
             ])
             ->where(
@@ -36,6 +41,11 @@ class MDTeamController extends Controller
 
                 $q->where(
                     'TeamName',
+                    'like',
+                    "%{$search}%"
+                )
+                ->orWhere(
+                    'idTeam',
                     'like',
                     "%{$search}%"
                 )
@@ -116,16 +126,19 @@ class MDTeamController extends Controller
     {
         $departmentId = $this->departmentId();
 
-        $employees = Employee::where(
+        $employees = Employee::with('role')->where(
             'Primary_Department_id',
             $departmentId
         )
             ->orderBy('Employee_Fname')
             ->get();
+        $teamLeaders = $employees->filter(
+            fn (Employee $employee) => $employee->role?->Role_name === 'Team Leader'
+        );
 
         return view(
             'MD.MDCreateTeam',
-            compact('employees')
+            compact('employees', 'teamLeaders')
         );
     }
 
@@ -138,25 +151,23 @@ class MDTeamController extends Controller
         $departmentId = $this->departmentId();
 
         $data = $request->validate([
-            'TeamName' => 'required|string|max:255',
+            'TeamName' => ['required', 'string', 'max:45', 'regex:/^[\pL\pN\s&]+$/u'],
             'Employee_idLeader' => 'required|exists:Employee,idEmployee',
             'members' => 'nullable|array',
             'members.*' => 'exists:Employee,idEmployee',
         ]);
 
-        $leader = Employee::where(
-            'idEmployee',
-            $data['Employee_idLeader']
-        )
-            ->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-            ->firstOrFail();
+        $this->validatedTeamLeader($data['Employee_idLeader'], $departmentId);
+        $members = $this->validatedTeamMembers(
+            $data['members'] ?? [],
+            $data['Employee_idLeader'],
+            $departmentId
+        );
 
         DB::transaction(function () use (
             $data,
-            $departmentId
+            $departmentId,
+            $members
         ) {
 
             $team = Team::create([
@@ -165,31 +176,12 @@ class MDTeamController extends Controller
                 'Employee_idLeader' => $data['Employee_idLeader'],
             ]);
 
-            $members = $data['members'] ?? [];
-
-            if (!in_array(
-                $data['Employee_idLeader'],
-                $members
-            )) {
-
-                $members[] =
-                    $data['Employee_idLeader'];
-            }
-
-            foreach (
-                array_unique($members)
-                as $employeeId
-            ) {
-
+            foreach ($members as $employeeId) {
                 Member::create([
                     'Employee_idEmployee' => $employeeId,
                     'Team_idTeam' => $team->idTeam,
                     'Joined_at' => today(),
-                    'Is_primary' =>
-                        $employeeId ===
-                        $data['Employee_idLeader']
-                        ? 1
-                        : 0,
+                    'Is_primary' => 0,
                 ]);
             }
         });
@@ -205,6 +197,31 @@ class MDTeamController extends Controller
     // =========================
     // Project
     // =========================
+    public function MDTeamEdit(string $id)
+    {
+        $departmentId = $this->departmentId();
+        $team = Team::where('idTeam', $id)
+            ->where('Department_idDepartment', $departmentId)
+            ->firstOrFail();
+
+        $team->setRelation(
+            'members',
+            $team->members()
+                ->where('Employee_idEmployee', '!=', $team->Employee_idLeader)
+                ->get()
+        );
+
+        $employees = Employee::with('role')
+            ->where('Primary_Department_id', $departmentId)
+            ->orderBy('Employee_Fname')
+            ->get();
+        $teamLeaders = $employees->filter(
+            fn (Employee $employee) => $employee->role?->Role_name === 'Team Leader'
+        );
+
+        return view('MD.MDTeamEdit', compact('team', 'employees', 'teamLeaders'));
+    }
+
     public function MDTeamDetail($id)
 {
     $departmentId = $this->departmentId();
@@ -218,7 +235,136 @@ class MDTeamController extends Controller
     ->where('Department_idDepartment', $departmentId)
     ->firstOrFail();
 
+    $team->setRelation(
+        'members',
+        $team->members
+            ->reject(fn (Member $member) => $member->Employee_idEmployee === $team->Employee_idLeader)
+            ->values()
+    );
+
     return view('MD.MDTeamDetail', compact('team'));
 }
+
+    public function MDTeamUpdate(Request $request, string $id)
+    {
+        $departmentId = $this->departmentId();
+        $team = Team::where('idTeam', $id)
+            ->where('Department_idDepartment', $departmentId)
+            ->firstOrFail();
+
+        $data = $request->validate([
+            'TeamName' => ['required', 'string', 'max:45', 'regex:/^[\pL\pN\s&]+$/u'],
+            'Employee_idLeader' => 'required|exists:Employee,idEmployee',
+            'members' => 'nullable|array',
+            'members.*' => 'exists:Employee,idEmployee',
+        ]);
+
+        $this->validatedTeamLeader($data['Employee_idLeader'], $departmentId);
+        $members = $this->validatedTeamMembers(
+            $data['members'] ?? [],
+            $data['Employee_idLeader'],
+            $departmentId
+        );
+
+        DB::transaction(function () use ($team, $data, $members): void {
+            $team->update([
+                'TeamName' => $data['TeamName'],
+                'Employee_idLeader' => $data['Employee_idLeader'],
+            ]);
+
+            $existingMembers = Member::withTrashed()
+                ->where('Team_idTeam', $team->idTeam)
+                ->get()
+                ->keyBy('Employee_idEmployee');
+
+            foreach ($existingMembers as $employeeId => $member) {
+                if (in_array((string) $employeeId, $members, true)) {
+                    if ($member->trashed()) {
+                        $member->restore();
+                    }
+
+                    $member->update(['Left_at' => null, 'Is_primary' => 0]);
+                } elseif (! $member->trashed()) {
+                    $member->update(['Left_at' => today()]);
+                    $member->delete();
+                }
+            }
+
+            foreach ($members as $employeeId) {
+                if (! $existingMembers->has($employeeId)) {
+                    Member::create([
+                        'Employee_idEmployee' => $employeeId,
+                        'Team_idTeam' => $team->idTeam,
+                        'Joined_at' => today(),
+                        'Is_primary' => 0,
+                    ]);
+                }
+            }
+        });
+
+        return redirect()
+            ->route('MDTeamEdit', $team->idTeam)
+            ->with('success', 'Team details updated successfully.');
+    }
+
+    public function MDTeamDelete(string $id)
+    {
+        $team = Team::where('idTeam', $id)
+            ->where('Department_idDepartment', $this->departmentId())
+            ->firstOrFail();
+
+        DB::transaction(function () use ($team): void {
+            $team->members()->each(function (Member $member): void {
+                $member->update(['Left_at' => today()]);
+                $member->delete();
+            });
+            $team->projectTeams()->delete();
+            $team->delete();
+        });
+
+        return redirect()->route('MDTeam')->with('success', 'Team deleted successfully.');
+    }
+
+    private function validatedTeamLeader(string $employeeId, string $departmentId): Employee
+    {
+        $leader = Employee::with('role')
+            ->where('idEmployee', $employeeId)
+            ->where('Primary_Department_id', $departmentId)
+            ->first();
+
+        if (! $leader || $leader->role?->Role_name !== 'Team Leader') {
+            throw ValidationException::withMessages([
+                'Employee_idLeader' => 'Select a Team Leader (TL) from your department.',
+            ]);
+        }
+
+        return $leader;
+    }
+
+    /** @param array<int, string> $employeeIds
+     *  @return array<int, string>
+     */
+    private function validatedTeamMembers(array $employeeIds, string $leaderId, string $departmentId): array
+    {
+        $employeeIds = array_values(array_unique(array_map('strval', $employeeIds)));
+
+        if (in_array($leaderId, $employeeIds, true)) {
+            throw ValidationException::withMessages([
+                'members' => 'The selected Team Leader cannot also be added as a team member.',
+            ]);
+        }
+
+        $departmentMemberCount = Employee::whereIn('idEmployee', $employeeIds)
+            ->where('Primary_Department_id', $departmentId)
+            ->count();
+
+        if ($departmentMemberCount !== count($employeeIds)) {
+            throw ValidationException::withMessages([
+                'members' => 'Select team members from your department only.',
+            ]);
+        }
+
+        return $employeeIds;
+    }
 
 }
