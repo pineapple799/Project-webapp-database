@@ -23,11 +23,6 @@
                 <i class="fa-regular fa-calendar-xmark"></i> Leave
             </a>
         </li>
-        <li>
-            <a href="{{ route('EmpTaskDetail') }}" class="{{ request()->routeIs('EmpTaskDetail') ? 'active' : '' }}">
-                <i class="fa-regular fa-calendar-xmark"></i> Tasks
-            </a>
-        </li>
     </ul>
     <div class="logout-container">
         <form action="{{ url('/logout') }}" method="POST">

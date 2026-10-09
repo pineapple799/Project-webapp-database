@@ -97,8 +97,9 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     Route::get('/emp/leave', [EMPcontroller::class, 'leave'])->name('LeaveSystem');
     Route::post('/emp/leave', [EMPcontroller::class, 'leaveStore'])->name('leave.store');
     Route::get('/emp/leave/history', [EMPcontroller::class, 'employeeLeaveHistory'])->name('EmployeeEmployeeLeaveHistory');
-    Route::get('/emp/task/eiei', [EMPcontroller::class, 'taskDetail'])->name('EmpTaskDetail');
+    // Route::get('/emp/task/eiei', [EMPcontroller::class, 'taskDetail'])->name('EmpTaskDetail');
     Route::get('/task/show/{idTask}', [EMPcontroller::class, 'taskShow'])->name('EmpTaskShow');
+    Route::post('/task/show/{idTask}/submit', [EMPcontroller::class, 'submitTask'])->name('EmpTaskSubmit');
 });
 
 require __DIR__.'/settings.php';

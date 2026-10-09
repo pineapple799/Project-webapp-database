@@ -7,12 +7,13 @@ use App\Models\LeaveRequest;
 use App\Models\Typeleave;
 use App\Models\Taskassignment;
 use App\Models\Employee;
+use App\Models\TaskSubmittion;
 use App\Models\Member;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Storage;
 class EMPcontroller
 {
 
@@ -24,7 +25,7 @@ class EMPcontroller
     public function attendance()
     {
         $employee = Auth::user();
-        
+
         $Attendance = Attendance::where(
             'idEmployee',
             $employee->idEmployee
@@ -44,7 +45,7 @@ class EMPcontroller
             'idEmployee',
             $employee->idEmployee
         )->get();
-        
+
         return view('Emp.EmpAttendance', compact('Attendance', 'TaskAssigned', 'LeaveRequests'));
     }
 
@@ -262,16 +263,16 @@ class EMPcontroller
     public function tasks(Request $request)
     {
         $allTasks = TaskAssignment::with('task')
-        ->whereHas('member', fn($q) => $q->where('Employee_idEmployee', Auth::id()))
-        ->get();
+            ->whereHas('member', fn($q) => $q->where('Employee_idEmployee', Auth::id()))
+            ->get();
 
         $pendingCount = $allTasks->where('task.Status', 'Pending')->count();
         $submittedCount = $allTasks->where('task.Status', 'Submitted')->count();
         $approvedCount = $allTasks->where('task.Status', 'Approved')->count();
 
         $Tasks = $request->filled('status')
-        ? $allTasks->filter(fn($a) => $a->task?->Status === $request->status)
-        : $allTasks;
+            ? $allTasks->filter(fn($a) => $a->task?->Status === $request->status)
+            : $allTasks;
         return view('Emp.EmpTasks', compact('Tasks', 'allTasks', 'pendingCount', 'submittedCount', 'approvedCount'));
     }
     public function leave()
@@ -307,22 +308,99 @@ class EMPcontroller
 
     public function taskShow($id)
     {
-        $assignment = Taskassignment::with([
-            'task.project'
-        ])
-        ->where('Task_idTask', $id)
-        ->first();
-
-        if (!$assignment) {
-            return "ไม่พบ TaskAssignment ของ Task ID: " . $id;
-        }
+        $assignment = TaskAssignment::with('task.project')
+            ->where('idTask', $id)
+            ->whereHas('member', function ($query) {
+                $query->where(
+                    'Employee_idEmployee',
+                    Auth::id()
+                );
+            })
+            ->firstOrFail();
 
         $task = $assignment->task;
 
+        $submission = TaskSubmittion::where(
+            'task_id',
+            $task->getKey()
+        )
+            ->where('user_id', Auth::id())
+            ->first();
+
         return view(
             'Emp.emp_task_detail',
-            compact('task', 'assignment')
+            compact('task', 'assignment', 'submission')
         );
-        }
     }
+
+    public function submitTask(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'submission' => 'nullable|string|required_without_all:file,file_url',
+            'file' => 'nullable|file|max:10240|required_without_all:submission,file_url',
+            'file_url' => 'nullable|url|max:2048|required_without_all:submission,file',
+        ], [
+            'submission.required_without_all' =>
+                'กรุณากรอกรายละเอียด แนบไฟล์ หรือใส่ URL งาน',
+            'file.required_without_all' =>
+                'กรุณากรอกรายละเอียด แนบไฟล์ หรือใส่ URL งาน',
+            'file.file' =>
+                'ไฟล์ที่เลือกไม่ถูกต้อง',
+            'file.max' =>
+                'ไฟล์ต้องมีขนาดไม่เกิน 10 MB',
+            'file_url.required_without_all' =>
+                'กรุณากรอกรายละเอียด แนบไฟล์ หรือใส่ URL งาน',
+            'file_url.url' =>
+                'กรุณากรอก URL ที่ถูกต้อง',
+        ]);
+
+        $assignment = TaskAssignment::with('task')
+            ->where('idTask', $id)
+            ->whereHas('member', function ($query) {
+                $query->where(
+                    'Employee_idEmployee',
+                    Auth::id()
+                );
+            })
+            ->firstOrFail();
+
+        $task = $assignment->task;
+
+        $existing = TaskSubmittion::where(
+            'task_id',
+            $task->getKey()
+        )
+            ->where('user_id', Auth::id())
+            ->first();
+
+        $filePath = $existing?->file;
+
+        if ($request->hasFile('file')) {
+            if ($filePath) {
+                Storage::disk('public')->delete($filePath);
+            }
+
+            $filePath = $request->file('file')
+                ->store('task_submissions', 'public');
+        }
+
+        TaskSubmittion::updateOrCreate(
+            [
+                'task_id' => $task->getKey(),
+                'user_id' => Auth::id(),
+            ],
+            [
+                'submission' => $validated['submission'] ?? null,
+                'file' => $filePath,
+                'file_url' => $validated['file_url'] ?? null,
+                'status' => 'submitted',
+                'submitted_at' => now(),
+            ]
+        );
+
+        return redirect()
+            ->back()
+            ->with('success', 'ส่งงานเรียบร้อยแล้ว');
+    }
+}
 

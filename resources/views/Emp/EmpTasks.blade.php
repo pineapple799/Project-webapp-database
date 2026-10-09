@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +9,14 @@
     <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
     <title>My Tasks</title>
 </head>
+
 <body>
     @include('Emp.nav')
     <main class="emp-main">
         <div class="dashboard-header">
             <h1>My Tasks</h1>
-            <p>Review assigned tasks, update their progress, and submit completed work to the team leader for systematic review.</p>
+            <p>Review assigned tasks, update their progress, and submit completed work to the team leader for systematic
+                review.</p>
         </div>
 
         {{-- Stat cards --}}
@@ -44,9 +47,15 @@
         <div class="task-filter-bar">
             <div class="task-filter-tabs">
                 <a href="{{ request()->url() }}" class="task-filter-tab {{ request('status') ? '' : 'active' }}">All</a>
-                <a href="?status=Pending" class="task-filter-tab {{ request('status') == 'Pending' ? 'active' : '' }}">In Progress ({{ $pendingCount }})</a>
-                <a href="?status=Submitted" class="task-filter-tab {{ request('status') == 'Submitted' ? 'active' : '' }}">Submitted ({{ $submittedCount }})</a>
-                <a href="?status=Approved" class="task-filter-tab {{ request('status') == 'Approved' ? 'active' : '' }}">Approved ({{ $approvedCount }})</a>
+                <a href="?status=Pending"
+                    class="task-filter-tab {{ request('status') == 'Pending' ? 'active' : '' }}">In Progress
+                    ({{ $pendingCount }})</a>
+                <a href="?status=Submitted"
+                    class="task-filter-tab {{ request('status') == 'Submitted' ? 'active' : '' }}">Submitted
+                    ({{ $submittedCount }})</a>
+                <a href="?status=Approved"
+                    class="task-filter-tab {{ request('status') == 'Approved' ? 'active' : '' }}">Approved
+                    ({{ $approvedCount }})</a>
             </div>
         </div>
 
@@ -58,17 +67,18 @@
 
         <div class="task-cards-grid">
             @forelse ($Tasks as $TaskAssign)
-                <div class="task-card-full">
+                <a href="{{ route('EmpTaskShow', $TaskAssign->idTask) }}" class="task-card-full">
                     <span class="task-card-badge">
                         <i class="fa-solid fa-rotate"></i>
                         {{ $TaskAssign->task->Status === 'Pending' ? 'In Progress' : $TaskAssign->task->Status }}
                     </span>
                     <h4>{{ $TaskAssign->task->NameTask ?? 'No task' }}</h4>
-                </div>
+                </a>
             @empty
                 <p class="task-card-desc">No tasks found.</p>
             @endforelse
         </div>
     </main>
 </body>
+
 </html>

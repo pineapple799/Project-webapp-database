@@ -7,30 +7,35 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up(): void
-    {
-        Schema::create('taskSubmittion', function (Blueprint $table) {
-            $table->id();
+{
+    Schema::create('taskSubmittion', function (Blueprint $table) {
+        $table->id();
 
-            $table->foreignId('task_id')
-                ->constrained('tasks')
-                ->onDelete('cascade');
+        $table->string('task_id');
+        $table->string('user_id');
 
-            $table->foreignId('user_id')
-                ->constrained('users')
-                ->onDelete('cascade');
+        $table->text('submission')->nullable();
+        $table->string('file')->nullable();
+        $table->string('file_url', 2048)->nullable();
 
-            $table->text('submission')->nullable();
+        $table->string('status')->default('in_progress');
+        $table->timestamp('submitted_at')->nullable();
+        $table->timestamps();
 
-            $table->string('file')->nullable();
+        $table->foreign('task_id')
+            ->references('idTask')->on('Task')
+            ->onDelete('cascade');
 
-            $table->string('Status')->default('in_progress');
-            $table->timestamp('submitted_at')->nullable();
-            $table->timestamps();
-        });
-    }
+        $table->foreign('user_id')
+            ->references('idEmployee')->on('Employee')
+            ->onDelete('cascade');
 
-    public function down(): void
-    {
-        Schema::dropIfExists('taskSubmittion');
-    }
+        $table->unique(['task_id', 'user_id']);
+    });
+}
+
+public function down(): void
+{
+    Schema::dropIfExists('taskSubmittion');
+}
 };

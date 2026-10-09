@@ -1,59 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- <link rel="stylesheet" href="{{ asset('css/nav_task.css') }}"> -->
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/task_detail.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <title>Task Detail</title>
 </head>
 
 <body>
 
-    @include("Emp.nav")
+    @include('Emp.nav')
 
     <main class="emp-main task-detail-page">
 
-        <!-- Back -->
+        <!-- Back Link -->
         <a href="{{ route('EmpTask') }}" class="back-link">
             <i class="fa-solid fa-arrow-left"></i>
-            Back to My Tasks
+            <span>Back to My Tasks</span>
         </a>
 
-
-        <!-- Header -->
-        <div class="dashboard-header">
-
+        <!-- Page Header -->
+        <header class="dashboard-header task-detail-header">
             <h1>Task Detail</h1>
 
             <p>
                 Review task information, requirements and submit your completed work.
             </p>
+        </header>
 
-        </div>
+        <!-- Success Message -->
+        @if (session('success'))
+            <div class="alert alert-success task-alert">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ session('success') }}
+            </div>
+        @endif
 
+        <!-- Validation Errors -->
+        @if ($errors->any())
+            <div class="alert alert-danger task-alert">
+                <strong>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Please check the following:
+                </strong>
 
+                <ul class="error-list">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <!-- Main Layout -->
         <div class="task-detail-grid">
 
-            <!-- ================= LEFT ================= -->
+            <!-- LEFT COLUMN -->
             <div class="task-detail-left">
 
                 <!-- Task Information -->
-                <section class="detail-card">
+                <section class="detail-card task-info-card">
 
                     <div class="status-row">
 
@@ -68,165 +82,194 @@
 
                     </div>
 
-
-                    <h2>
+                    <h2 class="task-detail-title">
                         {{ $task->NameTask }}
                     </h2>
 
-
                     <p class="project-name">
-
                         Project:
-
                         <strong>
                             {{ $task->project->Project_name ?? 'No Project' }}
                         </strong>
-
                     </p>
-
 
                     <div class="task-meta">
 
-                        <div>
-
-                            <span>
-                                Project ID
-                            </span>
-
-                            <strong>
-                                {{ $task->idProject }}
-                            </strong>
-
+                        <div class="task-meta-item">
+                            <span>Project ID</span>
+                            <strong>{{ $task->idProject }}</strong>
                         </div>
 
-
-                        <div>
-
-                            <span>
-                                Task ID
-                            </span>
-
-                            <strong>
-                                {{ $task->idTask }}
-                            </strong>
-
+                        <div class="task-meta-item">
+                            <span>Task ID</span>
+                            <strong>{{ $task->idTask }}</strong>
                         </div>
 
                     </div>
 
                 </section>
 
-
                 <!-- Requirements -->
-                <section class="detail-card">
+                <section class="detail-card task-requirements-card">
 
                     <div class="section-title">
-
                         <i class="fa-regular fa-file-lines"></i>
 
-                        <h3>
-                            Requirements & Scope
-                        </h3>
-
+                        <h3>Requirements &amp; Scope</h3>
                     </div>
 
-
                     <p class="description">
-
                         {{ $task->project->Description ?? 'No requirements available.' }}
-
                     </p>
 
                 </section>
 
             </div>
 
-
-            <!-- ================= RIGHT ================= -->
+            <!-- RIGHT COLUMN -->
             <div class="task-detail-right">
 
-                <section class="submit-card">
+                <section class="submit-card task-submission-card">
 
-                    <h3>
-                        Submit Task Deliverable
-                    </h3>
+                    <div class="submission-header">
+                        <div class="submission-icon">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
 
+                        <h3>Submit Task Deliverable</h3>
 
-                    <p class="submit-description">
+                        <p class="submit-description">
+                            Submit your completed work to the team leader for review.
+                        </p>
+                    </div>
 
-                        Submit your completed work to the team leader for review.
-
-                    </p>
-
-
-                    <form
-                        method="POST"
-                        action="#"
-                        enctype="multipart/form-data"
-                    >
+                    <!-- Submission Form -->
+                    <form action="{{ route('EmpTaskSubmit', ['idTask' => $task->idTask]) }}" method="POST"
+                        enctype="multipart/form-data" class="task-submit-form">
 
                         @csrf
 
+                        <!-- Submission Description -->
+                        <div class="mb-3 form-field submission-description-field">
 
-                        <!-- Work Summary -->
-                        <div class="form-group">
-
-                            <label for="summary">
-                                Work Summary & Notes
+                            <label for="submission" class="form-label">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                Submission Description
                             </label>
 
+                            <textarea name="submission" id="submission" class="form-control submission-textarea"
+                                rows="4"
+                                placeholder="Describe the work you have completed...">{{ old('submission', $submission->submission ?? '') }}</textarea>
 
-                            <textarea
-                                id="summary"
-                                name="summary"
-                                placeholder="Describe the work you completed..."
-                            ></textarea>
+                            @error('submission')
+                                <small class="text-danger field-error">
+                                    {{ $message }}
+                                </small>
+                            @enderror
 
                         </div>
 
+                        <!-- Upload File -->
+                        <div class="mb-3 form-field submission-file-field">
 
-                        <!-- Attachment -->
-                        <div class="form-group">
-
-                            <label>
-                                Attachment / Documentation
+                            <label for="file" class="form-label">
+                                <i class="fa-solid fa-paperclip"></i>
+                                Upload File
                             </label>
 
-
-                            <label class="upload-box">
+                            <label for="file" class="upload-box task-upload-box">
 
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                                <span>
-                                    Upload File
-                                </span>
+                                <span>Choose a file to upload</span>
 
                                 <small>
-                                    PDF, DOC, DOCX, PNG, JPG
+                                    PDF, Word, ZIP, or other supported file formats
                                 </small>
 
-
-                                <input
-                                    type="file"
-                                    name="attachment"
-                                    hidden
-                                >
+                                <input type="file" name="file" id="file" class="upload-input">
 
                             </label>
 
+                            <small class="text-muted field-help">
+                                Select a file from your computer. Maximum size: 10 MB.
+                            </small>
+
+                            @error('file')
+                                <small class="text-danger field-error">
+                                    {{ $message }}
+                                </small>
+                            @enderror
+
                         </div>
 
+                        <!-- Submit URL -->
+                        <div class="mb-3 form-field submission-url-field">
 
-                        <!-- Submit -->
-                        <button
-                            type="submit"
-                            class="submit-btn"
-                        >
+                            <label for="file_url" class="form-label">
+                                <i class="fa-solid fa-link"></i>
+                                Work Submission URL
+                            </label>
 
+                            <input type="url" name="file_url" id="file_url" class="form-control submission-url-input"
+                                placeholder="https://drive.google.com/..."
+                                value="{{ old('file_url', $submission->file_url ?? '') }}">
+
+                            <small class="text-muted field-help">
+                                Paste a Google Drive, GitHub, or other work-related URL.
+                            </small>
+
+                            @error('file_url')
+                                <small class="text-danger field-error">
+                                    {{ $message }}
+                                </small>
+                            @enderror
+
+                        </div>
+
+                        <!-- Existing Submission Information -->
+                        @if (isset($submission) && $submission)
+
+                            <div class="existing-submission">
+
+                                <h4>
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    Previous Submission
+                                </h4>
+
+                                @if ($submission->file)
+                                    <p class="existing-file">
+                                        <i class="fa-solid fa-file"></i>
+                                        Uploaded File:
+                                        <a href="{{ asset('storage/' . $submission->file) }}" target="_blank" rel="noopener noreferrer">
+                                            {{ basename($submission->file) }}
+                                        </a>
+                                    </p>
+                                @endif
+
+                                @if ($submission->file_url)
+                                    <a href="{{ $submission->file_url }}" class="existing-url" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        Open Submitted URL
+                                    </a>
+                                @endif
+
+                                @if ($submission->submitted_at)
+                                    <p class="submitted-time">
+                                        Last Submitted:
+                                        {{ $submission->submitted_at->format('d/m/Y H:i') }}
+                                    </p>
+                                @endif
+
+                            </div>
+
+                        @endif
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary submit-btn task-submit-button">
                             <i class="fa-solid fa-paper-plane"></i>
-
-                            Submit Task for Review
-
+                            <span>Submit Task</span>
                         </button>
 
                     </form>
@@ -240,4 +283,5 @@
     </main>
 
 </body>
+
 </html>
