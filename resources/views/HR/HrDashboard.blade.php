@@ -105,11 +105,7 @@
                     @foreach ($attendances as $row)
                     <tr>
                         <td class="emp-profile">
-                            @if (!empty($row['avatar']))
-                                <img src="{{ $row['avatar'] }}" alt="Avatar" class="avatar-img">
-                            @else
-                                <div class="avatar-initials">{{ $row['initials'] }}</div>
-                            @endif
+                            <div class="avatar-initials">{{ $row['initials'] }}</div>
                             <span class="emp-name">{{ $row['name'] }}</span>
                         </td>
                         <td class="text-muted">{{ $row['emp_id'] }}</td>

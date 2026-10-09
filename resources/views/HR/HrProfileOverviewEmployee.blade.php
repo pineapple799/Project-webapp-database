@@ -17,11 +17,7 @@
         {{-- Profile Header --}}
         <div class="card-box profile-header">
             <div class="profile-header-left">
-                @if (!empty($avatar))
-                    <img src="{{ $avatar }}" alt="Avatar" class="avatar-img avatar-lg">
-                @else
-                    <div class="avatar-initials avatar-lg">{{ $initials }}</div>
-                @endif
+            <div class="avatar-initials avatar-lg">{{ $initials }}</div>
 
                 <div>
                     <h2 class="profile-header-name">{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</h2>

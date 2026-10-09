@@ -96,11 +96,11 @@
                                 $daysLeft = \Carbon\Carbon::parse($TaskAssigns->task->EndDate)->diffInDays(now(), false);
                                 // diffInDays(now(), false) is negative if EndDate is in the future
                                 if ($daysLeft >= 0) {
-                                    $dueClass = 'due-urgent';   // overdue or due today
+                                    $dueClass = 'due-urgent'; 
                                 } elseif ($daysLeft >= -2) {
-                                    $dueClass = 'due-warning';  // due within 2 days
+                                    $dueClass = 'due-warning'; 
                                 } else {
-                                    $dueClass = 'due-normal';   // plenty of time
+                                    $dueClass = 'due-normal';  
                                 }
                             ?>
 
@@ -186,19 +186,6 @@
 
             </div>
 
-
-            <div class="leave-balance">
-
-                <h3>Leave Balance</h3>
-
-                <p>2026 Calendar</p>
-
-                <div class="balance-number">
-                    7
-                    <span>/ 15 Days</span>
-                </div>
-
-            </div>
 
         </div>
 
