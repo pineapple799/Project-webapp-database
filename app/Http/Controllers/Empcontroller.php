@@ -12,6 +12,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\Task;
+use App\Models\LeaveDocument;
 
 class EMPcontroller
 {
@@ -281,6 +283,7 @@ class EMPcontroller
         return view('emp.EmpLeaveRequest', compact('LeaveRequests', 'leaveTypes'));
     }
 
+    
     public function leaveStore(Request $request)
     {
         $validated = $request->validate([
@@ -288,9 +291,10 @@ class EMPcontroller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'reason' => 'required|string|max:500',
+            'leave_document' => 'nullable|file|mimes:pdf|max:2048',
         ]);
 
-        LeaveRequest::create([
+        $leaveRequest = LeaveRequest::create([
             'idEmployee' => Auth::user()->idEmployee,
             'start_date' => $validated['start_date'],
             'end_date' => $validated['end_date'],
@@ -299,7 +303,22 @@ class EMPcontroller
             'type_Leave_idtype_Leave' => $validated['type_Leave_idtype_Leave'],
         ]);
 
-        return redirect()->route('LeaveSystem')->with('success', 'Leave request submitted.');
+        if ($request->hasFile('leave_document')) {
+            $file = $request->file('leave_document');
+
+            // Store the PDF privately
+            $path = $file->store('leave-documents', 'local');
+
+            LeaveDocument::create([
+                'file_name' => $file->getClientOriginalName(),
+                'file_path' => $path,
+                'uploaded_at' => now(),
+                'LeaveRequest_idLeaveRequest' => $leaveRequest->idLeaveRequest,
+            ]);
+        }
+
+        return redirect()->route('LeaveSystem')
+            ->with('success', 'Leave request submitted.');
     }
 
 
@@ -307,12 +326,12 @@ class EMPcontroller
 
     public function taskShow($id)
     {
-        $assignment = Taskassignment::with([
+        $assignment = Taskassignment::with(
             'task.project'
-        ])
+        )
         ->where('Task_idTask', $id)
         ->first();
-
+        
         if (!$assignment) {
             return "ไม่พบ TaskAssignment ของ Task ID: " . $id;
         }

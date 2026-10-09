@@ -60,11 +60,16 @@
         <div class="task-cards-grid">
             @forelse ($Tasks as $TaskAssign)
                 @if ($TaskAssign->task)
-                    <a href="{{ route('EmpTaskShow', $TaskAssign->idTask) }}" class="task-card-full">
+                    <a href="{{ route('EmpTaskShow', $TaskAssign->task->idTask) }}"
+                    class="task-card-full">
+
                         <span class="task-card-badge">
                             <i class="fa-solid fa-rotate"></i>
-                            {{ $TaskAssign->task->Status === 'Pending' ? 'In Progress' : $TaskAssign->task->Status }}
+                            {{ $TaskAssign->task->Status === 'Pending'
+                                ? 'In Progress'
+                                : $TaskAssign->task->Status }}
                         </span>
+
                         <h4>{{ $TaskAssign->task->NameTask }}</h4>
                     </a>
                 @endif

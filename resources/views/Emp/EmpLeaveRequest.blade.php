@@ -20,7 +20,7 @@
             {{-- Leave Request Form --}}
             <div class="leave-card">
                 <h2>Leave Request Form</h2>
-                <form action="{{ route('leave.store') }}" method="POST">
+                <form action="{{ route('leave.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @php
                         $leaveTypeLabels = [
@@ -34,7 +34,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Start Date</label>
-                            <input type="date" name="start_date" required>
+                            <input type="date" name="end_date" required>
                         </div>
                         <div class="form-group">
                             <label>To Date</label>
@@ -57,6 +57,17 @@
                                 </option>
                             @endforeach
                         </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="leave_document">Leave Document (PDF only)</label>
+                        <input
+                            type="file"
+                            name="leave_document"
+                            id="leave_document"
+                            accept=".pdf"
+                        >
+                        <small>PDF format only (maximum 2 MB)</small>
                     </div>
 
                     <button type="submit" class="btn-submit">Submit Request</button>
