@@ -79,8 +79,17 @@
                     type="text"
                     name="search"
                     value="{{ $search ?? '' }}"
-                    placeholder="Search Employee, Role or Email..."
+                    placeholder="Search Employee or Email..."
                 >
+
+                <select name="role" aria-label="Filter employees by role">
+                    <option value="">All roles</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->idRole }}" @selected($roleId === $role->idRole)>
+                            {{ $role->Role_name }}
+                        </option>
+                    @endforeach
+                </select>
 
 
                 <!-- Search Button -->
@@ -167,7 +176,7 @@
 
                             <td>
 
-                                {{ $employee->role->idRole ?? '-' }}
+                                {{ $employee->role->Role_name ?? '-' }}
 
                             </td>
 

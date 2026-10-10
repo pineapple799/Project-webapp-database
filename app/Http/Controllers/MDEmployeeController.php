@@ -6,7 +6,9 @@ use App\Http\Controllers\Concerns\ResolvesDepartment;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\Role;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 class MDEmployeeController extends Controller
@@ -19,9 +21,12 @@ class MDEmployeeController extends Controller
 
     $search = trim($request->search ?? '');
     $status = $request->status ?? 'all';
+    $roleId = trim((string) $request->input('role', ''));
+    $roles = Role::orderBy('Role_name')->get(['idRole', 'Role_name']);
 
     $query = Employee::with(['role', 'attendances', 'leaveRequests'])
-        ->where('Primary_Department_id', $departmentId);
+        ->where('Primary_Department_id', $departmentId)
+        ->where('idEmployee', '!=', Auth::user()->idEmployee);
 
 
     // =========================
@@ -54,6 +59,10 @@ class MDEmployeeController extends Controller
             );
 
         });
+    }
+
+    if ($roleId !== '') {
+        $query->where('idRole', $roleId);
     }
 
 
@@ -270,7 +279,9 @@ class MDEmployeeController extends Controller
             'lateToday',
             'leaveToday',
             'search',
-            'status'
+            'status',
+            'roles',
+            'roleId'
         )
     );
 }
