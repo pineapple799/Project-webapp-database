@@ -330,7 +330,7 @@
 
                         <!-- Date -->
                         <td>
-                            {{ optional($attendance->Date)->format('d/m/Y') }}
+                            {{ $attendance->date_display }}
                         </td>
 
 
@@ -388,7 +388,7 @@
 
         <a
             class="btn gray"
-            href="{{ route('MDEmployee') }}"
+            href="{{ route('MDashboard') }}"
         >
             Back to Employee
         </a>

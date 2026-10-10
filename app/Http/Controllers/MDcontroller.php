@@ -2,28 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ResolvesDepartment;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
-use App\Models\Member;
-use App\Models\Project;
-use App\Models\ProjectTeam;
-use App\Models\Team;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class MDcontroller extends Controller
 {
-    private function departmentId()
-    {
-        return Auth::user()->Primary_Department_id;
-    }
-
-    // =========================
-    // Dashboard
-    // =========================
+    use ResolvesDepartment;
 
    public function dashboard(Request $request)
 {
@@ -56,7 +45,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         });
 
 
@@ -98,6 +87,11 @@ class MDcontroller extends Controller
         ->orderByDesc('idAttendance')
         ->take(10)
         ->get();
+    $attendances->each(function (Attendance $attendance): void {
+        $attendance->date_display = $attendance->Date
+            ? Carbon::parse($attendance->Date)->format('d/m/Y')
+            : '-';
+    });
 
 
     /*
@@ -111,7 +105,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         })
         ->whereNotNull('check_in')
         ->whereTime('check_in', '<=', '09:00:00')
@@ -129,7 +123,7 @@ class MDcontroller extends Controller
             $q->where(
                 'Primary_Department_id',
                 $departmentId
-            );
+            )->where('idEmployee', '!=', Auth::user()->idEmployee);
         })
         ->whereNotNull('check_in')
         ->whereTime('check_in', '>', '09:00:00')
@@ -170,249 +164,7 @@ class MDcontroller extends Controller
     );
 }
 
-    // =========================
-    // Employee
-    // =========================
 
-    public function MDEmployee(Request $request)
-{
-    $departmentId = $this->departmentId();
-
-    $search = trim($request->search ?? '');
-    $status = $request->status ?? 'all';
-
-    $query = Employee::with('role')
-        ->where('Primary_Department_id', $departmentId);
-
-
-    // =========================
-    // Search Employee
-    // =========================
-
-    if ($search !== '') {
-
-        $query->where(function ($q) use ($search) {
-
-            $q->where(
-                'Employee_Fname',
-                'like',
-                "%{$search}%"
-            )
-            ->orWhere(
-                'Employee_Lname',
-                'like',
-                "%{$search}%"
-            )
-            ->orWhere(
-                'email',
-                'like',
-                "%{$search}%"
-            )
-            ->orWhere(
-                'idEmployee',
-                'like',
-                "%{$search}%"
-            );
-
-        });
-    }
-
-
-    // =========================
-    // Filter Status
-    // =========================
-
-    // On Time
-    if ($status == 'on_time') {
-
-        $query->whereHas('attendances', function ($q) {
-
-            $q->whereDate('Date', today())
-              ->whereNotNull('check_in')
-              ->whereTime(
-                  'check_in',
-                  '<=',
-                  '09:00:00'
-              );
-
-        });
-
-    }
-
-
-    // Late
-    elseif ($status == 'late') {
-
-        $query->whereHas('attendances', function ($q) {
-
-            $q->whereDate('Date', today())
-              ->whereNotNull('check_in')
-              ->whereTime(
-                  'check_in',
-                  '>',
-                  '09:00:00'
-              );
-
-        });
-
-    }
-
-
-    // Leave
-    elseif ($status == 'leave') {
-
-        $query->whereHas('leaveRequests', function ($q) {
-
-            $q->whereDate(
-                'start_date',
-                '<=',
-                today()
-            )
-            ->whereDate(
-                'end_date',
-                '>=',
-                today()
-            );
-
-        });
-
-    }
-
-
-    // Absent
-    elseif ($status == 'absent') {
-
-        // ไม่มีการ Check In วันนี้
-        $query->whereDoesntHave(
-            'attendances',
-            function ($q) {
-
-                $q->whereDate('Date', today())
-                  ->whereNotNull('check_in');
-
-            }
-        )
-
-        // และไม่ได้ลาในวันนี้
-        ->whereDoesntHave(
-            'leaveRequests',
-            function ($q) {
-
-                $q->whereDate(
-                    'start_date',
-                    '<=',
-                    today()
-                )
-                ->whereDate(
-                    'end_date',
-                    '>=',
-                    today()
-                );
-
-            }
-        );
-
-    }
-
-
-    // =========================
-    // Get Employees
-    // =========================
-
-    $employees = $query
-        ->orderBy('Employee_Fname')
-        ->paginate(10)
-        ->withQueryString();
-
-
-    // =========================
-    // Statistics
-    // =========================
-
-    $totalEmployee = Employee::where(
-        'Primary_Department_id',
-        $departmentId
-    )->count();
-
-
-    // On Time Today
-    $presentToday = Attendance::whereDate(
-        'Date',
-        today()
-    )
-        ->whereNotNull('check_in')
-        ->whereTime(
-            'check_in',
-            '<=',
-            '09:00:00'
-        )
-        ->whereHas(
-            'employee',
-            fn ($q) =>
-            $q->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-        )
-        ->count();
-
-
-    // Late Today
-    $lateToday = Attendance::whereDate(
-        'Date',
-        today()
-    )
-        ->whereNotNull('check_in')
-        ->whereTime(
-            'check_in',
-            '>',
-            '09:00:00'
-        )
-        ->whereHas(
-            'employee',
-            fn ($q) =>
-            $q->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-        )
-        ->count();
-
-
-    // Leave Today
-    $leaveToday = LeaveRequest::whereDate(
-        'start_date',
-        '<=',
-        today()
-    )
-        ->whereDate(
-            'end_date',
-            '>=',
-            today()
-        )
-        ->whereHas(
-            'employee',
-            fn ($q) =>
-            $q->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-        )
-        ->count();
-
-
-    return view(
-        'MD.MDEmployee',
-        compact(
-            'employees',
-            'totalEmployee',
-            'presentToday',
-            'lateToday',
-            'leaveToday',
-            'search',
-            'status'
-        )
-    );
 }
 
     // =========================
@@ -1348,4 +1100,4 @@ public function MDEmployeeInfo($id)
         compact('employee')
     );
 }
-}
+

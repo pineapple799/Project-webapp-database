@@ -39,16 +39,18 @@ class ProjectTeam extends Model
             }
 
             DB::transaction(function () use ($projectTeam) {
-                $latest = self::orderBy('idProjectTeam', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+                // Legacy IDs have inconsistent padding (for example PT006 and PT0007),
+                // so compare their numeric suffixes instead of sorting the strings.
+                $highestNumber = self::withTrashed()
+                    ->pluck('idProjectTeam')
+                    ->map(function ($id): int {
+                        return preg_match('/(\d+)$/', (string) $id, $matches)
+                            ? (int) $matches[1]
+                            : 0;
+                    })
+                    ->max() ?? 0;
 
-                if (! $latest) {
-                    $newId = 'PT0001';
-                } else {
-                    $number = (int) substr($latest->idProjectTeam, 2);
-                    $newId = 'PT'.str_pad((string) ($number + 1), 4, '0', STR_PAD_LEFT);
-                }
+                $newId = 'PT'.str_pad((string) ($highestNumber + 1), 4, '0', STR_PAD_LEFT);
 
                 $projectTeam->idProjectTeam = $newId;
             });

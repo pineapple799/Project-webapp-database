@@ -125,15 +125,7 @@
 
                 <div class="value">
 
-                    @if ($project->Deadline)
-
-                        {{ \Carbon\Carbon::parse($project->Deadline)->format('d/m/Y') }}
-
-                    @else
-
-                        -
-
-                    @endif
+                    {{ $deadlineDisplay }}
 
                 </div>
 
@@ -346,8 +338,13 @@
                     type="date"
                     name="Deadline"
                     value="{{ old('Deadline', $project->Deadline) }}"
+                    min="{{ $project->Deadline && $project->Deadline->lt(today()) ? $project->Deadline->toDateString() : today()->toDateString() }}"
                     class="info-value"
                 >
+
+                @error('Deadline')
+                    <span class="error">{{ $message }}</span>
+                @enderror
 
             </div>
 
@@ -368,7 +365,7 @@
 
                         <option
                             value="{{ $employee->idEmployee }}"
-                            {{ old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee) == $employee->idEmployee ? 'selected' : '' }}
+                            {{ old('ProjectleaderByEmployee', $project->ProjectleaderByEmployee_idEmployee) == $employee->idEmployee ? 'selected' : '' }}
                         >
 
                             {{ $employee->Employee_Fname }}
@@ -667,6 +664,12 @@
         <!-- BACK -->
 
         <div class="form-actions">
+
+            <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn" style="background:#c54a4a;border-color:#c54a4a;">Delete Project</button>
+            </form>
 
             <a
                 href="{{ route('MDProject') }}"

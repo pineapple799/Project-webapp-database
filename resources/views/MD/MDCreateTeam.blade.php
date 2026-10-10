@@ -22,19 +22,40 @@
         @csrf
         <p class="section-title">General Team Information</p>
         <div class="form-grid">
-            <div class="form-group full"><label>TEAM NAME</label><input type="text" name="TeamName" value="{{ old('TeamName') }}" placeholder="e.g. A.I. & Data Platform" required>@error('TeamName')<span class="error">{{ $message }}</span>@enderror</div>
-            <div class="form-group"><label>TEAM LEADER</label><select name="Employee_idLeader" required><option value="">Select Team Leader</option>@foreach($employees as $employee)<option value="{{ $employee->idEmployee }}" @selected(old('Employee_idLeader') == $employee->idEmployee)>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</option>@endforeach</select>@error('Employee_idLeader')<span class="error">{{ $message }}</span>@enderror</div>
+            <div class="form-group full"><label for="team-name">TEAM NAME</label><input id="team-name" data-team-name type="text" name="TeamName" value="{{ old('TeamName') }}" maxlength="45" placeholder="e.g. AI & Data Platform" required><small>Use letters, numbers, spaces, and &amp; only.</small>@error('TeamName')<span class="error">{{ $message }}</span>@enderror</div>
+            <div class="form-group"><label for="team-leader">TEAM LEADER (TL ROLE ONLY)</label><select id="team-leader" data-team-leader name="Employee_idLeader" required><option value="">Select Team Leader</option>@foreach($teamLeaders as $employee)<option value="{{ $employee->idEmployee }}" @selected(old('Employee_idLeader') == $employee->idEmployee)>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</option>@endforeach</select>@error('Employee_idLeader')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
 
         <p class="section-title" style="margin-top:24px;">Assign Initial Members</p>
         <div class="check-list">
             @foreach($employees as $employee)
-                <label class="check-item"><input type="checkbox" name="members[]" value="{{ $employee->idEmployee }}" @checked(in_array($employee->idEmployee, old('members', [])))> {{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</label>
+                <label class="check-item"><input data-team-member type="checkbox" name="members[]" value="{{ $employee->idEmployee }}" @checked(in_array($employee->idEmployee, old('members', [])))> {{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</label>
             @endforeach
         </div>
+        @error('members')<span class="error">{{ $message }}</span>@enderror
 
         <div class="form-actions"><a class="btn gray" href="{{ route('MDTeam') }}">Cancel</a><button class="btn" type="submit">Save & Create Team</button></div>
     </form>
 </main>
+<script>
+    const teamNameInput = document.querySelector('[data-team-name]');
+    const teamNameAllowed = /^[\p{L}\p{N}\s&]*$/u;
+    teamNameInput.addEventListener('input', () => {
+        teamNameInput.setCustomValidity(teamNameAllowed.test(teamNameInput.value)
+            ? ''
+            : 'Use letters, numbers, spaces, and & only.');
+    });
+
+    const teamLeaderSelect = document.querySelector('[data-team-leader]');
+    const updateMemberOptions = () => {
+        document.querySelectorAll('[data-team-member]').forEach((checkbox) => {
+            const isLeader = checkbox.value === teamLeaderSelect.value;
+            if (isLeader) checkbox.checked = false;
+            checkbox.disabled = isLeader;
+        });
+    };
+    teamLeaderSelect.addEventListener('change', updateMemberOptions);
+    updateMemberOptions();
+</script>
 </body>
 </html>

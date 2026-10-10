@@ -26,7 +26,7 @@ class Project extends Model
         'Status',
         'Description',
         'Deadline',
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
     ];
 
     protected $casts = [
@@ -42,17 +42,18 @@ class Project extends Model
             }
 
             DB::transaction(function () use ($project) {
-                $latest = self::withTrashed()
-                    ->orderBy('idProject', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+                // Legacy IDs use both P001 and PJ00001 formats. Compare numeric
+                // suffixes instead of parsing or sorting the full strings.
+                $highestNumber = self::withTrashed()
+                    ->pluck('idProject')
+                    ->map(function ($id): int {
+                        return preg_match('/(\d+)$/', (string) $id, $matches)
+                            ? (int) $matches[1]
+                            : 0;
+                    })
+                    ->max() ?? 0;
 
-                if (! $latest) {
-                    $newId = 'P00001';
-                } else {
-                    $number = (int) substr($latest->idProject, 1);
-                    $newId = 'PJ'.str_pad((string) ($number + 1), 5, '0', STR_PAD_LEFT);
-                }
+                $newId = 'PJ'.str_pad((string) ($highestNumber + 1), 5, '0', STR_PAD_LEFT);
 
                 $project->idProject = $newId;
             });
@@ -63,7 +64,7 @@ class Project extends Model
 {
     return $this->belongsTo(
         Employee::class,
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
         'idEmployee'
     );
 }
@@ -72,7 +73,7 @@ public function responsible()
 {
     return $this->belongsTo(
         Employee::class,
-        'ProjectleaderByEmployee',
+        'ProjectleaderByEmployee_idEmployee',
         'idEmployee'
     );
 }
