@@ -48,7 +48,15 @@ class LegacyDatabaseSeeder extends Seeder
             $this->upsertRows('Team', 'idTeam', $data['Team']);
             $this->upsertRows('Member', 'idMember', $data['Member']);
             $this->upsertRows('Project', 'idProject', $data['Project']);
-            $this->upsertRows('ProjectTeam', 'idProjectTeam', $data['ProjectTeam']);
+            $projectTeams = array_map(function (array $projectTeam): array {
+                if (preg_match('/^PT(\d+)$/', (string) $projectTeam['idProjectTeam'], $matches)) {
+                    $projectTeam['idProjectTeam'] = 'PT'.str_pad($matches[1], 4, '0', STR_PAD_LEFT);
+                }
+
+                return $projectTeam;
+            }, $data['ProjectTeam']);
+
+            $this->upsertRows('ProjectTeam', 'idProjectTeam', $projectTeams);
             $this->upsertRows('Task', 'idTask', $data['Task']);
 
             $employeeByMember = collect($data['Member'])

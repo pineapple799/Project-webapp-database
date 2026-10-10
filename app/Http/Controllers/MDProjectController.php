@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\Project;
 use App\Models\ProjectTeam;
 use App\Models\Team;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -77,6 +78,11 @@ class MDProjectController
         $projects = $query
             ->orderByDesc('idProject')
             ->paginate(10);
+        $projects->getCollection()->each(function (Project $project): void {
+            $project->deadline_display = $project->Deadline
+                ? Carbon::parse($project->Deadline)->format('d/m/Y')
+                : '-';
+        });
 
         $departmentProjects = Project::whereHas(
             'projectTeams.team',
@@ -181,7 +187,7 @@ class MDProjectController
                 'nullable|string|max:500',
 
             'Deadline' =>
-                'nullable|date',
+                'nullable|date|after_or_equal:today',
 
             'ProjectleaderByEmployee' =>
                 'required|exists:Employee,idEmployee',
@@ -273,6 +279,9 @@ public function MDProjectDetail($id)
         );
     })
     ->firstOrFail();
+    $deadlineDisplay = $project->Deadline
+        ? Carbon::parse($project->Deadline)->format('d/m/Y')
+        : '-';
 
 
     // Employee ใน Department เดียวกัน
@@ -306,6 +315,7 @@ public function MDProjectDetail($id)
         'MD.MDProjectDetail',
         compact(
             'project',
+            'deadlineDisplay',
             'employees',
             'teams',
             'currentTeam'
@@ -349,6 +359,14 @@ public function MDProjectUpdate(
     |--------------------------------------------------------------------------
     */
 
+    $deadlineRules = ['nullable', 'date'];
+    $submittedDeadline = $request->input('Deadline');
+    $currentDeadline = $project->Deadline?->toDateString();
+
+    if ($submittedDeadline !== $currentDeadline) {
+        $deadlineRules[] = 'after_or_equal:today';
+    }
+
     $data = $request->validate([
 
         'Project_name' =>
@@ -364,7 +382,7 @@ public function MDProjectUpdate(
             'nullable|string|max:500',
 
         'Deadline' =>
-            'nullable|date',
+            $deadlineRules,
 
         'ProjectleaderByEmployee' =>
             'required|exists:Employee,idEmployee',
@@ -498,6 +516,33 @@ public function MDProjectUpdate(
             'success',
             'Project updated successfully.'
         );
+}
+
+public function MDProjectDelete(string $id)
+{
+    $departmentId = $this->departmentId();
+
+    $project = Project::where('idProject', $id)
+        ->whereHas('projectTeams.team', function ($query) use ($departmentId) {
+            $query->where('Department_idDepartment', $departmentId);
+        })
+        ->firstOrFail();
+
+    DB::transaction(function () use ($project): void {
+        $project->projectTeams()->get()->each(function (ProjectTeam $projectTeam): void {
+            $projectTeam->delete();
+        });
+
+        $project->tasks()->get()->each(function ($task): void {
+            $task->delete();
+        });
+
+        $project->delete();
+    });
+
+    return redirect()
+        ->route('MDProject')
+        ->with('success', 'Project deleted successfully.');
 }
 
 }

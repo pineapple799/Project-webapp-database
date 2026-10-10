@@ -15,6 +15,9 @@
         <div class="user">{{ auth()->user()->Employee_Fname ?? '' }}  {{ auth()->user()->Employee_Lname ?? '' }}</div>
     </div>
     <div class="page-title"><h2>Projects</h2><p>Overview and tracking of all active projects under your department.</p></div>
+    @if (session('success'))
+        <div class="alert">{{ session('success') }}</div>
+    @endif
 
     <div class="cards">
         <div class="card"><div class="label">Total Projects</div><div class="value">{{ $totalProject }}</div></div>
@@ -90,9 +93,18 @@
                     <td>{{ $project->idProject }}</td>
                     <td>{{ $project->responsible->Employee_Fname ?? '-' }} {{ $project->responsible->Employee_Lname ?? '' }}</td>
                     <td>{{ $project->projectTeams->pluck('team.TeamName')->filter()->join(', ') ?: '-' }}</td>
-                    <td>{{ optional($project->Deadline)->format('d/m/Y') ?? '-' }}</td>
-                    <td><span class="Status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
-                    <td><a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a></td>
+                    <td>{{ $project->deadline_display }}</td>
+                    <td><span class="status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a>
+                            <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="link" style="border:0;background:none;color:#c54a4a;cursor:pointer;padding:0;">Delete</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             @empty
                 <tr><td colspan="7"><div class="empty">No projects found</div></td></tr>

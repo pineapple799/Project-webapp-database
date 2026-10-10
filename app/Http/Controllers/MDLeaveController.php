@@ -6,6 +6,7 @@ use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
 use App\Models\TypeLeave;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +21,13 @@ class MDLeaveController
             ->orderByDesc('start_date')
             ->paginate(10)
             ->withQueryString();
+        $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
+            $leaveRequest->dates_display = sprintf(
+                '%s – %s',
+                Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),
+                Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
+            );
+        });
         $leaveTypes = TypeLeave::orderBy('Type_Leave_Name')->get();
 
         return view('MD.MDLeave', compact('leaveRequests', 'leaveTypes'));
@@ -82,6 +90,13 @@ class MDLeaveController
             ->orderBy('start_date')
             ->paginate(15)
             ->withQueryString();
+        $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
+            $leaveRequest->dates_display = sprintf(
+                '%s – %s',
+                Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),
+                Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
+            );
+        });
 
         return view('MD.MDLeaveApprovals', compact('leaveRequests'));
     }

@@ -143,6 +143,7 @@
                     type="date"
                     name="Deadline"
                     value="{{ old('Deadline') }}"
+                    min="{{ today()->toDateString() }}"
                 >
 
                 @error('Deadline')

@@ -38,13 +38,22 @@ class Project extends Model
                 return;
             }
 
-            $latest = self::withTrashed()
-                ->orderBy('idProject', 'desc')
-                ->lockForUpdate()
-                ->first();
+            DB::transaction(function () use ($project) {
+                // Legacy IDs use both P001 and PJ00001 formats. Compare numeric
+                // suffixes instead of parsing or sorting the full strings.
+                $highestNumber = self::withTrashed()
+                    ->pluck('idProject')
+                    ->map(function ($id): int {
+                        return preg_match('/(\d+)$/', (string) $id, $matches)
+                            ? (int) $matches[1]
+                            : 0;
+                    })
+                    ->max() ?? 0;
 
-            $number = $latest ? (int) substr($latest->idProject, 1) : 0;
-            $project->idProject = 'P' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                $newId = 'PJ'.str_pad((string) ($highestNumber + 1), 5, '0', STR_PAD_LEFT);
+
+                $project->idProject = $newId;
+            });
         });
     }
 

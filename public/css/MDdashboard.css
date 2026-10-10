@@ -388,6 +388,92 @@ tr:last-child td {
     font-size: 11px;
 }
 
+/* Team table actions */
+.team-table th:last-child,
+.team-table td:last-child {
+    width: 220px;
+}
+
+.team-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.team-actions form {
+    margin: 0;
+}
+
+.team-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.team-action-edit {
+    color: #fff;
+    background: #2878dc;
+}
+
+.team-action-edit:hover {
+    background: #1e64bd;
+}
+
+.team-action-details {
+    color: #445166;
+    background: #f3f5f8;
+    border-color: #e4e8ee;
+}
+
+.team-action-details:hover {
+    background: #e9edf3;
+}
+
+.team-action-delete {
+    color: #c54a4a;
+    background: #fff1f1;
+    border-color: #f5dada;
+}
+
+.team-action-delete:hover {
+    background: #ffe5e5;
+}
+
+.team-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+.team-detail-actions form {
+    margin: 0;
+}
+
+.team-detail-actions .btn-danger {
+    color: #b83d3d;
+    background: #fff1f1;
+    border: 1px solid #f5dada;
+}
+
+.team-detail-actions .btn-danger:hover {
+    background: #ffe5e5;
+}
+
 
 /* =========================
    Progress

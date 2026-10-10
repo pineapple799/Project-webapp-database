@@ -87,7 +87,7 @@
                         <tr>
                             <td>{{ $leaveRequest->employee?->Employee_Fname }} {{ $leaveRequest->employee?->Employee_Lname }}<br><span class="link">{{ $leaveRequest->employee?->idEmployee }}</span></td>
                             <td>{{ ['L04' => 'Maternity Leave', 'L05' => 'Ordination Leave'][$leaveRequest->typeLeave?->idtype_Leave] ?? $leaveRequest->typeLeave?->Type_Leave_Name ?? '—' }}</td>
-                            <td>{{ $leaveRequest->start_date?->format('d/m/Y') }} – {{ $leaveRequest->end_date?->format('d/m/Y') }}</td>
+                            <td>{{ $leaveRequest->dates_display }}</td>
                             <td>{{ $leaveRequest->reason ?? '—' }}</td>
                             <td>
                                 <div class="approval-actions">
