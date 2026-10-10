@@ -283,6 +283,8 @@ public function MDProjectDetail($id)
     $deadlineDisplay = $project->Deadline
         ? Carbon::parse($project->Deadline)->format('d/m/Y')
         : '-';
+    $deadlineInputValue = $project->Deadline?->toDateString() ?? '';
+    $typeProjectValue = $project->type_Project ?? '';
 
 
     // Employee ใน Department เดียวกัน
@@ -317,6 +319,8 @@ public function MDProjectDetail($id)
         compact(
             'project',
             'deadlineDisplay',
+            'deadlineInputValue',
+            'typeProjectValue',
             'employees',
             'teams',
             'currentTeam'

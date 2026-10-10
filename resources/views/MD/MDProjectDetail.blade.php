@@ -282,7 +282,7 @@
                 <input
                     type="text"
                     name="type_Project"
-                    value="{{ old('type_Project', $project->type_Project) }}"
+                    value="{{ old('type_Project', $typeProjectValue) }}"
                     class="info-value"
                 >
 
@@ -337,7 +337,7 @@
                 <input
                     type="date"
                     name="Deadline"
-                    value="{{ old('Deadline', $project->Deadline) }}"
+                    value="{{ old('Deadline', $deadlineInputValue) }}"
                     min="{{ $project->Deadline && $project->Deadline->lt(today()) ? $project->Deadline->toDateString() : today()->toDateString() }}"
                     class="info-value"
                 >
