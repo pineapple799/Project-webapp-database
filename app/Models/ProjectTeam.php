@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ProjectTeam extends Model
@@ -29,12 +28,13 @@ class ProjectTeam extends Model
         'Start_date' => 'date',
         'End_date' => 'date',
     ];
+
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($projectTeam) {
-            if (! empty($projectTeam->idProjectTeam)) {
+            if (!empty($projectTeam->idProjectTeam)) {
                 return;
             }
 
@@ -56,7 +56,6 @@ class ProjectTeam extends Model
             });
         });
     }
-
 
     public function project()
     {

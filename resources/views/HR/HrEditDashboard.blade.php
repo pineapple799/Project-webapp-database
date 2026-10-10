@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management</title>
-
-    <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
     <script>
         function toggleFilter() {
@@ -28,6 +28,7 @@
 
         <header class="header-section">
             <h1>Edit Dashboard</h1>
+            <p>Update the information below to edit the employee's details.</p>
         </header>
 
         {{-- Statistics --}}

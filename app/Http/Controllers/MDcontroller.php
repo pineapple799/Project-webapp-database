@@ -2,44 +2,45 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Http\Controllers\Concerns\ResolvesDepartment;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\Member;
+use App\Models\Project;
+use App\Models\ProjectTeam;
+use App\Models\Team;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 
-class MDcontroller extends Controller
+class MDcontroller
 {
-    use ResolvesDepartment;
+use ResolvesDepartment;
+    private function departmentId()
+        {
+            return Auth::user()->Primary_Department_id;
+        }
 
-   public function dashboard(Request $request)
-{
-    $departmentId = $this->departmentId();
+    public function dashboard(Request $request)
+    {
+        $departmentId = $this->departmentId();
 
-    // รับค่าจาก Search
-    $search = $request->input('search');
-    $status = $request->input('status', 'all');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Total Employee
-    |--------------------------------------------------------------------------
-    */
-
-    $totalEmployee = Employee::where(
-        'Primary_Department_id',
-        $departmentId
-    )->count();
+        // รับค่าจาก Search
+        $search = $request->input('search');
+        $Status = $request->input('Status', 'all');
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Attendance
-    |--------------------------------------------------------------------------
-    */
+        /*
+        |--------------------------------------------------------------------------
+        | Total Employee
+        |--------------------------------------------------------------------------
+        */
 
+        $totalEmployee = Employee::where(
     $query = Attendance::with('employee')
         ->whereHas('employee', function ($q) use ($departmentId) {
             $q->where(
@@ -448,656 +449,130 @@ class MDcontroller extends Controller
             $departmentId
         )->count();
 
-        $totalMembers = Member::whereHas(
-            'team',
-            fn ($q) =>
-            $q->where(
-                'Department_idDepartment',
-                $departmentId
-            )
-        )->count();
 
-        $totalProject = ProjectTeam::whereHas(
-            'team',
-            fn ($q) =>
-            $q->where(
-                'Department_idDepartment',
-                $departmentId
-            )
-        )
-            ->distinct('Project_idProject')
-            ->count('Project_idProject');
+        /*
+        |--------------------------------------------------------------------------
+        | Attendance
+        |--------------------------------------------------------------------------
+        */
 
-        $totalLeaders = Team::where(
-            'Department_idDepartment',
-            $departmentId
-        )
-            ->distinct('Employee_idLeader')
-            ->count('Employee_idLeader');
-
-        return view(
-            'MD.MDTeam',
-            compact(
-                'teams',
-                'totalteam',
-                'totalMembers',
-                'totalProject',
-                'totalLeaders',
-                'search'
-            )
-        );
-    }
-
-    // =========================
-    // Create Team
-    // =========================
-
-    public function MDCreateTeam()
-    {
-        $departmentId = $this->departmentId();
-
-        $employees = Employee::where(
-            'Primary_Department_id',
-            $departmentId
-        )
-            ->orderBy('Employee_Fname')
-            ->get();
-
-        return view(
-            'MD.MDCreateTeam',
-            compact('employees')
-        );
-    }
-
-    // =========================
-    // Store Team
-    // =========================
-
-    public function MDTeamStore(Request $request)
-    {
-        $departmentId = $this->departmentId();
-
-        $data = $request->validate([
-            'TeamName' => 'required|string|max:255',
-            'Employee_idLeader' => 'required|exists:Employee,idEmployee',
-            'members' => 'nullable|array',
-            'members.*' => 'exists:Employee,idEmployee',
-        ]);
-
-        $leader = Employee::where(
-            'idEmployee',
-            $data['Employee_idLeader']
-        )
-            ->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-            ->firstOrFail();
-
-        DB::transaction(function () use (
-            $data,
-            $departmentId
-        ) {
-
-            $team = Team::create([
-                'TeamName' => $data['TeamName'],
-                'Department_idDepartment' => $departmentId,
-                'Employee_idLeader' => $data['Employee_idLeader'],
-            ]);
-
-            $members = $data['members'] ?? [];
-
-            if (!in_array(
-                $data['Employee_idLeader'],
-                $members
-            )) {
-
-                $members[] =
-                    $data['Employee_idLeader'];
-            }
-
-            foreach (
-                array_unique($members)
-                as $employeeId
-            ) {
-
-                Member::create([
-                    'Employee_idEmployee' => $employeeId,
-                    'Team_idTeam' => $team->idTeam,
-                    'Joined_at' => today(),
-                    'Is_primary' =>
-                        $employeeId ===
-                        $data['Employee_idLeader']
-                        ? 1
-                        : 0,
-                ]);
-            }
-        });
-
-        return redirect()
-            ->route('MDTeam')
-            ->with(
-                'success',
-                'Team created successfully.'
-            );
-    }
-
-    // =========================
-    // Project
-    // =========================
-
-    public function MDProject(Request $request)
-    {
-        $departmentId = $this->departmentId();
-
-        $search = trim($request->search ?? '');
-        $status = $request->status ?? '';
-
-        $query = Project::with([
-            'responsible',
-            'projectTeams.team'
-        ])
-            ->whereHas(
-                'projectTeams.team',
-                fn ($q) =>
+        $query = Attendance::with('employee')
+            ->whereHas('employee', function ($q) use ($departmentId) {
                 $q->where(
-                    'Department_idDepartment',
+                    'Primary_Department_id',
                     $departmentId
-                )
-            );
-
-        if ($search !== '') {
-
-            $query->where(function ($q) use ($search) {
-
-                $q->where(
-                    'Project_name',
-                    'like',
-                    "%{$search}%"
-                )
-                ->orWhere(
-                    'idProject',
-                    'like',
-                    "%{$search}%"
-                )
-                ->orWhereHas(
-                    'responsible',
-                    function ($employee) use ($search) {
-
-                        $employee
-                            ->where(
-                                'Employee_Fname',
-                                'like',
-                                "%{$search}%"
-                            )
-                            ->orWhere(
-                                'Employee_Lname',
-                                'like',
-                                "%{$search}%"
-                            );
-                    }
                 );
             });
+
+
+        // Search
+        if (!empty($search)) {
+
+            $query->whereHas('employee', function ($q) use ($search) {
+
+                $q->where('Employee_Fname', 'like', '%' . $search . '%')
+                ->orWhere('Employee_Lname', 'like', '%' . $search . '%')
+                ->orWhere('idEmployee', 'like', '%' . $search . '%')
+                ->orWhere('email', 'like', '%' . $search . '%');
+
+            });
+
         }
 
-        if ($status !== '') {
-            $query->where(
-                'Status',
-                $status
-            );
+
+        // Status
+        if ($Status === 'on_time') {
+
+            $query->whereNotNull('check_in')
+                  ->whereTime('check_in', '<=', '09:00:00');
+
+        } elseif ($Status === 'late') {
+
+            $query->whereNotNull('check_in')
+                  ->whereTime('check_in', '>', '09:00:00');
+
+        } elseif ($Status === 'absent') {
+
+            $query->whereNull('check_in');
+
         }
 
-        $projects = $query
-            ->orderByDesc('idProject')
-            ->paginate(10);
 
-        $departmentProjects = Project::whereHas(
-            'projectTeams.team',
-            fn ($q) =>
-            $q->where(
-                'Department_idDepartment',
-                $departmentId
-            )
-        );
-
-        $totalProject =
-            (clone $departmentProjects)->count();
-
-        $inProgress =
-            (clone $departmentProjects)
-                ->where(
-                    'Status',
-                    'In Progress'
-                )
-                ->count();
-
-        $underReview =
-            (clone $departmentProjects)
-                ->where(
-                    'Status',
-                    'Review'
-                )
-                ->count();
-
-        $completed =
-            (clone $departmentProjects)
-                ->where(
-                    'Status',
-                    'Completed'
-                )
-                ->count();
-
-        return view(
-            'MD.MDProject',
-            compact(
-                'projects',
-                'totalProject',
-                'inProgress',
-                'underReview',
-                'completed',
-                'search',
-                'status'
-            )
-        );
-    }
-
-    // =========================
-    // Create Project
-    // =========================
-
-    public function MDCreateProject()
-    {
-        $departmentId = $this->departmentId();
-
-        $teams = Team::where(
-            'Department_idDepartment',
-            $departmentId
-        )
-            ->orderBy('TeamName')
+        $attendances = $query
+            ->orderByDesc('Date')
+            ->orderByDesc('idAttendance')
+            ->take(10)
             ->get();
-
-        $employees = Employee::where(
-            'Primary_Department_id',
-            $departmentId
-        )
-            ->orderBy('Employee_Fname')
-            ->get();
-
-        return view(
-            'MD.MDCreateProject',
-            compact(
-                'teams',
-                'employees'
-            )
-        );
-    }
-
-    // =========================
-    // Store Project
-    // =========================
-
-    public function MDProjectStore(Request $request)
-    {
-        $departmentId = $this->departmentId();
-
-        $data = $request->validate([
-            'Project_name' =>
-                'required|string|max:255',
-
-            'type_Project' =>
-                'nullable|string|max:255',
-
-            'Status' =>
-                'nullable|string|max:45',
-
-            'Description' =>
-                'nullable|string|max:500',
-
-            'Deadline' =>
-                'nullable|date',
-
-            'ProjectleaderByEmployee' =>
-                'required|exists:Employee,idEmployee',
-
-            'Team_idTeam' =>
-                'required|exists:Team,idTeam',
-        ]);
-
-        // ตรวจสอบว่า Employee อยู่ใน Department นี้
-        Employee::where(
-            'idEmployee',
-            $data['ProjectleaderByEmployee']
-        )
-            ->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-            ->firstOrFail();
-
-        // ตรวจสอบว่า Team อยู่ใน Department นี้
-        Team::where(
-            'idTeam',
-            $data['Team_idTeam']
-        )
-            ->where(
-                'Department_idDepartment',
-                $departmentId
-            )
-            ->firstOrFail();
-
-        DB::transaction(function () use ($data) {
-
-            $project = Project::create([
-                'Project_name' =>
-                    $data['Project_name'],
-
-                'type_Project' =>
-                    $data['type_Project'] ?? null,
-
-                'Status' =>
-                    $data['Status'] ?? 'In Progress',
-
-                'Description' =>
-                    $data['Description'] ?? null,
-
-                'Deadline' =>
-                    $data['Deadline'] ?? null,
-
-                'ProjectleaderByEmployee' =>
-                    $data['ProjectleaderByEmployee'],
-            ]);
-
-            ProjectTeam::create([
-                'Project_idProject' =>
-                    $project->idProject,
-
-                'Team_idTeam' =>
-                    $data['Team_idTeam'],
-
-                'Responsibility_type' =>
-                    'Main Team',
-
-                'Start_date' =>
-                    today(),
-            ]);
-        });
-
-        return redirect()
-            ->route('MDProject')
-            ->with(
-                'success',
-                'Project created successfully.'
-            );
-    }
-    public function MDTeamDetail($id)
-{
-    $departmentId = $this->departmentId();
-
-    $team = Team::with([
-        'leader',
-        'members.employee',
-        'projectTeams.project'
-    ])
-    ->where('idTeam', $id)
-    ->where('Department_idDepartment', $departmentId)
-    ->firstOrFail();
-
-    return view('MD.MDTeamDetail', compact('team'));
-}
-public function MDProjectDetail($id)
-{
-    $departmentId = $this->departmentId();
-
-    $project = Project::with([
-        'projectLeader',
-        'projectTeams.team',
-        'tasks'
-    ])
-    ->where('idProject', $id)
-    ->whereHas('projectTeams.team', function ($query) use ($departmentId) {
-        $query->where(
-            'Department_idDepartment',
-            $departmentId
-        );
-    })
-    ->firstOrFail();
-
-
-    // Employee ใน Department เดียวกัน
-    $employees = Employee::where(
-        'Primary_Department_id',
-        $departmentId
-    )
-    ->orderBy('Employee_Fname')
-    ->get();
-
-
-    // Team ใน Department เดียวกัน
-    $teams = Team::where(
-        'Department_idDepartment',
-        $departmentId
-    )
-    ->orderBy('TeamName')
-    ->get();
-
-
-    // Main Team ของ Project
-    $currentTeam = $project->projectTeams
-        ->where(
-            'Responsibility_type',
-            'Main Team'
-        )
-        ->first();
-
-
-    return view(
-        'MD.MDProjectDetail',
-        compact(
-            'project',
-            'employees',
-            'teams',
-            'currentTeam'
-        )
-    );
-}
-public function MDProjectUpdate(
-    Request $request,
-    $id
-) {
-    $departmentId = $this->departmentId();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | ตรวจสอบ Project
-    |--------------------------------------------------------------------------
-    */
-
-    $project = Project::where(
-        'idProject',
-        $id
-    )
-    ->whereHas(
-        'projectTeams.team',
-        function ($query) use ($departmentId) {
-
-            $query->where(
-                'Department_idDepartment',
-                $departmentId
-            );
-
-        }
-    )
-    ->firstOrFail();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Validate
-    |--------------------------------------------------------------------------
-    */
-
-    $data = $request->validate([
-
-        'Project_name' =>
-            'required|string|max:255',
-
-        'type_Project' =>
-            'nullable|string|max:255',
-
-        'Status' =>
-            'nullable|string|max:45',
-
-        'Description' =>
-            'nullable|string|max:500',
-
-        'Deadline' =>
-            'nullable|date',
-
-        'ProjectleaderByEmployee' =>
-            'required|exists:Employee,idEmployee',
-
-        'Team_idTeam' =>
-            'required|exists:Team,idTeam',
-
-    ]);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | ตรวจสอบ Employee
-    |--------------------------------------------------------------------------
-    */
-
-    Employee::where(
-        'idEmployee',
-        $data['ProjectleaderByEmployee']
-    )
-    ->where(
-        'Primary_Department_id',
-        $departmentId
-    )
-    ->firstOrFail();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | ตรวจสอบ Team
-    |--------------------------------------------------------------------------
-    */
-
-    Team::where(
-        'idTeam',
-        $data['Team_idTeam']
-    )
-    ->where(
-        'Department_idDepartment',
-        $departmentId
-    )
-    ->firstOrFail();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Update
-    |--------------------------------------------------------------------------
-    */
-
-    DB::transaction(function () use (
-        $project,
-        $data
-    ) {
-
-        $project->update([
-
-            'Project_name' =>
-                $data['Project_name'],
-
-            'type_Project' =>
-                $data['type_Project'] ?? null,
-
-            'Status' =>
-                $data['Status'] ?? 'In Progress',
-
-            'Description' =>
-                $data['Description'] ?? null,
-
-            'Deadline' =>
-                $data['Deadline'] ?? null,
-
-            'ProjectleaderByEmployee' =>
-                $data['ProjectleaderByEmployee'],
-
-        ]);
 
 
         /*
         |--------------------------------------------------------------------------
-        | Update Main Team
+        | On Time Today
         |--------------------------------------------------------------------------
         */
 
-        $projectTeam = $project->projectTeams()
-            ->where(
-                'Responsibility_type',
-                'Main Team'
+        $onTimeToday = Attendance::whereDate('Date', today())
+            ->whereHas('employee', function ($q) use ($departmentId) {
+                $q->where(
+                    'Primary_Department_id',
+                    $departmentId
+                );
+            })
+            ->whereNotNull('check_in')
+            ->whereTime('check_in', '<=', '09:00:00')
+            ->count();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Late Today
+        |--------------------------------------------------------------------------
+        */
+
+        $totalLate = Attendance::whereDate('Date', today())
+            ->whereHas('employee', function ($q) use ($departmentId) {
+                $q->where(
+                    'Primary_Department_id',
+                    $departmentId
+                );
+            })
+            ->whereNotNull('check_in')
+            ->whereTime('check_in', '>', '09:00:00')
+            ->count();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Leave
+        |--------------------------------------------------------------------------
+        */
+
+        $leave = LeaveRequest::whereHas('employee', function ($q) use ($departmentId) {
+            $q->where(
+                'Primary_Department_id',
+                $departmentId
+            );
+        })->count();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Return Dashboard
+        |--------------------------------------------------------------------------
+        */
+
+        return view(
+            'MD.MdDashboard',
+            compact(
+                'totalEmployee',
+                'onTimeToday',
+                'totalLate',
+                'leave',
+                'attendances',
+                'search',
+                'Status'
             )
-            ->first();
-
-
-        if ($projectTeam) {
-
-            $projectTeam->update([
-
-                'Team_idTeam' =>
-                    $data['Team_idTeam'],
-
-            ]);
-
-        } else {
-
-            ProjectTeam::create([
-
-                'Project_idProject' =>
-                    $project->idProject,
-
-                'Team_idTeam' =>
-                    $data['Team_idTeam'],
-
-                'Responsibility_type' =>
-                    'Main Team',
-
-                'Start_date' =>
-                    today(),
-
-            ]);
-
-        }
-
-    });
-
-
-    return redirect()
-        ->route(
-            'MDProjectDetail',
-            ['id' => $project->idProject]
-        )
-        ->with(
-            'success',
-            'Project updated successfully.'
         );
+    }
+
 }
-public function MDEmployeeInfo($id)
-{
-    $departmentId = $this->departmentId();
-
-    $employee = Employee::where('idEmployee', $id)
-        ->where('Primary_Department_id', $departmentId)
-        ->firstOrFail();
-
-    return view(
-        'MD.MDEmployeeInfo',
-        compact('employee')
-    );
-}
-

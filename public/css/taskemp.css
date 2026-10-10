@@ -248,3 +248,67 @@
 * {
     font-family: 'Inter', 'Noto Sans Thai', sans-serif;
 }
+
+a.task-card-full {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+a.task-card-full:hover {
+    border-color: #334EAC;
+    box-shadow: 0 4px 12px rgba(51, 78, 172, 0.12);
+    transform: translateY(-2px);
+}
+
+
+/* Clickable assigned task */
+a.task-item-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover effect */
+a.task-item-link:hover {
+    border-color: #334EAC;
+    box-shadow: 0 4px 12px rgba(51, 78, 172, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Keep task text readable */
+a.task-item-link h3 {
+    color: #0f172a;
+}
+
+/* Keyboard accessibility */
+a.task-item-link:focus-visible {
+    outline: 2px solid #334EAC;
+    outline-offset: 3px;
+}
+
+
+a.task-item-link,
+a.task-item-link:hover,
+a.task-item-link:visited,
+a.task-item-link:active {
+    text-decoration: none;
+    color: inherit;
+}
+
+a.task-item-link h3 {
+    text-decoration: none;
+}

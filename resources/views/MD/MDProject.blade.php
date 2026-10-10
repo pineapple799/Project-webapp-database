@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
 </head>
 <body>
@@ -38,8 +39,8 @@
         placeholder="Search Project Name, Code or Lead..."
     >
 
-    <select name="status">
-
+    <select name="Status">
+        
         <option value="">
             All Status
         </option>
@@ -66,13 +67,12 @@
         </option>
 
     </select>
-
     <button
-        type="submit"
-        class="btn"
+    type="submit"
+    class="btn"
     >
-        Search
-    </button>
+    Search
+</button>
 
     <a
         href="{{ route('MDCreateProject') }}"
@@ -89,7 +89,7 @@
             <tbody>
             @forelse($projects as $project)
                 <tr>
-                    <td><strong>{{ $project->Project_name }}</strong><br><span class="link">{{ $project->type_Project ?? '-' }}</span></td>
+                    <td><strong>{{ $project->Project_name }}</strong></td>
                     <td>{{ $project->idProject }}</td>
                     <td>{{ $project->responsible->Employee_Fname ?? '-' }} {{ $project->responsible->Employee_Lname ?? '' }}</td>
                     <td>{{ $project->projectTeams->pluck('team.TeamName')->filter()->join(', ') ?: '-' }}</td>

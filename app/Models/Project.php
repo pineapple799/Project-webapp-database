@@ -3,10 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Employee;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -22,9 +18,9 @@ class Project extends Model
     protected $fillable = [
         'idProject',
         'Project_name',
-        'type_Project',
         'Status',
         'Description',
+        'responsible_idEmployee',
         'Deadline',
         'ProjectleaderByEmployee_idEmployee',
     ];
@@ -32,12 +28,13 @@ class Project extends Model
     protected $casts = [
         'Deadline' => 'date',
     ];
+
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($project) {
-            if (! empty($project->idProject)) {
+            if (!empty($project->idProject)) {
                 return;
             }
 
@@ -61,38 +58,31 @@ class Project extends Model
     }
 
     public function projectLeader()
-{
-    return $this->belongsTo(
-        Employee::class,
-        'ProjectleaderByEmployee_idEmployee',
-        'idEmployee'
-    );
-}
+    {
+        return $this->belongsTo(
+            Employee::class,
+            'ProjectleaderByEmployee_idEmployee',
+            'idEmployee'
+        );
+    }
 
-public function responsible()
-{
-    return $this->belongsTo(
-        Employee::class,
-        'ProjectleaderByEmployee_idEmployee',
-        'idEmployee'
-    );
-}
+    public function responsible()
+    {
+        return $this->belongsTo(
+            Employee::class,
+            'ProjectleaderByEmployee_idEmployee',
+            'idEmployee'
+        );
+    }
 
-public function projectTeams()
-{
-    return $this->hasMany(
-        ProjectTeam::class,
-        'Project_idProject',
-        'idProject'
-    );
-}
 
-public function tasks()
-{
-    return $this->hasMany(
-        Task::class,
-        'idProject',
-        'idProject'
-    );
-}
+    public function projectTeams()
+    {
+        return $this->hasMany(ProjectTeam::class, 'Project_idProject', 'idProject');
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class, 'idProject', 'idProject');
+    }
 }

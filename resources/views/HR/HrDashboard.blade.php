@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -78,12 +78,12 @@
                 <option value="today" @selected(request('date_filter', 'today') == 'today')>Today</option>
                 <option value="yesterday" @selected(request('date_filter') == 'yesterday')>Yesterday</option>
             </select>
-            <select class="filter-select" name="status" onchange="this.form.submit()">
+            <select class="filter-select" name="Status" onchange="this.form.submit()">
                 <option value="">All Statuses</option>
-                <option value="On-time" @selected(request('status') == 'On-time')>On-time</option>
-                <option value="Late" @selected(request('status') == 'Late')>Late</option>
-                <option value="Leave" @selected(request('status') == 'Leave')>Leave</option>
-                <option value="Absent" @selected(request('status') == 'Absent')>Absent</option>
+                <option value="On-time" @selected(request('Status') == 'On-time')>On-time</option>
+                <option value="Late" @selected(request('Status') == 'Late')>Late</option>
+                <option value="Leave" @selected(request('Status') == 'Leave')>Leave</option>
+                <option value="Absent" @selected(request('Status') == 'Absent')>Absent</option>
             </select>
         </form>
 
@@ -105,11 +105,7 @@
                     @foreach ($attendances as $row)
                     <tr>
                         <td class="emp-profile">
-                            @if (!empty($row['avatar']))
-                                <img src="{{ $row['avatar'] }}" alt="Avatar" class="avatar-img">
-                            @else
-                                <div class="avatar-initials">{{ $row['initials'] }}</div>
-                            @endif
+                            <div class="avatar-initials">{{ $row['initials'] }}</div>
                             <span class="emp-name">{{ $row['name'] }}</span>
                         </td>
                         <td class="text-muted">{{ $row['emp_id'] }}</td>
@@ -117,8 +113,8 @@
                         <td><strong class="time-text">{{ $row['clock_in'] }}</strong></td>
                         <td class="text-muted">{{ $row['clock_out'] }}</td>
                         <td>
-                            <span class="status-badge {{ $row['status_class'] }}">
-                                {{ $row['status'] }}
+                            <span class="Status-badge {{ $row['Status_class'] }}">
+                                {{ $row['Status'] }}
                             </span>
                         </td>
                         <td><a href="{{ route('Profile_Overview', ['id' => $row['emp_id']]) }}" class="action-link">View profile</a></td>

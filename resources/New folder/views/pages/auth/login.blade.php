@@ -3,7 +3,7 @@
         <x-auth-header :title="__('EIEI')" :description="__('Enter your email and password below to log in')" />
 
         <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+        <x-auth-session-Status class="text-center" :Status="session('Status')" />
 
         <x-passkey-verify />
 

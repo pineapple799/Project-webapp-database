@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management</title>
-
-    <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
     <script>
         function toggleFilter() {
@@ -92,11 +92,11 @@
                     @csrf
                     <div class="filter-item">
                         <label>Status</label>
-                        <select name="status">
+                        <select name="Status">
                             <option value="">All</option>
-                            <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
-                            <option value="Approved" {{ request('status') == 'Approved' ? 'selected' : '' }}>Approved</option>
-                            <option value="Rejected" {{ request('status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
+                            <option value="Pending" {{ request('Status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                            <option value="Approved" {{ request('Status') == 'Approved' ? 'selected' : '' }}>Approved</option>
+                            <option value="Rejected" {{ request('Status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                         </select>
                     </div>
 

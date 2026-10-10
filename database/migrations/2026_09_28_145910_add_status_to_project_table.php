@@ -8,15 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('Project', function (Blueprint $table) {
-            $table->string('Status')->nullable();
-        });
+        if (!Schema::hasColumn('Project', 'Status')) {
+            Schema::table('Project', function (Blueprint $table) {
+                $table->string('Status', 45)->nullable();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('Project', function (Blueprint $table) {
-            $table->dropColumn('Status');
-        });
+        // Status ถูกสร้างตั้งแต่ create_project_table
+        // จึงไม่ลบใน migration นี้
     }
 };

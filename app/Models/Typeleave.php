@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\DB;
 
 class TypeLeave extends Model
 {
+    use SoftDeletes;
 
     protected $table = 'type_Leave';
     protected $primaryKey = 'idtype_Leave';
     public $incrementing = false;
     protected $keyType = 'string';
+
     protected $fillable = [
         'idtype_Leave',
         'Type_Leave_Name',
@@ -27,21 +29,13 @@ class TypeLeave extends Model
                 return;
             }
 
-            DB::transaction(function () use ($typeLeave) {
-                $latest = self::withTrashed()
-                    ->orderBy('idtype_Leave', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idtype_Leave', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (!$latest) {
-                    $newId = 'L01';
-                } else {
-                    $number = (int) substr($latest->idtype_Leave, 1);
-                    $newId = 'L' . str_pad($number + 1, 2, '0', STR_PAD_LEFT);
-                }
-
-                $typeLeave->idtype_Leave = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idtype_Leave, 1) : 0;
+            $typeLeave->idtype_Leave = 'L' . str_pad($number + 1, 2, '0', STR_PAD_LEFT);
         });
     }
 

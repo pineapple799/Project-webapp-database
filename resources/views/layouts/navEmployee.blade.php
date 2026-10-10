@@ -11,7 +11,7 @@
         </li>
 
         <li>
-            <a href="{{ route('dashboard') }}"
+            <a href="{{ route('EmpDashboard') }}"
             class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 Dashboard
             </a>

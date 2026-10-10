@@ -221,7 +221,7 @@ body {
 }
 
 /* Status Badges */
-.status-badge {
+.Status-badge {
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -229,28 +229,28 @@ body {
     display: inline-block;
 }
 
-.status-ontime {
+.Status-ontime {
     background-color: #bfdbfe;
     color: #1d4ed8;
 }
 
-.status-late {
+.Status-late {
     background-color: #fee2e2;
     color: #dc2626;
 }
 
-.status-leave {
+.Status-leave {
     background-color: #e0e7ff;
     color: #4338ca;
 }
 
-/* Active/Inactive employee status (Profile Overview page) */
-.status-active {
+/* Active/Inactive employee Status (Profile Overview page) */
+.Status-active {
     background-color: #bfdbfe;
     color: #1d4ed8;
 }
 
-.status-inactive {
+.Status-inactive {
     background-color: #fee2e2;
     color: #dc2626;
 }
@@ -310,7 +310,7 @@ body {
     flex: 1;
 }
 
-/* --- Profile Header Card (avatar + status + name + id + edit) --- */
+/* --- Profile Header Card (avatar + Status + name + id + edit) --- */
 .profile-header-table {
     width: 100%;
     border-collapse: collapse;

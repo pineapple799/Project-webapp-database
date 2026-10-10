@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class MDLeaveController extends Controller
+class MDLeaveController
 {
     public function MDLeave()
     {

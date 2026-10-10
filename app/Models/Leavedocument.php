@@ -4,14 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LeaveDocument extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'LeaveDocument';
     protected $primaryKey = 'idLeaveDocument';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
         'idLeaveDocument',
@@ -21,13 +24,9 @@ class LeaveDocument extends Model
         'LeaveRequest_idLeaveRequest',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'uploaded_at' => 'datetime',
-        ];
-    }
-
+    protected $casts = [
+        'uploaded_at' => 'datetime',
+    ];
     protected static function boot()
     {
         parent::boot();

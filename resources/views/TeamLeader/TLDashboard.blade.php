@@ -4,110 +4,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/Hrdashboard.css') }}">
-
-
-    <title>Document</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
+    <title>Team Leader Dashboard</title>
 </head>
 
 <body>
     @include('TeamLeader.nav')
     <main class="main-content">
-
         <header class="header-section">
             <h1>Team Leader Dashboard</h1>
-            <br>
             <h2>Attendance Overview</h2>
-            <br>
         </header>
+        
+        @if (session("success"))    
+            <div class="flash-success">
+                {{session("success")}}
+            </div>
+        @elseif (session("error"))
+            <div class="flash-error">
+                {{session("error")}}
+            </div>
+        @endif
 
-        {{-- Statistics --}}
+
         <section class="stats-container">
-            
-
             <div class="stat-card">
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
                 <div class="stat-info">
-                    <span class="stat-title">All Member</span>
-                    <h2 class="stat-value">{{ $member_all_count }} lists</h2>
+                    <span class="stat-title">All Members</span>
+                    <h2 class="stat-value">{{ $member_all_count }}</h2>
                 </div>
             </div>
-
             <div class="stat-card">
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
                 <div class="stat-info">
-                    <span class="stat-title">On-Time Day</span>
-                    <h2 class="stat-value">{{ $member_today_count }} lists</h2>
+                    <span class="stat-title">On-Time Today</span>
+                    <h2 class="stat-value">{{ $member_today_count }}</h2>
                 </div>
             </div>
-
             <div class="stat-card">
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Late</span>
-                    <h2 class="stat-value">{{ $member_late_count }} lists</h2>
+                    <h2 class="stat-value">{{ $member_late_count }}</h2>
                 </div>
             </div>
-
         </section>
-        <br>
-        <h2>Current Team Status View All</h2>
-        <div class="table-card">
-            <table class="attendance-table">
-
-                <thead>
-                    <tr>
-                        <th>Employee</th>
-                        <th>Date</th>
-                        <th>Check In</th>
-                        <th>Check Out</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @forelse ($members_today as $member)
+        <section>
+            <div class="section-title">
+                <h2>Current Team Status</h2>
+            </div>
+            <div class="table-card">
+                <table class="attendance-table">
+                    <thead>
                         <tr>
-                            <td class="emp-profile">
-                                {{ $member->employee->Employee_Fname }}
-                                {{ $member->employee->Employee_Lname }}
-                            </td>
-
-                            <td>{{\Carbon\Carbon::parse($member->employee->attendances->first()?->Date ?? '-')->format('d M Y') }}</td>
-                            
-                            <td>{{ $member->employee->attendances->first()?->check_in ?? '-' }}</td>
-                            <td>{{ $member->employee->attendances->first()?->check_out ?? '-' }}</td>
-                            
-                            
-                            @if ($member->employee->attendances->first()?->check_in >= '09:00:00')
-                                <td>Late</td>
-                            @else
-                                <td>On-Time</td>
-                            @endif
-
-                            
-
-
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3">ไม่มีข้อมูล</td>
-                        </tr>
-                    @endforelse
-                </tbody>
+                    </thead>
+                    <tbody>
+                        @forelse ($members_today as $member)
+                            @php
+                                $attendance = $member->employee->attendances->first();
+                            @endphp
+                            <tr>
+                                <td class="emp-profile">
+                                    {{ $member->employee->Employee_Fname }}
+                                    {{ $member->employee->Employee_Lname }}
+                                </td>
+                                <td>
+                                    {{ $attendance?->Date ? \Carbon\Carbon::parse($attendance->Date)->format('d M Y') : '-' }}
+                                </td>
+                                <td class="time-text">
+                                    {{ $attendance?->check_in ?? '-' }}
+                                </td>
+                                <td class="time-text">
+                                    {{ $attendance?->check_out ?? '-' }}
+                                </td>
+                                <td>
+                                    @if (!$attendance)
+                                        <span class="Status-badge Status-leave">No Data</span>
+                                    @elseif ($attendance->check_in >= '09:00:00')
+                                        <span class="Status-badge Status-late">Late</span>
+                                    @else
+                                        <span class="Status-badge Status-ontime">On-Time</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" style="text-align: center;">ไม่มีข้อมูล</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-            </table>
+        <div class="section-title">
+            <h2>Project Process</h2>
+        </div>
 
-        </div>
-        </div>
+        <form method="GET" class="filter-card">
+            <select class="filter-select" name="status" onchange="this.form.submit()">
+                <option value="All">All</option>
+                <option value="In Progress" @selected(request('status') == 'In Progress')>In Progress</option>
+                <option value="Completed" @selected(request('status') == 'Completed')>Completed</option>
+            </select>
+        </form>
+        
+        <section class="stat-container">
+            @forelse($Projects as $project)
+                <div class="stat-card project-card">
+                    <div class="project-header">
+                        <h2>{{ $project['Project_name'] }}</h2>
+                        @if ($project['Status'] === 'Completed')
+                            <span class="project-Status Status-completed">
+                                {{ $project['Status'] }}
+                            </span>
+                        @elseif ($project['Status'] === 'In Progress')
+                            <span class="project-Status Status-progress">
+                                {{ $project['Status'] }}
+                            </span>
+                        @else
+                            <span class="project-Status Status-pending">
+                                {{ $project['Status'] }}
+                            </span>
+                        @endif
+                    </div>
+                    <div class="project-details">
+                        <p><strong>Project ID:</strong>{{ $project['idProject'] }}</p>
+                        <p><strong>Description:</strong>{{ $project['Description'] }}</p>
+                        <p><strong>Deadline:</strong>{{ $project['Deadline'] }}</p>
+                    </div>
+
+                    @php
+                        $totalWeight = $project->tasks->sum('Weight');
+                        $completedWeight = $project->tasks->where('Status', 'Completed')->sum('Weight');
+                        $progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2): 0;
+                    @endphp
+
+                    <div class="progress">
+                        
+                        <div class="progress-bar" role="progressbar" style="width:{{ $progress }}%;"
+                            aria-valuenow="{{  $progress }}%" aria-valuemin="0" aria-valuemax="100">
+                            {{  $progress }}%
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <h2>No Projects Found</h2>
+            @endforelse
+        </section>
     </main>
-
 </body>
 
 </html>

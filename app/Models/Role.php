@@ -8,12 +8,13 @@ use Illuminate\Support\Facades\DB;
 
 class Role extends Model
 {
+    use SoftDeletes;
 
     protected $table = 'Role';
     protected $primaryKey = 'idRole';
     public $incrementing = false;
     protected $keyType = 'string';
-    
+
     protected $fillable = [
         'idRole',
         'Role_name',
@@ -28,21 +29,13 @@ class Role extends Model
                 return;
             }
 
-            DB::transaction(function () use ($role) {
-                $latest = self::withTrashed()
-                    ->orderBy('idRole', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idRole', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (!$latest) {
-                    $newId = 'R001';
-                } else {
-                    $number = (int) substr($latest->idRole, 1);
-                    $newId = 'R' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
-                }
-
-                $role->idRole = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idRole, 1) : 0;
+            $role->idRole = 'R' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
 

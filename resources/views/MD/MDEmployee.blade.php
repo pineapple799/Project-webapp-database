@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Employees</title>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
 
 </head>
@@ -54,7 +54,7 @@
             </h2>
 
             <p>
-                View employees and their attendance status.
+                View employees and their attendance Status.
             </p>
 
         </div>
@@ -199,28 +199,28 @@
 
                                 @if ($employeeStatus == 'On Time')
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         On Time
                                     </span>
 
 
                                 @elseif ($employeeStatus == 'Late')
 
-                                    <span class="status yellow">
+                                    <span class="Status yellow">
                                         Late
                                     </span>
 
 
                                 @elseif ($employeeStatus == 'Leave')
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         Leave
                                     </span>
 
 
                                 @else
 
-                                    <span class="status red">
+                                    <span class="Status red">
                                         Absent
                                     </span>
 

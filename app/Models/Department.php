@@ -3,15 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class Department extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'Department';
     protected $primaryKey = 'idDepartment';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
         'idDepartment',
@@ -27,20 +30,13 @@ class Department extends Model
                 return;
             }
 
-            DB::transaction(function () use ($department) {
-                $latest = self::orderBy('idDepartment', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idDepartment', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (!$latest) {
-                    $newId = 'DEP001';
-                } else {
-                    $number = (int) substr($latest->idDepartment, 3);
-                    $newId = 'DEP' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
-                }
-
-                $department->idDepartment = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idDepartment, 1) : 0;
+            $department->idDepartment = 'D' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
         });
     }
 

@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-class MDTeamController extends Controller
+class MDTeamController
 {
     use ResolvesDepartment;
 

@@ -3,20 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class TaskAssignment extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'TaskAssignment';
-    protected $primaryKey = 'idTaskAssignment';
+    protected $primaryKey = 'idTaskAssignmentcol';
     public $incrementing = false;
     protected $keyType = 'string';
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
-        'idTaskAssignment',
-        'Employee_idEmployee',
-        'Task_idTask',
+        'idTaskAssignmentcol',
+        'idTask',
+        'idMember',
     ];
 
     protected static function boot()
@@ -24,34 +27,27 @@ class TaskAssignment extends Model
         parent::boot();
 
         static::creating(function ($taskAssignment) {
-            if (!empty($taskAssignment->idTaskAssignment)) {
+            if (!empty($taskAssignment->idTaskAssignmentcol)) {
                 return;
             }
 
-            DB::transaction(function () use ($taskAssignment) {
-                $latest = self::orderBy('idTaskAssignment', 'desc')
-                    ->lockForUpdate()
-                    ->first();
+            $latest = self::withTrashed()
+                ->orderBy('idTaskAssignmentcol', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                if (!$latest) {
-                    $newId = 'TA0001';
-                } else {
-                    $number = (int) substr($latest->idTaskAssignment, 2);
-                    $newId = 'TA' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
-                }
-
-                $taskAssignment->idTaskAssignment = $newId;
-            });
+            $number = $latest ? (int) substr($latest->idTaskAssignmentcol, 2) : 0;
+            $taskAssignment->idTaskAssignmentcol = 'TA' . str_pad($number + 1, 4, '0', STR_PAD_LEFT);
         });
-    }
-
-    public function employee()
-    {
-        return $this->belongsTo(Employee::class, 'Employee_idEmployee', 'idEmployee');
     }
 
     public function task()
     {
-        return $this->belongsTo(Task::class, 'Task_idTask', 'idTask');
+        return $this->belongsTo(Task::class, 'idTask', 'idTask');
+    }
+
+    public function member()
+    {
+        return $this->belongsTo(Member::class, 'idMember', 'idMember');
     }
 }

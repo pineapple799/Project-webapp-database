@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Team Details</title>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
 
 </head>
@@ -265,13 +265,13 @@
 
                                 @if ($member->Is_primary)
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         Team Leader
                                     </span>
 
                                 @else
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         Member
                                     </span>
 
@@ -391,19 +391,19 @@
 
                                 @if ($projectStatus == 'Completed')
 
-                                    <span class="status green">
+                                    <span class="Status green">
                                         Completed
                                     </span>
 
                                 @elseif ($projectStatus == 'Review')
 
-                                    <span class="status yellow">
+                                    <span class="Status yellow">
                                         Review
                                     </span>
 
                                 @else
 
-                                    <span class="status blue">
+                                    <span class="Status blue">
                                         {{ $projectStatus ?: 'In Progress' }}
                                     </span>
 
@@ -414,7 +414,7 @@
 
                             <td>
 
-                                {{ $projectTeam->project->type_Project ?? '-' }}
+                                -
 
                             </td>
 

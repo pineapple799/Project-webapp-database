@@ -9,8 +9,6 @@ body {
 }
 
 .main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
     padding: 40px 50px;
 }
 
@@ -173,18 +171,18 @@ td {
 }
 
 /* Status */
-.status {
+.Status {
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 12px;
 }
 
-.status.late {
+.Status.late {
     background: #ffdede;
     color: #e05252;
 }
 
-.status.ontime {
+.Status.ontime {
     background: #dff5e5;
     color: #168344;
 }
@@ -192,8 +190,6 @@ td {
 /* หน้าจอเล็ก */
 @media (max-width: 900px) {
     .main {
-        margin-left: 220px;
-        width: calc(100% - 220px);
         padding: 30px;
     }
 
