@@ -8,9 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('Role', function (Blueprint $table) {
-            $table->char('idRole', 4)->primary();
-            $table->string('Role_name', 255);
+        Schema::create('type_Leave', function (Blueprint $table) {
+            $table->char('idtype_Leave', 3)->primary();
+            $table->string('Type_Leave_Name', 45);
             $table->timestamps();
             $table->softDeletes();
         });
@@ -18,6 +18,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('Role');
+        Schema::dropIfExists('type_Leave');
     }
 };

@@ -18,6 +18,13 @@
             <p>Create and assign new tasks to maintain a balanced workload across your team.</p>
         </header>
 
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · Employee</span>
+            </div>
+        </div>
+
         @if (session("success"))    
             <div class="flash-success">
                 {{session("success")}}

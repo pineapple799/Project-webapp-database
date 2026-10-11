@@ -19,6 +19,12 @@
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
 
+        <div class="user-box">
+        <div class="user-info">
+            <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+            <span>{{ $user->idEmployee }} · Employee</span>
+        </div>
+        </div>
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}

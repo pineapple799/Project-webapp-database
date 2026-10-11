@@ -53,14 +53,31 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
     Route::post('/hr/attendance/clock-out', [HRcontroller::class, 'clockOut'])->name('HRattendance.clockOut');
     });
     
-    
-        Route::middleware(['auth','role:R002'])->group(function () {
-            Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');        
+    // -------------------- Team Leader (R002) --------------------
+    Route::middleware(['auth', 'role:R002'])->group(function () {
+        Route::get('/tl/dashboard', [TLcontroller::class, 'dashboard'])->name('TLDashboard');
+        Route::get('/tl/myproject', [TLcontroller::class, 'myProject'])->name('TLmyProject');
+        Route::get('/tl/addTask/{idProject}', [TLcontroller::class, 'addTask'])->name('TLaddTask');
+        Route::post('/tl/addTask/store', [TLcontroller::class, 'TL_store'])->name('TLstore');
+        Route::delete('/tl/task/{idTask}', [TLcontroller::class, 'deleteTask'])->name('TLdeleteTask');
+        Route::get('/tl/assignTask', [TLcontroller::class, 'assignTask'])->name('TLassignTask');
+        Route::get('/tl/TLassignToEmp/{idProject}', [TLcontroller::class, 'assignToEmp'])->name('TLassignToEmp');
+        Route::post('/tl/TLassignToEmp/assign_store', [TLcontroller::class, 'assign_store'])->name('TLassign_store');
+        Route::get('/tl/management', [TLcontroller::class, 'management'])->name('TLManagement');
         
+        Route::get('/tl/Attendance', [TLcontroller::class, 'teamLeaderAttendance'])->name('TLattendance');
+        Route::post('/tl/attendance/clock-in', [TLcontroller::class, 'clockIn'])->name('TLattendance.clockIn');
+        Route::post('/tl/attendance/clock-out', [TLcontroller::class, 'clockOut'])->name('TLattendance.clockOut');
+        
+        Route::get('/tl/leave', [TLcontroller::class, 'leave'])->name('TLLeaveSystem');
+        Route::post('/tl/leave', [TLcontroller::class, 'leaveStore'])->name('TLleave.store');
+        
+        Route::post('/tl/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('TLleave.approved');
+        Route::post('/tl/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('TLleave.reject');
         });
-        
-        
-        Route::middleware(['auth', 'role:R003'])->group(function () {
+
+// -------------------- MD (R003) --------------------
+    Route::middleware(['auth', 'role:R003'])->group(function () {
             Route::get('/md/dashboard', [MDcontroller::class, 'dashboard'])->name('MDashboard');
             Route::get('/md/employee', [MDEmployeeController::class, 'MDEmployee'])->name('MDEmployee');
             Route::get('/md/attendance', [MDAttendanceController::class, 'MDAttendance'])->name('MDAttendance');
@@ -167,7 +184,6 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     Route::get('/emp/leave', [EMPcontroller::class, 'leave'])->name('LeaveSystem');
     Route::post('/emp/leave', [EMPcontroller::class, 'leaveStore'])->name('leave.store');
     Route::get('/emp/leave/history', [EMPcontroller::class, 'employeeLeaveHistory'])->name('EmployeeEmployeeLeaveHistory');
-    // Route::get('/emp/task/eiei', [EMPcontroller::class, 'taskDetail'])->name('EmpTaskDetail');
     Route::get('/task/show/{idTask}', [EMPcontroller::class, 'taskShow'])->name('EmpTaskShow');
     Route::post('/task/show/{idTask}/submit', [EMPcontroller::class, 'submitTask'])->name('EmpTaskSubmit');
 });

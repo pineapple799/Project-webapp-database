@@ -13,13 +13,18 @@ return new class extends Migration
             $table->char('Employee_idEmployee', 6);
             $table->char('Team_idTeam', 6);
             $table->date('Joined_at')->nullable();
-            $table->date('Left_at')->nullable();
+            $table->date('Left_at')->nullable();              // มีค่า = ออกจากทีมแล้ว (query สมาชิกปัจจุบันต้อง whereNull('Left_at'))
             $table->tinyInteger('Is_primary')->default(0);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee');
-            $table->foreign('Team_idTeam')->references('idTeam')->on('Team');
+            $table->foreign('Employee_idEmployee')->references('idEmployee')->on('Employee')
+                ->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreign('Team_idTeam')->references('idTeam')->on('Team')
+                ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->index('Employee_idEmployee');
+            $table->index('Team_idTeam');
         });
     }
 
