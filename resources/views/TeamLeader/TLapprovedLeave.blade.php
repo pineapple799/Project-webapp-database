@@ -15,12 +15,18 @@
     @include('TeamLeader.nav')
 
     <main class="main-content">
-
+        
         <header class="header-section">
             <h1>TL Management</h1>
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
-
+        
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · Employee</span>
+            </div>
+        </div>
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -90,7 +96,7 @@
                             @if ($leq->Status === 'Pending')
 
                                 <td class="management-buttons">
-                                    <form action="{{ route('leave.approved', $leq->idLeaveRequest)}}" method="POST"
+                                    <form action="{{ route('TLleave.approved', $leq->idLeaveRequest)}}" method="POST"
                                         style="display:inline;" onsubmit="return confirm('ยืนยันการอนุมัติใบลานี้หรือไม่?')">
 
                                         @csrf
@@ -104,7 +110,7 @@
 
                                     <dialog id="rejectModal{{ $leq->idLeaveRequest }}"
                                         style="border-radius:8px; border:none; padding:20px; width:320px;">
-                                        <form action="{{ route('leave.reject', $leq) }}" method="POST">
+                                        <form action="{{ route('TLleave.reject', $leq) }}" method="POST">
                                             @csrf
                                             <p style="margin-top:0;"><strong>เหตุผลในการปฏิเสธ</strong></p>
                                             <textarea name="reject_reason" rows="4" required
@@ -120,13 +126,7 @@
                                 </td>
 
                             @elseif($leq->Status === 'Rejected')
-                                <td>
-                                    <form action="">
-                                        @csrf
-                                        <button type="submit">View More</a></button>
-                                    </form>
-                                </td>
-
+                                <td>{{ $leq->reject_reason }}</td>
                             @else
                                 <td>-</td>
 

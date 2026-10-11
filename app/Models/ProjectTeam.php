@@ -45,6 +45,7 @@ class ProjectTeam extends Model
 
             $number = $latest ? (int) substr($latest->idProjectTeam, 2) : 0;
             $projectTeam->idProjectTeam = 'PT' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+
         });
     }
 

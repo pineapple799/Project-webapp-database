@@ -20,7 +20,7 @@ class Project extends Model
         'Project_name',
         'Status',
         'Description',
-        'responsible_idEmployee',
+        'ProjectleaderByEmployee_idEmployee',
         'Deadline',
         'ProjectleaderByEmployee_idEmployee',
     ];
@@ -45,6 +45,7 @@ class Project extends Model
 
             $number = $latest ? (int) substr($latest->idProject, 1) : 0;
             $project->idProject = 'P' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+
         });
     }
 

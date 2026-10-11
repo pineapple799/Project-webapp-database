@@ -63,7 +63,7 @@
                     @forelse ($leaveRequests as $leaveRequest)
                         <tr>
                             <td>{{ ['L04' => 'Maternity Leave', 'L05' => 'Ordination Leave'][$leaveRequest->typeLeave?->idtype_Leave] ?? $leaveRequest->typeLeave?->Type_Leave_Name ?? '—' }}</td>
-                            <td>{{ $leaveRequest->start_date?->format('d/m/Y') }} – {{ $leaveRequest->end_date?->format('d/m/Y') }}</td>
+                            <td>{{ $leaveRequest->dates_display }}</td>
                             <td>{{ $leaveRequest->reason ?? '—' }}</td>
                             <td><span class="status {{ $leaveRequest->Status === 'Approved' ? 'green' : ($leaveRequest->Status === 'Rejected' ? 'red' : 'yellow') }}">{{ $leaveRequest->Status }}</span></td>
                             <td>{{ $leaveRequest->reject_reason ?? '—' }}</td>

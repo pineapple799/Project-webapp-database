@@ -20,7 +20,7 @@ class MDEmployeeController
     $search = trim($request->search ?? '');
     $status = $request->status ?? 'all';
 
-    $query = Employee::with('role')
+    $query = Employee::with(['role', 'attendances', 'leaveRequests'])
         ->where('Primary_Department_id', $departmentId);
 
 
@@ -162,6 +162,27 @@ class MDEmployeeController
         ->orderBy('Employee_Fname')
         ->paginate(10)
         ->withQueryString();
+
+    $today = Carbon::today();
+    $employees->getCollection()->transform(function (Employee $employee) use ($today) {
+        $todayAttendance = $employee->attendances->first(function ($attendance) use ($today) {
+            return Carbon::parse($attendance->Date)->isSameDay($today)
+                && $attendance->check_in !== null;
+        });
+
+        $todayLeave = $employee->leaveRequests->first(function ($leave) use ($today) {
+            return Carbon::parse($leave->start_date)->startOfDay()->lte($today)
+                && Carbon::parse($leave->end_date)->startOfDay()->gte($today);
+        });
+
+        $employee->employee_status = $todayLeave
+            ? 'Leave'
+            : ($todayAttendance
+                ? ($todayAttendance->check_in <= '09:00:00' ? 'On Time' : 'Late')
+                : 'Absent');
+
+        return $employee;
+    });
 
 
     // =========================
@@ -308,6 +329,11 @@ class MDEmployeeController
             )
             ->orderByDesc('Date')
             ->get();
+        $attendances->each(function (Attendance $attendance): void {
+            $attendance->date_display = $attendance->Date
+                ? Carbon::parse($attendance->Date)->format('d/m/Y')
+                : '-';
+        });
 
         // จำนวนวันที่มา
         $totalPresent = $attendances

@@ -793,34 +793,20 @@ a.task-filter-tab {
     flex-wrap: wrap;
 }
 
+
 .user-box {
+    position: absolute;
+    top: 40px;     /* เท่ากับ padding-top ของ .main */
+    right: 50px;   /* เท่ากับ padding-right ของ .main */
+
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 10px 16px;
-
     background: #ffffff;
     border: 1px solid #dedce7;
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(30, 41, 80, 0.05);
-}
-
-.user-avatar {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    background: #334eac;
-    color: #ffffff;
-
-    font-size: 14px;
-    font-weight: 600;
 }
 
 .user-info {
@@ -839,7 +825,6 @@ a.task-filter-tab {
     color: #6b7080;
 }
 
-<<<<<<< HEAD
 
 /* =========================================
    TASK DETAIL PAGE
