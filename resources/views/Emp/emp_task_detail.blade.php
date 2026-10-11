@@ -35,7 +35,13 @@
                 Review task information, requirements and submit your completed work.
             </p>
         </header>
-
+        
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · Team Leader</span>
+            </div>
+        </div>
         <!-- Success Message -->
         @if (session('success'))
             <div class="alert alert-success task-alert">

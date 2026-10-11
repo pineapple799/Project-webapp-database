@@ -18,7 +18,14 @@
 
         <h1>Time Attendance System</h1>
         <p class="subtitle">Daily Time Attendance</p>
-
+        
+        @php $user = Auth::user() ; @endphp
+        <div class="user-box">
+        <div class="user-info">
+            <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+            <span>{{ $user->idEmployee }} · Employee</span>
+        </div>
+    </div>
 
         <div class="dashboard">
 

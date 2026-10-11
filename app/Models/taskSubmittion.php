@@ -40,5 +40,16 @@ class TaskSubmittion extends Model
             $submission->setAttribute($key, 'TS' . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT)
             );
         });
+    
+        }
+
+    public function task()
+    {
+        return $this->belongsTo(Task::class, 'idTaskSubmittion', 'idTask');
+    }
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'idTaskSubmittion', 'idEmployee');
     }
 }

@@ -169,99 +169,50 @@ class MDProjectController
     // Store Project
     // =========================
 
-    public function MDProjectStore(Request $request)
-    {
-        $departmentId = $this->departmentId();
+    
+public function MDProjectStore(Request $request)
+{
+    $departmentId = $this->departmentId();
 
-        $data = $request->validate([
-            'Project_name' =>
-                'required|string|max:255',
+    $data = $request->validate([
+        'Project_name' => 'required|string|max:255',
+        'type_Project' => 'nullable|string|max:255',
+        'Status' => 'nullable|string|max:45',
+        'Description' => 'nullable|string|max:500',
+        'Deadline' => 'nullable|date|after_or_equal:today',
+        'ProjectleaderByEmployee_idEmployee' => 'required|exists:Employee,idEmployee',
+        'Team_idTeam' => 'required|exists:Team,idTeam',
+    ]);
 
-            'type_Project' =>
-                'nullable|string|max:255',
+    Employee::where('idEmployee', $data['ProjectleaderByEmployee_idEmployee'])
+        ->where('Primary_Department_id', $departmentId)
+        ->firstOrFail();
 
-            'Status' =>
-                'nullable|string|max:45',
+    Team::where('idTeam', $data['Team_idTeam'])
+        ->where('Department_idDepartment', $departmentId)
+        ->firstOrFail();
 
-            'Description' =>
-                'nullable|string|max:500',
-
-            'Deadline' =>
-                'nullable|date|after_or_equal:today',
-
-            'ProjectleaderByEmployee' =>
-                'required|exists:Employee,idEmployee',
-
-            'Team_idTeam' =>
-                'required|exists:Team,idTeam',
+    DB::transaction(function () use ($data) {
+        $project = Project::create([
+            'Project_name' => $data['Project_name'],
+            'type_Project' => $data['type_Project'] ?? null,
+            'Status' => $data['Status'] ?? 'In Progress',
+            'Description' => $data['Description'] ?? null,
+            'Deadline' => $data['Deadline'] ?? null,
+            'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee_idEmployee'],
         ]);
 
-        // ตรวจสอบว่า Employee อยู่ใน Department นี้
-        Employee::where(
-            'idEmployee',
-            $data['ProjectleaderByEmployee']
-        )
-            ->where(
-                'Primary_Department_id',
-                $departmentId
-            )
-            ->firstOrFail();
+        ProjectTeam::create([
+            'Project_idProject' => $project->idProject,
+            'Team_idTeam' => $data['Team_idTeam'],
+            'Responsibility_type' => 'Main Team',
+            'Start_date' => today(),
+        ]);
+    });
 
-        // ตรวจสอบว่า Team อยู่ใน Department นี้
-        Team::where(
-            'idTeam',
-            $data['Team_idTeam']
-        )
-            ->where(
-                'Department_idDepartment',
-                $departmentId
-            )
-            ->firstOrFail();
+    return redirect()->route('MDProject')->with('success', 'Project created successfully.');
+}
 
-        DB::transaction(function () use ($data) {
-
-            $project = Project::create([
-                'Project_name' =>
-                    $data['Project_name'],
-
-                'type_Project' =>
-                    $data['type_Project'] ?? null,
-
-                'Status' =>
-                    $data['Status'] ?? 'In Progress',
-
-                'Description' =>
-                    $data['Description'] ?? null,
-
-                'Deadline' =>
-                    $data['Deadline'] ?? null,
-
-                'ProjectleaderByEmployee_idEmployee' =>
-                    $data['ProjectleaderByEmployee'] ?? null,
-            ]);
-
-            ProjectTeam::create([
-                'Project_idProject' =>
-                    $project->idProject,
-
-                'Team_idTeam' =>
-                    $data['Team_idTeam'],
-
-                'Responsibility_type' =>
-                    'Main Team',
-
-                'Start_date' =>
-                    today(),
-            ]);
-        });
-
-        return redirect()
-            ->route('MDProject')
-            ->with(
-                'success',
-                'Project created successfully.'
-            );
-    }
 public function MDProjectDetail($id)
 {
     $departmentId = $this->departmentId();
@@ -324,6 +275,7 @@ public function MDProjectDetail($id)
 }
 public function MDProjectUpdate(Request $request, $id)
 {
+
     try {
         $departmentId = $this->departmentId();
 
@@ -349,7 +301,7 @@ public function MDProjectUpdate(Request $request, $id)
             'Status' => 'nullable|string|max:45',
             'Description' => 'nullable|string|max:500',
             'Deadline' => $deadlineRules,
-            'ProjectleaderByEmployee' => 'required|exists:Employee,idEmployee',
+            'ProjectleaderByEmployee_idEmployee' => 'required|exists:Employee,idEmployee',
             'Team_idTeam' => 'required|exists:Team,idTeam',
         ]);
 
