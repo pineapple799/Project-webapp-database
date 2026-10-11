@@ -15,30 +15,41 @@
         <h1>Leave Management System</h1>
         <p class="subtitle">Manage your leaves and view history</p>
 
+
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @elseif(session('error'))
+            <div class="alert alert-success">
+                {{ session('error') }}
+            </div>
+
+        @endif
         <div class="leave-grid">
 
             {{-- Leave Request Form --}}
             <div class="leave-card">
                 <h2>Leave Request Form</h2>
-                <form action="{{ route('TLleave.store') }}" method="POST">
+                <form action="{{ route('TLleave.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @php
                         $leaveTypeLabels = [
-                            'TL1' => 'Sick Leave',
-                            'TL2' => 'Annual Leave',
-                            'TL3' => 'Personal Leave',
-                            'TL4' => 'Maternity Leave',
-                            'TL5' => 'Ordination Leave',
+                            'L01' => 'Annual Leave',
+                            'L02' => 'Sick Leave',
+                            'L03' => 'Personal Leave',
+                            'L04' => 'Maternity Leave',
+                            'L05' => 'Ordination Leave',
                         ];
                     @endphp
                     <div class="form-row">
                         <div class="form-group">
                             <label>Start Date</label>
-                            <input type="date" name="start_date" required>
+                            <input type="date" name="start_date" min="{{ today()->toDateString() }}" required>
                         </div>
                         <div class="form-group">
                             <label>To Date</label>
-                            <input type="date" name="end_date">
+                            <input type="date" name="end_date" min="{{ today()->toDateString() }}" required>
                         </div>
                     </div>
 
@@ -57,6 +68,17 @@
                                 </option>
                             @endforeach
                         </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="leave_document">Leave Document (PDF only)</label>
+                        <input
+                            type="file"
+                            name="leave_document"
+                            id="leave_document"
+                            accept=".pdf"
+                        >
+                        <small>PDF format only (maximum 20 MB)</small>
                     </div>
 
                     <button type="submit" class="btn-submit">Submit Request</button>

@@ -38,22 +38,14 @@ class ProjectTeam extends Model
                 return;
             }
 
-            DB::transaction(function () use ($projectTeam) {
-                // Legacy IDs have inconsistent padding (for example PT006 and PT0007),
-                // so compare their numeric suffixes instead of sorting the strings.
-                $highestNumber = self::withTrashed()
-                    ->pluck('idProjectTeam')
-                    ->map(function ($id): int {
-                        return preg_match('/(\d+)$/', (string) $id, $matches)
-                            ? (int) $matches[1]
-                            : 0;
-                    })
-                    ->max() ?? 0;
+            $latest = self::withTrashed()
+                ->orderBy('idProjectTeam', 'desc')
+                ->lockForUpdate()
+                ->first();
 
-                $newId = 'PT'.str_pad((string) ($highestNumber + 1), 4, '0', STR_PAD_LEFT);
+            $number = $latest ? (int) substr($latest->idProjectTeam, 2) : 0;
+            $projectTeam->idProjectTeam = 'PT' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
 
-                $projectTeam->idProjectTeam = $newId;
-            });
         });
     }
 

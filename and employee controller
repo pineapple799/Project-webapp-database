@@ -1,0 +1,140 @@
+[1mdiff --git a/app/Http/Controllers/Empcontroller.php b/app/Http/Controllers/Empcontroller.php[m
+[1mindex dd8bc5d..d14af6e 100644[m
+[1m--- a/app/Http/Controllers/Empcontroller.php[m
+[1m+++ b/app/Http/Controllers/Empcontroller.php[m
+[36m@@ -14,6 +14,7 @@[m
+ use Illuminate\Support\Facades\Auth;[m
+ use Illuminate\Support\Facades\DB;[m
+ use Illuminate\Support\Facades\Storage;[m
+[32m+[m
+ class EMPcontroller[m
+ {[m
+ [m
+[1mdiff --git a/app/Http/Controllers/MDAttendanceController.php b/app/Http/Controllers/MDAttendanceController.php[m
+[1mindex 8b3a94c..ccd697a 100644[m
+[1m--- a/app/Http/Controllers/MDAttendanceController.php[m
+[1m+++ b/app/Http/Controllers/MDAttendanceController.php[m
+[36m@@ -7,7 +7,7 @@[m
+ use Illuminate\Support\Facades\Auth;[m
+ use Illuminate\Support\Facades\DB;[m
+ [m
+[31m-class MDAttendanceController extends Controller[m
+[32m+[m[32mclass MDAttendanceController[m
+ {[m
+     public function MDAttendance()[m
+     {[m
+[1mdiff --git a/app/Http/Controllers/MDEmployeeController.php b/app/Http/Controllers/MDEmployeeController.php[m
+[1mindex d886746..f124b56 100644[m
+[1m--- a/app/Http/Controllers/MDEmployeeController.php[m
+[1m+++ b/app/Http/Controllers/MDEmployeeController.php[m
+[36m@@ -9,7 +9,7 @@[m
+ use Illuminate\Http\Request;[m
+ use Carbon\Carbon;[m
+ [m
+[31m-class MDEmployeeController extends Controller[m
+[32m+[m[32mclass MDEmployeeController[m
+ {[m
+     use ResolvesDepartment;[m
+ [m
+[1mdiff --git a/app/Http/Controllers/MDLeaveController.php b/app/Http/Controllers/MDLeaveController.php[m
+[1mindex 1274b46..171be54 100644[m
+[1m--- a/app/Http/Controllers/MDLeaveController.php[m
+[1m+++ b/app/Http/Controllers/MDLeaveController.php[m
+[36m@@ -10,7 +10,7 @@[m
+ use Illuminate\Support\Facades\Auth;[m
+ use Illuminate\Support\Facades\DB;[m
+ [m
+[31m-class MDLeaveController extends Controller[m
+[32m+[m[32mclass MDLeaveController[m
+ {[m
+     public function MDLeave()[m
+     {[m
+[1mdiff --git a/app/Http/Controllers/MDProjectController.php b/app/Http/Controllers/MDProjectController.php[m
+[1mindex 9961fef..f877037 100644[m
+[1m--- a/app/Http/Controllers/MDProjectController.php[m
+[1m+++ b/app/Http/Controllers/MDProjectController.php[m
+[36m@@ -10,7 +10,7 @@[m
+ use Illuminate\Http\Request;[m
+ use Illuminate\Support\Facades\DB;[m
+ [m
+[31m-class MDProjectController extends Controller[m
+[32m+[m[32mclass MDProjectController[m
+ {[m
+     use ResolvesDepartment;[m
+ [m
+[36m@@ -19,8 +19,7 @@[m [mpublic function MDProject(Request $request)[m
+         $departmentId = $this->departmentId();[m
+ [m
+         $search = trim($request->search ?? '');[m
+[31m-        $status = $request->status ?? '';[m
+[31m-[m
+[32m+[m[32m        $status = $request->Status ?? '';[m
+         $query = Project::with([[m
+             'responsible',[m
+             'projectTeams.team'[m
+[1mdiff --git a/app/Http/Controllers/MDTeamController.php b/app/Http/Controllers/MDTeamController.php[m
+[1mindex 641d4bb..685f9ac 100644[m
+[1m--- a/app/Http/Controllers/MDTeamController.php[m
+[1m+++ b/app/Http/Controllers/MDTeamController.php[m
+[36m@@ -10,7 +10,7 @@[m
+ use Illuminate\Http\Request;[m
+ use Illuminate\Support\Facades\DB;[m
+ [m
+[31m-class MDTeamController extends Controller[m
+[32m+[m[32mclass MDTeamController[m
+ {[m
+     use ResolvesDepartment;[m
+ [m
+[1mdiff --git a/resources/views/MD/MDProject.blade.php b/resources/views/MD/MDProject.blade.php[m
+[1mindex 7530a76..ff66f7f 100644[m
+[1m--- a/resources/views/MD/MDProject.blade.php[m
+[1m+++ b/resources/views/MD/MDProject.blade.php[m
+[36m@@ -37,40 +37,39 @@[m [mclass="toolbar"[m
+     >[m
+ [m
+     <select name="Status">[m
+[31m-[m
+[32m+[m[41m        [m
+         <option value="">[m
+             All Status[m
+         </option>[m
+ [m
+         <option[m
+             value="In Progress"[m
+[31m-            {{ $Status == 'In Progress' ? 'selected' : '' }}[m
+[32m+[m[32m            {{ $status == 'In Progress' ? 'selected' : '' }}[m
+         >[m
+             In Progress[m
+         </option>[m
+ [m
+         <option[m
+             value="Review"[m
+[31m-            {{ $Status == 'Review' ? 'selected' : '' }}[m
+[32m+[m[32m            {{ $status == 'Review' ? 'selected' : '' }}[m
+         >[m
+             Review[m
+         </option>[m
+ [m
+         <option[m
+             value="Completed"[m
+[31m-            {{ $Status == 'Completed' ? 'selected' : '' }}[m
+[32m+[m[32m            {{ $status == 'Completed' ? 'selected' : '' }}[m
+         >[m
+             Completed[m
+         </option>[m
+ [m
+     </select>[m
+[31m-[m
+     <button[m
+[31m-        type="submit"[m
+[31m-        class="btn"[m
+[32m+[m[32m    type="submit"[m
+[32m+[m[32m    class="btn"[m
+     >[m
+[31m-        Search[m
+[31m-    </button>[m
+[32m+[m[32m    Search[m
+[32m+[m[32m</button>[m
+ [m
+     <a[m
+         href="{{ route('MDCreateProject') }}"[m

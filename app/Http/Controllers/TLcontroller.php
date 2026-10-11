@@ -45,7 +45,7 @@ class TLcontroller
         }
 
         $status = $request->status;
-        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->with('tasks')->when($status && $status !== 'All', function ($query) use ($status) {
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->with('tasks')->when($status && $status !== 'All', function ($query) use ($status) {
             $query->where('Status', $status);})->get();
 
         $totalTasks = 0;
@@ -63,28 +63,31 @@ class TLcontroller
             }
         }
 
+
+
         $pendingTasks = $totalTasks - $completedTasks;
-        return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects'));
+        return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects' , 'user'));
     }
 
     public function myProject(){
         $user = Auth::user();
-        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->get();
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->get();
         $In_progress_count = $Projects->where('Status', 'In Progress')->count();
         $Pending_count = $Projects->where('Status', 'Pending')->count();
         $Completed_count = $Projects->where('Status', 'Completed')->count();
-        return view('TeamLeader.TLmyProject', compact('Projects', 'In_progress_count', 'Completed_count', 'Pending_count'));
+        return view('TeamLeader.TLmyProject', compact('Projects', 'In_progress_count', 'Completed_count', 'Pending_count' , 'user'));
     }
 
     public function addTask($idProject){
+        $user = Auth::user();
         $Tasks = Task::where('idProject', $idProject)->orderByDesc('Weight')->get();
-        return view('TeamLeader.TLaddTask', compact('idProject', 'Tasks'));
+        return view('TeamLeader.TLaddTask', compact('idProject', 'Tasks' , 'user'));
     }
 
     public function assignTask(){
         $user = Auth::user();
-        $Projects = Project::where('responsible_idEmployee', $user->idEmployee)->get();
-        return view('TeamLeader.TLassignTask', compact('Projects'));
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->get();
+        return view('TeamLeader.TLassignTask', compact('Projects' , 'user'));
     }
 
     public function assignToEmp(Request $request, $idProject){
@@ -116,7 +119,7 @@ class TLcontroller
             $Member->workload   = $Assignments->sum(fn($a) => $a->task?->Weight ?? 0);
         }
 
-        return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members', 'Task', 'Teams', 'Team'));
+        return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members', 'Task', 'Teams', 'Team' , 'user'));
     }
 
     public function management(Request $request){
@@ -127,7 +130,7 @@ class TLcontroller
                 $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
                 $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
                 $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
-                return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
+                return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' , 'user'));
             }
 
 
@@ -195,7 +198,7 @@ class TLcontroller
             DB::transaction(function () use ($validated) {
                 $task = Task::where('idTask', $validated['task_id'])->firstOrFail();
                 $project = Project::findOrFail($task->idProject);
-                $team = Team::where('Employee_idLeader', $project->responsible_idEmployee)->firstOrFail();
+                $team = Team::where('Employee_idLeader', $project->ProjectleaderByEmployee_idEmployee)->firstOrFail();
 
                 foreach ($validated['employees'] as $employeeId) {
                     $member = Member::where('Employee_idEmployee', $employeeId)->where('Team_idTeam', $team->idTeam)->firstOrFail();
@@ -225,8 +228,33 @@ class TLcontroller
             }
         }
 
+    public function approved(LeaveRequest $leaveRequest){
+            $user = Auth::user();
+            $leaveRequest->update([
+                'Status' => 'Approved',
+                'hr_received_by' => $user->idEmployee,
+            ]);
+            return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
+        }
 
+    public function reject(Request $request , LeaveRequest $leaveRequest){
+            $request->validate([
+                'reject_reason' => 'required|string|max:500',
+            ]);
+
+            $user = Auth::user();
+            $leaveRequest->update([
+                'Status' => 'Rejected',
+                'hr_received_at' => now(),
+                'hr_received_by' => $user->idEmployee,
+                'reject_reason' => $request->reject_reason,
+            ]);
+            return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
+        }
     
+
+
+
 
     public function index(Request $request)
     {
@@ -299,7 +327,8 @@ class TLcontroller
             'recentAttendance',
             'totalHours',
             'overtime',
-            'lateCount'
+            'lateCount',
+            'employeeId'
         ));
     }
 
@@ -388,13 +417,16 @@ class TLcontroller
 
     public function leave()
     {
+        $user = Auth::user() ; 
         $LeaveRequests = LeaveRequest::where('idEmployee', Auth::user()->idEmployee)->get();
         $leaveTypes = TypeLeave::all();
-        return view('TeamLeader.TLleave', compact('LeaveRequests', 'leaveTypes'));
+        return view('TeamLeader.TLleave', compact('LeaveRequests', 'leaveTypes' , 'user'));
     }
 
     public function leaveStore(Request $request)
     {
+    try {
+        //code...
         $validated = $request->validate([
             'type_Leave_idtype_Leave' => 'required|string',
             'start_date' => 'required|date',
@@ -411,6 +443,12 @@ class TLcontroller
             'type_Leave_idtype_Leave' => $validated['type_Leave_idtype_Leave'],
         ]);
 
-        return redirect()->route('TLLeaveSystem')->with('success', 'Leave request submitted.');
+            return redirect()->route('TLLeaveSystem')->with('success', 'Leave request submitted.');
+            
+        } catch (\Throwable $th) {
+            //throw $th;
+            return redirect()->back()->with('error', $th->getMessage());
+        }
     }
 }
+

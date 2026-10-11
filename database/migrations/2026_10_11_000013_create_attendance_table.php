@@ -17,7 +17,11 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('idEmployee')->references('idEmployee')->on('Employee');
+            $table->foreign('idEmployee')->references('idEmployee')->on('Employee')
+                ->cascadeOnDelete()->cascadeOnUpdate();
+
+            // 1 คน เช็กอินได้ 1 แถวต่อวัน
+            $table->unique(['idEmployee', 'Date']);
         });
     }
 

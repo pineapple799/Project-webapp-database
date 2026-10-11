@@ -67,7 +67,7 @@
                             id="leave_document"
                             accept=".pdf"
                         >
-                        <small>PDF format only (maximum 2 MB)</small>
+                        <small>PDF format only (maximum 20 MB)</small>
                     </div>
 
                     <button type="submit" class="btn-submit">Submit Request</button>

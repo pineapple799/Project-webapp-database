@@ -16,6 +16,13 @@
             <p>View your assigned projects, Status, and progress.</p>
         </header>
 
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · Employee</span>
+            </div>
+        </div>
+        
         <section class="stats-container">
             <div class="stat-card">
                 <div class="stat-info">

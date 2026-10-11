@@ -10,14 +10,16 @@ return new class extends Migration
     {
         Schema::create('LeaveDocument', function (Blueprint $table) {
             $table->char('idLeaveDocument', 6)->primary();
-            $table->string('file_name', 255);
-            $table->string('file_path', 255);
-            $table->dateTime('uploaded_at')->nullable();
+            $table->string('file_name');
+            $table->string('file_path');
             $table->char('LeaveRequest_idLeaveRequest', 6);
-            $table->timestamps();
+            $table->timestamps();                             // created_at แทน uploaded_at เดิม
             $table->softDeletes();
 
-            $table->foreign('LeaveRequest_idLeaveRequest')->references('idLeaveRequest')->on('LeaveRequest');
+            $table->foreign('LeaveRequest_idLeaveRequest')->references('idLeaveRequest')->on('LeaveRequest')
+                ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->index('LeaveRequest_idLeaveRequest');
         });
     }
 
