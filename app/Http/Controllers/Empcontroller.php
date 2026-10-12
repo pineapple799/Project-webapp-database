@@ -325,6 +325,7 @@ class EMPcontroller
             'approvedCount'
         ));
     }
+    
     public function leave()
     {
         $user = Auth::user();
