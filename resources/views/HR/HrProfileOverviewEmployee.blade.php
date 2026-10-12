@@ -40,7 +40,7 @@
                     </div>
                     <div>
                         <span class="info-label">GENDER</span>
-                        <p class="info-value">{{ $employee->gender }}</p>
+                        <p class="info-value">{{ $employee->Gender }}</p>
                     </div>
                     <div>
                         <span class="info-label">NATIONAL ID NUMBER</span>
