@@ -4,7 +4,7 @@
 
     <ul>
         <li>
-            <a href="{{ route('attendance') }}"
+            <a href="{{ route('attendance.clockIn') }}"
             class="{{ request()->routeIs('attendance') ? 'active' : '' }}">
                 Attendance
             </a>

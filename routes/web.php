@@ -16,6 +16,9 @@ Route::view('/', 'HrDashboard')->name('home');
 Route::get('/HrEmployeeLeaveHistory', [HrEmployeeLeaveHistoryController::class, 'index'])
     ->name('HrEmployeeLeaveHistory');
 
+// Employee Employee Leave History
+Route::get('/EmployeeEmployeeLeaveHistory', [EmployeeEmployeeLeaveHistoryController::class, 'index'])
+    ->name('EmployeeEmployeeLeaveHistory');
 
 Route::get(
     '/emp/Task',
