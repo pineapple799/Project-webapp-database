@@ -8,10 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
-<<<<<<< HEAD
 
-=======
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
 </head>
 
 <body>
@@ -21,13 +18,8 @@
     <main class="main-content">
 
         <header class="header-section">
-<<<<<<< HEAD
             <h1>Leave Management</h1>
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
-=======
-            <h1>HR Management</h1>
-            <p>Efficiently review and manage leave requests from your team to ensure workflow continuity.</p>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
         </header>
         @php $user = Auth::user(); @endphp
         <div class="user-box">
@@ -50,13 +42,8 @@
                     <i class="fa-solid fa-user-group"></i>
                 </div>
                 <div class="stat-info">
-<<<<<<< HEAD
                     <span class="stat-title">Request</span>
                     <h2 class="stat-value">{{$LEQ_count}}</h2>
-=======
-                    <span class="stat-title">Pending</span>
-                    <h2 class="stat-value">{{ $LEQ_count }} lists</h2>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                 </div>
             </div>
 
@@ -65,13 +52,8 @@
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
                 <div class="stat-info">
-<<<<<<< HEAD
                     <span class="stat-title">Approval</span>
                     <h2 class="stat-value">{{$LEQ_approved}}</h2>
-=======
-                    <span class="stat-title">Approved</span>
-                    <h2 class="stat-value">{{ $LEQ_approved }} lists</h2>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                 </div>
             </div>
 
@@ -80,13 +62,8 @@
                     <i class="fa-solid fa-clock"></i>
                 </div>
                 <div class="stat-info">
-<<<<<<< HEAD
                     <span class="stat-title">Reject</span>
                     <h2 class="stat-value">{{$LEQ_reject}}</h2>
-=======
-                    <span class="stat-title">Rejected</span>
-                    <h2 class="stat-value">{{ $LEQ_reject }} lists</h2>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                 </div>
             </div>
 
@@ -96,11 +73,7 @@
         <div class="table-card">
 
             <div class="table-header">
-<<<<<<< HEAD
                 <h2>Request</h2>
-=======
-                <h2>Requests</h2>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
             </div>
                 {{-- Filter --}}
                 <form method="GET" action="{{ route('HrManagement') }}" class="filter-card">
@@ -201,11 +174,7 @@
                         </tr>
                     @empty
                         <tr>
-<<<<<<< HEAD
                             <td colspan="5" class="text-muted">No Data</td>
-=======
-                            <td colspan="6" class="text-muted">No data found</td>
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                         </tr>
                     @endforelse
                 </tbody>

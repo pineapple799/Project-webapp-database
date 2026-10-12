@@ -947,3 +947,434 @@
     background-color: #fff1f1;
     color: #d05252;
 }
+```css
+/* =========================
+   My Leave Page
+========================= */
+
+.leave-page {
+    background: #f3f2ff;
+    min-height: 100vh;
+}
+
+.leave-heading {
+    margin-bottom: 24px;
+}
+
+.leave-heading h2,
+.history-heading h2 {
+    margin: 0 0 7px;
+    color: #19385f;
+    font-size: 25px;
+}
+
+.leave-heading p,
+.history-heading p {
+    margin: 0;
+    color: #8a95a6;
+    font-size: 13px;
+}
+
+.leave-card {
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(34, 55, 80, .03);
+}
+
+.leave-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.leave-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eaf3ff;
+    color: #2878dc;
+    font-size: 25px;
+}
+
+.leave-card-heading h3 {
+    margin: 0 0 6px;
+    color: #19385f;
+    font-size: 18px;
+}
+
+.leave-card-heading p {
+    margin: 0;
+    color: #8a95a6;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.leave-form .section-title {
+    margin-bottom: 18px;
+}
+
+.leave-form .form-grid {
+    gap: 20px;
+}
+
+.leave-form .form-group label {
+    color: #445166;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.leave-form input,
+.leave-form select,
+.leave-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    background: #fff;
+    color: #445166;
+    font-size: 13px;
+    outline: none;
+}
+
+.leave-form input:focus,
+.leave-form select:focus,
+.leave-form textarea:focus {
+    border-color: #2878dc;
+    box-shadow: 0 0 0 3px rgba(40, 120, 220, .1);
+}
+
+.leave-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.field-hint {
+    color: #8a95a6;
+    font-size: 11px;
+}
+
+.file-upload {
+    padding: 16px;
+    border: 1px dashed #bfcde0;
+    border-radius: 9px;
+    background: #fafcff;
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.file-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.upload-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #eaf3ff;
+    color: #2878dc;
+    font-size: 22px;
+}
+
+.file-label strong,
+.file-label small {
+    display: block;
+}
+
+.file-label strong {
+    color: #2878dc;
+    font-size: 13px;
+}
+
+.file-label small {
+    margin-top: 5px;
+    color: #8a95a6;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.file-name {
+    margin: 12px 0 0;
+    color: #68768a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.leave-form .form-actions {
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.leave-form .btn {
+    padding: 11px 18px;
+    font-size: 13px;
+}
+
+.leave-error {
+    background: #ffeded;
+    color: #c54a4a;
+}
+
+.leave-history {
+    margin-top: 28px;
+}
+
+.history-heading {
+    margin-bottom: 18px;
+}
+
+.leave-table {
+    min-width: 750px;
+}
+
+.leave-table th {
+    padding: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.leave-table td {
+    padding: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.leave-table .reason-cell {
+    white-space: normal;
+}
+
+@media (max-width: 700px) {
+    .leave-page {
+        padding: 20px 14px 30px;
+    }
+
+    .leave-card {
+        padding: 17px;
+    }
+
+    .leave-card-heading {
+        align-items: flex-start;
+    }
+
+    .leave-heading h2,
+    .history-heading h2 {
+        font-size: 22px;
+    }
+
+    .leave-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-form .form-group.full {
+        grid-column: auto;
+    }
+
+    .leave-form .form-actions {
+        justify-content: stretch;
+    }
+
+    .leave-form .form-actions .btn {
+        width: 100%;
+    }
+
+    .history-heading {
+        margin-bottom: 14px;
+    }
+}
+
+/* Two-column Leave Layout */
+.leave-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* Left side: Request form */
+.leave-layout .leave-card {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+}
+
+.leave-layout .leave-form .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.leave-layout .leave-form .form-group.full {
+    grid-column: auto;
+}
+
+.leave-layout .leave-form .form-actions .btn {
+    width: 100%;
+}
+
+/* Right side: History table */
+.leave-layout .leave-history {
+    min-width: 0;
+    margin: 0;
+}
+
+.leave-layout .history-heading {
+    margin-bottom: 18px;
+}
+
+.leave-layout .table-box {
+    overflow-x: auto;
+}
+
+.leave-layout .leave-table {
+    min-width: 650px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 1000px) {
+    .leave-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-layout .leave-form .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leave-layout .leave-form .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .leave-layout .leave-form .form-actions .btn {
+        width: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .leave-layout {
+        gap: 24px;
+    }
+
+    .leave-layout .leave-card {
+        padding: 17px;
+    }
+
+    .leave-layout .leave-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-layout .leave-form .form-group.full {
+        grid-column: auto;
+    }
+
+    .leave-layout .leave-form .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Align Leave Request and My Leave History */
+.leave-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* Match both section headings */
+.leave-heading {
+    margin-bottom: 0;
+}
+
+.leave-heading h2,
+.history-heading h2 {
+    margin: 0 0 8px;
+    color: #19385f;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.leave-heading p,
+.history-heading p {
+    margin: 0;
+    color: #8a95a6;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* History heading spacing */
+.history-heading {
+    min-height: 62px;
+    margin-bottom: 20px;
+}
+
+/* Match the content card alignment */
+.leave-card {
+    margin-top: 0;
+    align-self: start;
+}
+
+.leave-history {
+    min-width: 0;
+    margin-top: 0;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .leave-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .history-heading {
+        min-height: auto;
+    }
+}
+<div class="form-group full">
+    <label for="attachment">
+        Supporting Document (Optional)
+    </label>
+
+    <div class="file-upload">
+        <label for="attachment" class="upload-button">
+            Choose File
+        </label>
+
+        <input
+            id="attachment"
+            type="file"
+            name="attachment"
+            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+        >
+
+        <small>
+            Accepted formats: PDF, JPG, PNG, DOC, DOCX.
+            Maximum 5 MB.
+        </small>
+    </div>
+
+    @error('attachment')
+        <span class="error">{{ $message }}</span>
+    @enderror
+</div>

@@ -34,22 +34,37 @@ class HRcontroller
             return view('HR.HrDashboard');
         }
 
-    public function editdashboard(Request $request){
-            $query = Employee::leftJoin('Employee as manager', 'Employee.manager_id', '=', 'manager.idEmployee')
-                ->select('Employee.*','manager.Employee_Fname as manager_Fname','manager.Employee_Lname as manager_Lname');
+    
+    public function editdashboard(Request $request)
+    {
+        $query = Employee::leftJoin(
+            'Employee as manager',
+            'Employee.manager_id',
+            '=',
+            'manager.idEmployee'
+        )
+            ->select(
+                'Employee.*',
+                'manager.Employee_Fname as manager_Fname',
+                'manager.Employee_Lname as manager_Lname'
+            );
 
-            if ($request->filled('idRole')) {
-                $query->where('Employee.idRole', $request->idRole);
-            }
-
-            if ($request->filled('Primary_Department_id')) {
-                $query->where('Employee.Primary_Department_id', $request->Primary_Department_id);
-            }
-
-            $emps = $query->get();
-
-            return view('HR.HrEditDashboard', compact('emps'));
+        if ($request->filled('idRole')) {
+            $query->where('Employee.idRole', $request->idRole);
         }
+
+        if ($request->filled('Primary_Department_id')) {
+            $query->where(
+                'Employee.Primary_Department_id',
+                $request->Primary_Department_id
+            );
+        }
+
+        $emps = $query->get();
+
+        return view('HR.HrEditDashboard', compact('emps'));
+    }
+
 
     public function edit($idEmployee){
             $emp = Employee::findOrFail($idEmployee) ;

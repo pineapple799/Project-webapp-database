@@ -159,13 +159,13 @@
                                     )
 
                                         <span class="status late">
-                                            ● Late
+                                            Late
                                         </span>
 
                                     @else
 
                                         <span class="status ontime">
-                                            ● On Time
+                                            On Time
                                         </span>
 
                                     @endif

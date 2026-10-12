@@ -242,10 +242,8 @@
                         </span>
 
                         <div class="info-value">
-
-                            <span class="role-badge">
+                            
                                 {{ $employee->role->Role_name ?? '-' }}
-                            </span>
 
                         </div>
                     </div>

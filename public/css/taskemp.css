@@ -244,10 +244,7 @@
     color: #475569;
 }
 
-/* Thai text support: Inter first, Thai glyphs fall back to Noto Sans Thai */
-* {
-    font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-}
+
 
 a.task-card-full {
     display: block;

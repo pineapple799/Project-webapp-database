@@ -178,13 +178,10 @@
 
                     </table>
 
-<<<<<<< HEAD
-=======
                     <a class="history-link" href="{{ route("HrEmployeeLeaveHistory") }}">
                         View All History →
                     </a>
 
->>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                 </div>
 
             </section>
