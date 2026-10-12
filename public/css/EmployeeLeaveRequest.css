@@ -22,10 +22,6 @@ body {
 ========================================= */
 
 .main-content {
-    margin-left: 230px;
-
-    width: calc(100% - 230px);
-
     min-height: 100vh;
 
     padding: 38px 42px;
@@ -450,7 +446,7 @@ body {
    STATUS BADGE
 ========================================= */
 
-.status-badge {
+.Status-badge {
     display: inline-flex;
 
     align-items: center;
@@ -474,7 +470,7 @@ body {
    PENDING
 ========================================= */
 
-.status-pending {
+.Status-pending {
     background: #FFF3CD;
     color: #9A6700;
 }
@@ -484,7 +480,7 @@ body {
    APPROVED
 ========================================= */
 
-.status-approved {
+.Status-approved {
     background: #DFF5E5;
     color: #247A3D;
 }
@@ -494,7 +490,7 @@ body {
    REJECTED
 ========================================= */
 
-.status-rejected {
+.Status-rejected {
     background: #FDE2E2;
     color: #C03939;
 }
@@ -626,10 +622,6 @@ body {
     }
 
     .main-content {
-        margin-left: 200px;
-
-        width: calc(100% - 200px);
-
         padding: 25px 20px;
     }
 
@@ -652,9 +644,12 @@ body {
         height: auto;
     }
 
-    .main-content {
-        margin-left: 0;
+    /* nav ไม่ลอยแล้ว จึงไม่ต้องเว้นที่ซ้าย */
+    body {
+        padding-left: 0;
+    }
 
+    .main-content {
         width: 100%;
 
         padding: 20px;

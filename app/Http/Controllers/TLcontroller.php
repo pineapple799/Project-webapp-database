@@ -1,0 +1,544 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Attendance;
+use App\Models\Employee;
+use App\Models\Member;
+use App\Models\Project;
+use App\Models\Task;
+use App\Models\TaskAssignment;
+use App\Models\Team;
+use App\Models\LeaveRequest;
+use App\Models\TypeLeave;
+use App\Models\TaskSubmittion;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class TLcontroller
+{
+        
+//------------------------------------- GOGO ---------------------------------------
+    public function dashboard(Request $request){
+        $user = Auth::user();
+        $leaderTeam = Team::where('Employee_idLeader', $user->idEmployee)->first();
+        if (!$leaderTeam) {
+            abort(403, 'Not Found');
+        }
+        $teamId = $leaderTeam->idTeam;
+        $members = Member::where('Team_idTeam', $teamId)->with('employee.attendances')->get();
+        $member_all_count = $members->count();
+        $member_today_count = Member::where('Team_idTeam', $teamId)->whereHas('employee.attendances', function ($query) {
+            $query->whereDate('Date', today())->whereTime('check_in', '<=', '09:00:00');})->count();
+
+        $member_late_count = Member::where('Team_idTeam', $teamId)->whereHas('employee.attendances', function ($query) {
+            $query->whereDate('Date', today())->whereTime('check_in', '>', '09:00:00');})->count();
+
+        $members_today = [];
+        foreach ($members as $member) {
+            $attendance = Attendance::where('idEmployee', $member->Employee_idEmployee)->whereDate('Date', today())->first();
+            if ($attendance) {
+                $members_today[] = $member;
+            }
+        }
+
+        $status = $request->status;
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->with('tasks')->when($status && $status !== 'All', function ($query) use ($status) {
+            $query->where('Status', $status);})->get();
+
+        $totalTasks = 0;
+        $completedTasks = 0;
+
+        foreach ($Projects as $project) {
+            $totalWeight = $project->tasks->sum('Weight');
+            $completedWeight = $project->tasks->where('Status', 'Completed')->sum('Weight');
+            $progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2) : 0;
+
+            if ($progress == 100) {
+                $project->update([
+                    'Status' => 'Completed',
+                ]);
+            }
+        }
+
+
+
+        $pendingTasks = $totalTasks - $completedTasks;
+        return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects' , 'user'));
+    }
+
+    public function myProject(){
+        $user = Auth::user();
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->get();
+        $In_progress_count = $Projects->where('Status', 'In Progress')->count();
+        $Pending_count = $Projects->where('Status', 'Pending')->count();
+        $Completed_count = $Projects->where('Status', 'Completed')->count();
+        return view('TeamLeader.TLmyProject', compact('Projects', 'In_progress_count', 'Completed_count', 'Pending_count' , 'user'));
+    }
+
+    public function addTask($idProject){
+        $user = Auth::user();
+        $Tasks = Task::where('idProject', $idProject)->orderByDesc('Weight')->get();
+        return view('TeamLeader.TLaddTask', compact('idProject', 'Tasks' , 'user'));
+    }
+
+    public function assignTask(){
+        $user = Auth::user();
+        $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->get();
+        return view('TeamLeader.TLassignTask', compact('Projects' , 'user'));
+    }
+
+    public function assignToEmp(Request $request, $idProject){
+        $user = Auth::user();
+        $Tasks = Task::where('idProject', $idProject)->orderBy('Weight', 'DESC')->get();
+
+        $Task = $request->Task;
+        if (!$Task || !$Tasks->contains('idTask', $Task)) {
+            $Task = $Tasks->first()?->idTask;
+        }
+
+        $Teams = Team::where('Employee_idLeader', $user->idEmployee)
+            ->whereHas('projects', fn($q) => $q->where('Project.idProject', $idProject))
+            ->get();
+
+        $Team = $request->Team;
+        if (!$Team || !$Teams->contains('idTeam', $Team)) {
+            $Team = $Teams->first()->idTeam;
+        }
+
+        $Members = Member::where('Team_idTeam', $Team)
+            ->whereNull('Left_at')
+            ->with('employee', 'taskAssignments.task')
+            ->get();
+
+        foreach ($Members as $Member) {
+            $Assignments = $Member->taskAssignments;
+            $Member->task_count = $Assignments->count();
+            $Member->workload   = $Assignments->sum(fn($a) => $a->task?->Weight ?? 0);
+        }
+
+        return view('TeamLeader.TLassignToEmp', compact('Tasks', 'Members', 'Task', 'Teams', 'Team' , 'user'));
+    }
+
+    public function management(Request $request){
+        $user = Auth::user();
+        $member = Employee::where('manager_id' , $user->idEmployee)->get();
+        $leaveRequests = LeaveRequest::whereIn('idEmployee',$member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
+        $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
+        $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
+        $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
+        $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
+        return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' , 'user'));
+    }
+    
+    
+    public function TaskManagement(Request $request){
+        $user = Auth::user();
+        $members = Employee::where('manager_id',$user->idEmployee)->pluck('idEmployee');
+
+        $taskSubmissions = TaskSubmittion::whereIn('user_id',$members)->where('status', 'Submitted')->orderBy('submitted_at' , 'DESC')->get();
+        return view('TeamLeader.TLTaskApproved',compact('user', 'taskSubmissions'));
+    }
+
+//------------------------------------- Delete ---------------------------------------
+    public function deleteTask($idTask){
+        try {
+            $task = Task::findOrFail($idTask);
+            $task->delete();
+            return redirect()->back()->with('success', 'Task deleted successfully.');
+        } catch (\Throwable $e) {
+            return redirect()->back()->with('error', 'Something Error: ' . $e->getMessage());
+        }
+    }
+
+
+    
+    
+//------------------------------------- Store ---------------------------------------
+    public function TL_store(Request $request)
+{
+    $validated = $request->validate([
+        'idProject' => 'required|exists:Project,idProject',
+        'tasks' => 'required|array|min:1',
+        'tasks.*.task_name' => 'required|string|max:255',
+        'tasks.*.description' => 'required|string|max:500',
+        'tasks.*.weight' => 'required|integer|min:0|max:100',
+        'tasks.*.deadline' => 'required|date|after_or_equal:today',
+    ], [
+        'tasks.required' => 'Please add at least one task.',
+        'tasks.min' => 'Please add at least one task.',
+        'tasks.*.task_name.required' => 'Please enter a task name.',
+        'tasks.*.description.required' => 'Please enter a task description.',
+        'tasks.*.weight.required' => 'Please enter the task weight.',
+        'tasks.*.deadline.required' => 'Please select a deadline.',
+        'tasks.*.deadline.after_or_equal' => 'The deadline must be today or a future date.',
+    ]);
+
+    $existingWeight = Task::where('idProject', $validated['idProject'])->sum('Weight');
+    $newWeight = collect($validated['tasks'])->sum('weight');
+    $totalWeight = $existingWeight + $newWeight;
+
+    if ($totalWeight > 100) {
+        return back()->withInput()->withErrors([
+            'tasks' => "Total task weight cannot exceed 100%. Current total: {$totalWeight}%.",
+        ]);
+    }
+
+    try {
+        DB::transaction(function () use ($validated) {
+            foreach ($validated['tasks'] as $taskData) {
+                Task::create([
+                    'idProject' => $validated['idProject'],
+                    'NameTask' => $taskData['task_name'],
+                    'Status' => 'Pending',
+                    'Weight' => $taskData['weight'],
+                    'Deadline' => $taskData['deadline'],
+                    'Description' => $taskData['description'],
+                ]);
+            }
+        });
+
+        return redirect()->route('TLmyProject')->with('success', 'Tasks created successfully.');
+
+    } catch (\Throwable $e) {
+
+        return back()->withInput()->with('error', $e->getMessage());
+    }
+}
+
+    public function assign_store(Request $request){
+        try {
+            $validated = $request->validate([
+                'task_id' => 'required|exists:Task,idTask',
+                'employees' => 'required|array|min:1',
+                'employees.*' => 'exists:Employee,idEmployee',
+            ]);
+
+            DB::transaction(function () use ($validated) {
+                $task = Task::where('idTask', $validated['task_id'])->firstOrFail();
+                $project = Project::findOrFail($task->idProject);
+                $team = Team::where('Employee_idLeader', $project->ProjectleaderByEmployee_idEmployee)->firstOrFail();
+
+                foreach ($validated['employees'] as $employeeId) {
+                    $member = Member::where('Employee_idEmployee', $employeeId)->where('Team_idTeam', $team->idTeam)->firstOrFail();
+                    $alreadyAssigned = TaskAssignment::where('idTask', $task->idTask)->where('idMember', $member->idMember)->exists();
+                    if (!$alreadyAssigned) {
+                        TaskAssignment::create([
+                            'idTask' => $task->idTask,
+                            'idMember' => $member->idMember,
+                        ]);
+                    }
+                }
+                $task->update(['Status' => 'In Progress',]);
+            
+            
+                $memberIds = Member::whereIn('Employee_idEmployee', $validated['employees'] ?? [])->where('Team_idTeam', $team->idTeam)->pluck('idMember');
+                TaskAssignment::where('idTask', $task->idTask)->whereNotIn('idMember', $memberIds)->delete();
+            
+                foreach ($memberIds as $memberId) {
+                    TaskAssignment::firstOrCreate(['idTask' => $task->idTask,'idMember' => $memberId,]);
+                }
+            });
+
+            
+            return redirect()->route('TLassignTask')->with('success', 'AssignTask Success');
+        } catch (\Throwable $e) {
+            return redirect()->back()->withInput()->with('error', 'Something Error: ' . $e->getMessage());
+            }
+        }
+
+    public function approved(LeaveRequest $leaveRequest){
+            $user = Auth::user();
+            $leaveRequest->update([
+                'Status' => 'Approved',
+                'hr_received_by' => $user->idEmployee,
+            ]);
+            return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
+        }
+
+    public function reject(Request $request , LeaveRequest $leaveRequest){
+            $request->validate([
+                'reject_reason' => 'required|string|max:500',
+            ]);
+
+            $user = Auth::user();
+            $leaveRequest->update([
+                'Status' => 'Rejected',
+                'hr_received_at' => now(),
+                'hr_received_by' => $user->idEmployee,
+                'reject_reason' => $request->reject_reason,
+            ]);
+            return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
+        }
+    
+
+    public function approvedTask($id){
+        $user = Auth::user();
+        $memberIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
+        $submission = TaskSubmittion::whereKey($id)->whereIn('user_id', $memberIds)->firstOrFail();
+        $submission->update(['status' => 'Approved',]);
+        $this->updateStatusIfAllSubmissionsApproved($submission->task_id);
+
+        return back()->with('success', 'Task submission approved successfully.');
+    }
+
+    public function rejectTask(Request $request, $id){
+    $request->validate(
+        ['reject_reason' => 'required|string|max:500',], [
+        'reject_reason.required' => 'Please provide a reason for rejection.',
+        'reject_reason.max' => 'The rejection reason must not exceed 500 characters.',
+    ]);
+
+    $user = Auth::user();
+    $memberIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
+
+    $submission = TaskSubmittion::whereKey($id)->whereIn('user_id', $memberIds)->firstOrFail();
+    $submission->update(['status' => 'Reject','reject_reason' => $request->reject_reason,]);
+
+    return back()->with('success', 'Task submission rejected successfully.');
+}
+
+
+
+
+
+    public function updateStatusIfAllSubmissionsApproved($taskId): bool
+{
+    $task = Task::find($taskId);
+
+    if (!$task) {
+        return false;
+    }
+
+    // หาพนักงานทั้งหมดที่ได้รับมอบหมายงานนี้
+    $assignedEmployeeIds = TaskAssignment::with('member')
+        ->where('idTask', $task->getKey())
+        ->get()
+        ->map(fn($assignment) => $assignment->member?->Employee_idEmployee)
+        ->filter()
+        ->unique()
+        ->values();
+
+    // ถ้าไม่มีพนักงานได้รับมอบหมาย ไม่เปลี่ยนสถานะ
+    if ($assignedEmployeeIds->isEmpty()) {
+        return false;
+    }
+
+    // หาพนักงานที่ได้รับอนุมัติงานแล้ว
+    $approvedEmployeeIds = TaskSubmittion::where('task_id', $task->getKey())
+        ->whereIn('user_id', $assignedEmployeeIds)
+        ->whereRaw('LOWER(TRIM(status)) = ?', ['approved'])
+        ->pluck('user_id')
+        ->unique();
+
+    // ถ้าอนุมัติครบทุกคน ให้เปลี่ยนสถานะ Task เป็น Completed
+    if ($approvedEmployeeIds->count() === $assignedEmployeeIds->count()) {
+        $task->Status = 'Completed';
+        $task->save();
+
+        return true;
+    }
+
+    return false;
+}
+
+
+
+    public function index(Request $request)
+    {
+        return $this->showAttendance('EmployeeTimeAttendanceSystem');
+    }
+
+    public function teamLeaderAttendance()
+    {
+        return $this->showAttendance('TeamLeader.TeamLeaderTimeAttendanceSystem');
+    }
+
+    private function showAttendance($view)
+    {
+        $employeeId = Auth::user()->idEmployee;
+
+        $today = Carbon::today();
+
+        $todayAttendance = DB::table('Attendance')
+            ->where('idEmployee', $employeeId)
+            ->whereDate('Date', $today)
+            ->first();
+
+        $recentAttendance = DB::table('Attendance')
+            ->where('idEmployee', $employeeId)
+            ->orderBy('Date', 'desc')
+            ->limit(4)
+            ->get();
+
+        $weekAttendance = DB::table('Attendance')
+            ->where('idEmployee', $employeeId)
+            ->whereBetween('Date', [
+                Carbon::now()->startOfWeek(),
+                Carbon::now()->endOfWeek()
+            ])
+            ->get();
+
+        $totalMinutes = 0;
+        $overtimeMinutes = 0;
+        $lateCount = 0;
+
+        foreach ($weekAttendance as $attendance) {
+            if ($attendance->check_in && $attendance->check_out) {
+                $in = Carbon::parse($attendance->check_in);
+                $out = Carbon::parse($attendance->check_out);
+
+                $minutes = $in->diffInMinutes($out);
+
+                $totalMinutes += $minutes;
+
+                if ($minutes > 480) {
+                    $overtimeMinutes += $minutes - 480;
+                }
+            }
+
+            if ($attendance->check_in) {
+                $checkIn = Carbon::parse($attendance->check_in);
+
+                if ($checkIn->format('H:i') > '09:00') {
+                    $lateCount++;
+                }
+            }
+        }
+
+        $totalHours = $this->formatMinutes($totalMinutes);
+
+        $overtime = $this->formatMinutes($overtimeMinutes);
+
+        return view($view, compact(
+            'todayAttendance',
+            'recentAttendance',
+            'totalHours',
+            'overtime',
+            'lateCount',
+            'employeeId'
+        ));
+    }
+
+    public function clockIn(Request $request)
+    {
+        $employeeId = Auth::user()->idEmployee;
+
+        $today = Carbon::today();
+
+        $existing = DB::table('Attendance')
+            ->where('idEmployee', $employeeId)
+            ->whereDate('Date', $today)
+            ->first();
+
+        if ($existing) {
+            return back()->with('error', 'You have already clocked in.');
+        }
+
+        $lastAttendance = DB::table('Attendance')
+            ->where('idAttendance', 'like', 'AD%')
+            ->orderByDesc('idAttendance')
+            ->first();
+
+        if ($lastAttendance) {
+            $lastNumber = (int) substr($lastAttendance->idAttendance, 2);
+            $newNumber = $lastNumber + 1;
+        } else {
+            $newNumber = 1;
+        }
+
+        $newAttendanceId = 'AD' . str_pad(
+            $newNumber,
+            4,
+            '0',
+            STR_PAD_LEFT
+        );
+
+        DB::table('Attendance')->insert([
+            'idAttendance' => $newAttendanceId,
+            'idEmployee' => $employeeId,
+            'Date' => $today,
+            'check_in' => Carbon::now()->format('H:i:s'),
+        ]);
+
+        return back()->with('success', 'Clock in successful.');
+    }
+
+    public function clockOut(Request $request)
+    {
+        $employeeId = Auth::user()->idEmployee;
+
+        $today = Carbon::today();
+
+        $attendance = DB::table('Attendance')
+            ->where('idEmployee', $employeeId)
+            ->whereDate('Date', $today)
+            ->first();
+
+        if (!$attendance) {
+            return back()->with('error', 'Please clock in first.');
+        }
+
+        if ($attendance->check_out) {
+            return back()->with('error', 'You have already clocked out.');
+        }
+
+        DB::table('Attendance')
+            ->where('idAttendance', $attendance->idAttendance)
+            ->update([
+                'check_out' => Carbon::now()->format('H:i:s'),
+            ]);
+
+        return back()->with('success', 'Clock out successful.');
+    }
+
+    private function formatMinutes($minutes)
+    {
+        $hours = floor($minutes / 60);
+
+        $mins = $minutes % 60;
+
+        return $hours . 'h ' . $mins . 'm';
+    }
+
+
+
+    public function leave()
+    {
+        $user = Auth::user() ; 
+        $LeaveRequests = LeaveRequest::where('idEmployee', Auth::user()->idEmployee)->get();
+        $leaveTypes = TypeLeave::all();
+        return view('TeamLeader.TLleave', compact('LeaveRequests', 'leaveTypes' , 'user'));
+    }
+
+    public function leaveStore(Request $request)
+    {
+    try {
+        //code...
+        $validated = $request->validate([
+            'type_Leave_idtype_Leave' => 'required|string',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        LeaveRequest::create([
+            'idEmployee' => Auth::user()->idEmployee,
+            'start_date' => $validated['start_date'],
+            'end_date' => $validated['end_date'],
+            'reason' => $validated['reason'],
+            'Status' => 'Pending',
+            'type_Leave_idtype_Leave' => $validated['type_Leave_idtype_Leave'],
+        ]);
+
+            return redirect()->route('TLLeaveSystem')->with('success', 'Leave request submitted.');
+            
+        } catch (\Throwable $th) {
+            //throw $th;
+            return redirect()->back()->with('error', $th->getMessage());
+        }
+    }
+}
+
