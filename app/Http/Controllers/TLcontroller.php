@@ -202,13 +202,15 @@ class TLcontroller
     //------------------------------------- Delete ---------------------------------------
     public function deleteTask($idTask)
     {
-        try {
-            $task = Task::findOrFail($idTask);
-            $task->delete();
-            return redirect()->back()->with('success', 'Task deleted successfully.');
-        } catch (\Throwable $e) {
-            return redirect()->back()->with('error', 'Something Error: ' . $e->getMessage());
-        }
+        $user = Auth::user();
+
+        $task = Task::where('idTask', $idTask)->whereHas('project', fn($q) => 
+        $q->where('ProjectleaderByEmployee_idEmployee', $user->idEmployee))->firstOrFail();
+
+        $task->taskAssignments()->delete();
+        $task->delete();
+
+        return back()->with('success', 'Task deleted successfully.');
     }
 
 

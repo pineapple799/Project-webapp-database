@@ -43,6 +43,7 @@
                     <th>Status</th>
                     <th>Created</th>
                     <th>Weight</th>
+                    <th>Action</th>
                 </tr>
 
                 @forelse($Tasks as $row)
@@ -51,12 +52,18 @@
                         <td>{{ $row->Status }}</td>
                         <td>{{ $row->created_at }}</td>
                         <td>{{ $row->Weight }}%</td>
+                        <td>
+                            <form action="{{ route('TLdeleteTask', $row->idTask) }}" method="POST"
+                                onsubmit="return confirm('Delete this task?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4">
-                            <p>Empty</p>
-                        </td>
+                        <td colspan="5">No tasks found</td>
                     </tr>
                 @endforelse
             </table>

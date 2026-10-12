@@ -63,4 +63,5 @@ class Task extends Model
     {
         return $this->hasMany(TaskAssignment::class, 'idTask', 'idTask');
     }
+
 }
