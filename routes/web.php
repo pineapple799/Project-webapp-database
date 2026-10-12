@@ -1,7 +1,5 @@
 <?php
 use App\Http\Controllers\MDcontroller;
-use App\Http\Controllers\TaskEmployeeController;
-use App\Http\Controllers\EMPcontroller;
 use App\Http\Controllers\HRcontroller;
 use App\Http\Controllers\TLcontroller;
 use App\Http\Controllers\MDEmployeeController;
@@ -118,11 +116,6 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
             Route::post('/md/project/{id}/update',[MDProjectController::class, 'MDProjectUpdate'])->name('MDProjectUpdate');
             Route::get('/md/employee/info/{id}', [MDEmployeeController::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
 });
-        
-        Route::middleware(['auth','role:R004'])->group(function () {
-            Route::get('/emp/dashboard', [Empcontroller::class, 'dashboard'])->name('EmpDashboard');        
-        
-        });
 
     // -------------------- Team Leader (R002) --------------------
     Route::middleware(['auth', 'role:R002'])->group(function () {
