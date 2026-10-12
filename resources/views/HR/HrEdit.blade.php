@@ -58,22 +58,10 @@
                     <label>Address</label>
                     <textarea name="address">{{ $emp->address }}</textarea>
                 </div>
-
+            
                 <div>
-                    <input type="submit" value="Apply">
-                </div>
-            </form>
-        </div>
-
-        <div class="form">
-            <form action="" method="post">
-                @csrf
-
-                <h2>Important Information</h2>
-
-                <div>
-                    <label>Role</label>
-                    <select name="role">
+                <label>Role</label>
+                <select name="role">
                         <option value="">-- Select --</option>
                         <option value="R001" {{ $emp->idRole == 'R001' ? 'selected' : '' }}>IT</option>
                         <option value="R002" {{ $emp->idRole == 'R002' ? 'selected' : '' }}>TL</option>
@@ -81,7 +69,7 @@
                         <option value="R004" {{ $emp->idRole == 'R004' ? 'selected' : '' }}>EMP</option>
                     </select>
                 </div>
-
+                
                 <div>
                     <label>Department</label>
                     <select name="department">
@@ -102,15 +90,15 @@
                             <option value="{{ $manager->idEmployee }}" {{ $emp->manager_id == $manager->idEmployee ? 'selected' : '' }}>
                                 {{ $manager->Employee_Fname }} {{ $manager->Employee_Lname }}
                             </option>
-                        @endforeach
+                            @endforeach
                     </select>
                 </div>
 
                 <div>
-                    <input type="submit" value="Send Request">
+                    <input type="submit" value="Apply">
                 </div>
-            </form>
-        </div>
-    </div>
+            </div>
+
+        </form>
 </body>
 </html>

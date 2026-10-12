@@ -17,6 +17,13 @@
             <h1>Employee Leave History</h1>
             <p>Overview and leave history data of all employees in the organization</p>
         </header>
+        @php $user = Auth::user() @endphp
+        <div class="user-box">
+        <div class="user-info">
+            <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+            <span>{{ $user->idEmployee }} · Employee</span>
+        </div>
+    </div>
         <form method="GET" action="{{ route('EmployeeEmployeeLeaveHistory') }}">
             <div class="filter-card">
 

@@ -64,7 +64,10 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
         Route::get('/tl/TLassignToEmp/{idProject}', [TLcontroller::class, 'assignToEmp'])->name('TLassignToEmp');
         Route::post('/tl/TLassignToEmp/assign_store', [TLcontroller::class, 'assign_store'])->name('TLassign_store');
         Route::get('/tl/management', [TLcontroller::class, 'management'])->name('TLManagement');
-        
+        Route::get('/tl/tasksubmissions', [TLcontroller::class, 'TaskManagement'])->name('TLapprovedTask');
+        Route::post('/tl/task-submissions/{id}/approved', [TLcontroller::class, 'approvedTask'])->name('TLTaskSubmissionApproved');
+        Route::post('/tl/task-submissions/{id}/reject', [TLcontroller::class, 'rejectTask'])->name('TLTaskSubmissionReject');
+
         Route::get('/tl/Attendance', [TLcontroller::class, 'teamLeaderAttendance'])->name('TLattendance');
         Route::post('/tl/attendance/clock-in', [TLcontroller::class, 'clockIn'])->name('TLattendance.clockIn');
         Route::post('/tl/attendance/clock-out', [TLcontroller::class, 'clockOut'])->name('TLattendance.clockOut');

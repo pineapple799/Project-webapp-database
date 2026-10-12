@@ -23,36 +23,24 @@
 
         <section class="stats-container">
             <div class="stat-card">
-                <div class="icon-bg bg-blue">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Employees</span>
                     <h2 class="stat-value">{{ $totalEmployee ?? '1,245' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="icon-bg bg-light-blue">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
                 <div class="stat-info">
                     <span class="stat-title">On Time Today</span>
                     <h2 class="stat-value">{{ $onTimeToday ?? '1,180' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="icon-bg bg-red">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Late</span>
                     <h2 class="stat-value">{{ $totalLate ?? '42' }}</h2>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="icon-bg bg-purple">
-                    <i class="fa-regular fa-calendar-xmark"></i>
-                </div>
                 <div class="stat-info">
                     <span class="stat-title">Absent/Leave</span>
                     <h2 class="stat-value">{{ $leave ?? '23' }}</h2>

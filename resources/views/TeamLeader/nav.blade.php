@@ -31,6 +31,11 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('TLapprovedTask') }}" class="{{ request()->routeIs('TLapprovedTask') ? 'active' : '' }}">
+                    <i class="fa-solid fa-clock"></i> ApprovedTask
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('TLattendance') }}" class="{{ request()->routeIs('TLattendance') ? 'active' : '' }}">
                     <i class="fa-solid fa-clock"></i> Attendance
                 </a>

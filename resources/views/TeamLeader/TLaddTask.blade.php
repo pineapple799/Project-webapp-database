@@ -46,7 +46,15 @@
                     <div class="form-group task-weight">
                         <label>Deadline</label>
                         <div class="input-box">
-                            <input type="date" name="tasks[${taskIndex}][deadline]" required>
+                            <input type="date" name="tasks[${taskIndex}][deadline]" min="{{ today()->toDateString() }}" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="task-bottom-row">
+                        <div class="form-group task-description">
+                            <label>Description</label>
+                            <div class="input-box">
+                            <textarea name="tasks[${taskIndex}][description]" rows="3" placeholder="Enter task description" required></textarea>
                         </div>
                     </div>
                 </div>
@@ -212,7 +220,15 @@
                         <div class="form-group task-weight">
                             <label>Deadline</label>
                             <div class="input-box">
-                                <input type="date" name="tasks[0][deadline]" required>
+                                <input type="date" name="tasks[0][deadline]" min="{{ today()->toDateString() }}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-bottom-row">
+                        <div class="form-group task-description">
+                            <label>Description</label>
+                            <div class="">
+                                <textarea name="tasks[0][description]" rows="3" placeholder="Enter task description" required></textarea>
                             </div>
                         </div>
                     </div>

@@ -11,7 +11,7 @@ use App\Models\TaskAssignment;
 use App\Models\Team;
 use App\Models\LeaveRequest;
 use App\Models\TypeLeave;
-use App\Models\User;
+use App\Models\TaskSubmittion;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -123,17 +123,24 @@ class TLcontroller
     }
 
     public function management(Request $request){
-                $user = Auth::user();
-                $member = Employee::where('manager_id' , $user->idEmployee)->get();
-                $leaveRequests = LeaveRequest::whereIn('idEmployee',$member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
-                $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
-                $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
-                $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
-                $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
-                return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' , 'user'));
-            }
+        $user = Auth::user();
+        $member = Employee::where('manager_id' , $user->idEmployee)->get();
+        $leaveRequests = LeaveRequest::whereIn('idEmployee',$member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
+        $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
+        $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
+        $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
+        $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
+        return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' , 'user'));
+    }
+    
+    
+    public function TaskManagement(Request $request){
+        $user = Auth::user();
+        $members = Employee::where('manager_id',$user->idEmployee)->pluck('idEmployee');
 
-
+        $taskSubmissions = TaskSubmittion::whereIn('user_id',$members)->where('status', 'Submitted')->orderBy('submitted_at' , 'DESC')->get();
+        return view('TeamLeader.TLTaskApproved',compact('user', 'taskSubmissions'));
+    }
 
 //------------------------------------- Delete ---------------------------------------
     public function deleteTask($idTask){
@@ -150,42 +157,56 @@ class TLcontroller
     
     
 //------------------------------------- Store ---------------------------------------
-    public function TL_store(Request $request){
-        try {
-            $validated = $request->validate([
-                'idProject' => 'required|exists:Project,idProject',
-                'tasks' => 'required|array|min:1',
-                'tasks.*.task_name' => 'required|string|max:255',
-                'tasks.*.weight' => 'required|integer|min:0|max:100',
-                'tasks.*.deadline' => 'required',
-            ]);
+    public function TL_store(Request $request)
+{
+    $validated = $request->validate([
+        'idProject' => 'required|exists:Project,idProject',
+        'tasks' => 'required|array|min:1',
+        'tasks.*.task_name' => 'required|string|max:255',
+        'tasks.*.description' => 'required|string|max:500',
+        'tasks.*.weight' => 'required|integer|min:0|max:100',
+        'tasks.*.deadline' => 'required|date|after_or_equal:today',
+    ], [
+        'tasks.required' => 'Please add at least one task.',
+        'tasks.min' => 'Please add at least one task.',
+        'tasks.*.task_name.required' => 'Please enter a task name.',
+        'tasks.*.description.required' => 'Please enter a task description.',
+        'tasks.*.weight.required' => 'Please enter the task weight.',
+        'tasks.*.deadline.required' => 'Please select a deadline.',
+        'tasks.*.deadline.after_or_equal' => 'The deadline must be today or a future date.',
+    ]);
 
-            $existingWeight = Task::where('idProject', $validated['idProject'])->sum('Weight');
-            $newWeight = collect($validated['tasks'])->sum('weight');
-            $totalWeight = $existingWeight + $newWeight;
+    $existingWeight = Task::where('idProject', $validated['idProject'])->sum('Weight');
+    $newWeight = collect($validated['tasks'])->sum('weight');
+    $totalWeight = $existingWeight + $newWeight;
 
-            if ($totalWeight > 100) {
-                return redirect()->back()->withInput()->withErrors([
-                    'tasks' => "Weight > 100% ({$totalWeight}%)"
+    if ($totalWeight > 100) {
+        return back()->withInput()->withErrors([
+            'tasks' => "Total task weight cannot exceed 100%. Current total: {$totalWeight}%.",
+        ]);
+    }
+
+    try {
+        DB::transaction(function () use ($validated) {
+            foreach ($validated['tasks'] as $taskData) {
+                Task::create([
+                    'idProject' => $validated['idProject'],
+                    'NameTask' => $taskData['task_name'],
+                    'Status' => 'Pending',
+                    'Weight' => $taskData['weight'],
+                    'Deadline' => $taskData['deadline'],
+                    'Description' => $taskData['description'],
                 ]);
             }
+        });
 
-            DB::transaction(function () use ($validated) {
-                foreach ($validated['tasks'] as $taskData) {
-                    Task::create([
-                        'idProject' => $validated['idProject'],
-                        'NameTask' => $taskData['task_name'],
-                        'Status' => 'Pending',
-                        'Weight' => $taskData['weight'],
-                        'Deadline' => $taskData['deadline']
-                    ]);
-                }
-            });
-            return redirect()->route('TLmyProject')->with('success', 'Tasks created successfully.');
-        } catch (\Throwable $e) {
-            return redirect()->back()->withInput()->with('error', 'Something Error: ' . $e->getMessage());
-        }
+        return redirect()->route('TLmyProject')->with('success', 'Tasks created successfully.');
+
+    } catch (\Throwable $e) {
+
+        return back()->withInput()->with('error', $e->getMessage());
     }
+}
 
     public function assign_store(Request $request){
         try {
@@ -253,6 +274,75 @@ class TLcontroller
         }
     
 
+    public function approvedTask($id){
+        $user = Auth::user();
+        $memberIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
+        $submission = TaskSubmittion::whereKey($id)->whereIn('user_id', $memberIds)->firstOrFail();
+        $submission->update(['status' => 'Approved',]);
+        $this->updateStatusIfAllSubmissionsApproved($submission->task_id);
+
+        return back()->with('success', 'Task submission approved successfully.');
+    }
+
+    public function rejectTask(Request $request, $id){
+    $request->validate(
+        ['reject_reason' => 'required|string|max:500',], [
+        'reject_reason.required' => 'Please provide a reason for rejection.',
+        'reject_reason.max' => 'The rejection reason must not exceed 500 characters.',
+    ]);
+
+    $user = Auth::user();
+    $memberIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
+
+    $submission = TaskSubmittion::whereKey($id)->whereIn('user_id', $memberIds)->firstOrFail();
+    $submission->update(['status' => 'Reject','reject_reason' => $request->reject_reason,]);
+
+    return back()->with('success', 'Task submission rejected successfully.');
+}
+
+
+
+
+
+    public function updateStatusIfAllSubmissionsApproved($taskId): bool
+{
+    $task = Task::find($taskId);
+
+    if (!$task) {
+        return false;
+    }
+
+    // หาพนักงานทั้งหมดที่ได้รับมอบหมายงานนี้
+    $assignedEmployeeIds = TaskAssignment::with('member')
+        ->where('idTask', $task->getKey())
+        ->get()
+        ->map(fn($assignment) => $assignment->member?->Employee_idEmployee)
+        ->filter()
+        ->unique()
+        ->values();
+
+    // ถ้าไม่มีพนักงานได้รับมอบหมาย ไม่เปลี่ยนสถานะ
+    if ($assignedEmployeeIds->isEmpty()) {
+        return false;
+    }
+
+    // หาพนักงานที่ได้รับอนุมัติงานแล้ว
+    $approvedEmployeeIds = TaskSubmittion::where('task_id', $task->getKey())
+        ->whereIn('user_id', $assignedEmployeeIds)
+        ->whereRaw('LOWER(TRIM(status)) = ?', ['approved'])
+        ->pluck('user_id')
+        ->unique();
+
+    // ถ้าอนุมัติครบทุกคน ให้เปลี่ยนสถานะ Task เป็น Completed
+    if ($approvedEmployeeIds->count() === $assignedEmployeeIds->count()) {
+        $task->Status = 'Completed';
+        $task->save();
+
+        return true;
+    }
+
+    return false;
+}
 
 
 

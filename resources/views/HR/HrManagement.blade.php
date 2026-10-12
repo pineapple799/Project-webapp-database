@@ -8,17 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
-    <script>
-        function toggleFilter() {
-            const filterBox = document.getElementById('filterBox');
 
-            if (filterBox.style.display === 'none' || filterBox.style.display === '') {
-                filterBox.style.display = 'block';
-            } else {
-                filterBox.style.display = 'none';
-            }
-        }
-    </script>
 
 </head>
 
@@ -156,13 +146,13 @@
 
                                         @csrf
                                         <button type="submit" class="btn-approved">Approved</button>
+                                        
+                                        <button type="button" class="btn-reject"
+                                            onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
+                                            Reject
+                                        </button>
                                     </form>
-
-                                    <button type="button" class="btn-reject"
-                                        onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
-                                        Reject
-                                    </button>
-
+                                    
                                     <dialog id="rejectModal{{ $leq->idLeaveRequest }}"
                                         style="border-radius:8px; border:none; padding:20px; width:320px;">
                                         <form action="{{ route('leave.reject', $leq) }}" method="POST">
@@ -182,10 +172,7 @@
 
                             @elseif($leq->Status === 'Rejected')
                                 <td>
-                                    <form action="">
-                                        @csrf
-                                        <button type="submit">View More</a></button>
-                                    </form>
+                                    {{ $leq->reject_reason }}
                                 </td>
 
                             @else
