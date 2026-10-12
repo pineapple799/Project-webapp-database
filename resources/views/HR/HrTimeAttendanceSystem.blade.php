@@ -18,7 +18,13 @@
 
         <h1>Time Attendance System</h1>
         <p class="subtitle">Daily Time Attendance</p>
-
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         <div class="dashboard">
 
@@ -172,6 +178,13 @@
 
                     </table>
 
+<<<<<<< HEAD
+=======
+                    <a class="history-link" href="{{ route("HrEmployeeLeaveHistory") }}">
+                        View All History →
+                    </a>
+
+>>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
                 </div>
 
             </section>

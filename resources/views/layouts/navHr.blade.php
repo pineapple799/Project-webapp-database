@@ -5,7 +5,7 @@
     <ul>
         <li>
             <a href="{{ route('HrDashboard') }}"
-            class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            class="{{ request()->routeIs('HrDashboard') ? 'active' : '' }}">
                 Dashboard
             </a>
         </li>

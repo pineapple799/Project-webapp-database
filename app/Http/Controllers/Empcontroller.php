@@ -215,11 +215,7 @@ class EMPcontroller
     
     public function employeeLeaveHistory(Request $request)
     {
-        $employee = Auth::user();
-
-        if (!$employee instanceof Employee) {
-            abort(403);
-        }
+        $user = Auth::user();
 
         $query = DB::table('LeaveRequest')
             ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
@@ -236,27 +232,19 @@ class EMPcontroller
                 'LeaveRequest.end_date',
                 'LeaveRequest.Status'
             )
+            // กรองเฉพาะของตัวเอง
+            ->where('LeaveRequest.idEmployee', '=', $user->idEmployee);
 
-            ->where('LeaveRequest.idEmployee', $employee->idEmployee);
-
-        if ($request->filled('Status')) {
-            $query->where('LeaveRequest.Status', $request->Status);
+        if ($request->filled('status')) {
+            $query->where('LeaveRequest.Status', '=', $request->status);
         }
 
         if ($request->filled('start_date')) {
-            $query->whereDate(
-                'LeaveRequest.start_date',
-                '>=',
-                $request->start_date
-            );
+            $query->whereDate('LeaveRequest.start_date', '>=', $request->start_date);
         }
 
         if ($request->filled('end_date')) {
-            $query->whereDate(
-                'LeaveRequest.start_date',
-                '<=',
-                $request->end_date
-            );
+            $query->whereDate('LeaveRequest.start_date', '<=', $request->end_date);
         }
 
         $attendances = $query
@@ -264,13 +252,8 @@ class EMPcontroller
             ->paginate(10)
             ->withQueryString();
 
-        return view(
-            'Emp.EmployeeEmployeeLeaveHistory',
-            compact('attendances')
-        );
+        return view('Emp.EmployeeEmployeeLeaveHistory', compact('attendances'));
     }
-
-
     public function tasks(Request $request)
     {
         $allTasks = TaskAssignment::with('task')
@@ -331,6 +314,7 @@ class EMPcontroller
             'approvedCount'
         ));
     }
+
     public function leave()
     {
         $user = Auth::user();
@@ -464,6 +448,6 @@ class EMPcontroller
         return redirect()->route('EmpTask')
             ->with('success', 'Task Submitted Successfully.');
     }
-    
+
 }
 

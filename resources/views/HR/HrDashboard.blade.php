@@ -20,8 +20,18 @@
             <h1>HR Dashboard</h1>
             <p>Overview and detailed employee attendence history.</p>
         </header>
+<<<<<<< HEAD
 
 
+=======
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
+>>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
         <section class="stats-container">
 
             {{-- Total Employees --}}

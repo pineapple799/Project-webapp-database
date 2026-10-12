@@ -34,9 +34,19 @@ class HRcontroller
             return view('HR.HrDashboard');
         }
 
-    public function editdashboard(){
-            $emps = Employee::leftJoin('Employee as manager','Employee.manager_id','=','manager.idEmployee')
-            ->select('Employee.*','manager.Employee_Fname as manager_Fname','manager.Employee_Lname as manager_Lname')->get();
+    public function editdashboard(Request $request){
+            $query = Employee::leftJoin('Employee as manager', 'Employee.manager_id', '=', 'manager.idEmployee')
+                ->select('Employee.*','manager.Employee_Fname as manager_Fname','manager.Employee_Lname as manager_Lname');
+
+            if ($request->filled('idRole')) {
+                $query->where('Employee.idRole', $request->idRole);
+            }
+
+            if ($request->filled('Primary_Department_id')) {
+                $query->where('Employee.Primary_Department_id', $request->Primary_Department_id);
+            }
+
+            $emps = $query->get();
 
             return view('HR.HrEditDashboard', compact('emps'));
         }
@@ -50,21 +60,23 @@ class HRcontroller
         }
 
     public function management(Request $request){
-            $query = LeaveRequest::with('employee');
-            if ($request->filled('Status')) {
-                $query->where('Status', $request->Status);
-            }
-            if ($request->filled('type_Leave_idtype_Leave')) {
-                $query->where('type_Leave_idtype_Leave', $request->type_Leave_idtype_Leave);
-            }
-            $leaveRequests = $query->orderBy('start_date', 'desc')->get();
-            $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
-            $LEQ_count = LeaveRequest::whereNotIn('Status', ['Approved', 'Rejected'])->count();
-            $LEQ_approved = LeaveRequest::where('Status', 'Approved')->count();
-            $LEQ_reject = LeaveRequest::where('Status', 'Rejected')->count();
-            return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
+        $query = LeaveRequest::with(['employee', 'typeLeave']);
+        if ($request->filled('Status')) {
+            $query->where('Status', $request->Status);
         }
 
+        if ($request->filled('type_Leave_idtype_Leave')) {
+            $query->where('type_Leave_idtype_Leave', $request->type_Leave_idtype_Leave);
+        }
+
+        $leaveRequests = $query->orderBy('start_date', 'desc')->get();
+        $leaveType = Typeleave::orderBy('idtype_Leave', 'ASC')->get();
+        $LEQ_count    = LeaveRequest::whereNotIn('Status', ['Approved', 'Rejected'])->count();
+        $LEQ_approved = LeaveRequest::where('Status', 'Approved')->count();
+        $LEQ_reject   = LeaveRequest::where('Status', 'Rejected')->count();
+
+        return view('HR.HrManagement', compact('leaveRequests','leaveType','LEQ_count','LEQ_approved','LEQ_reject'));
+}
     public function approved(LeaveRequest $leaveRequest){
             $user = Auth::user();
             $leaveRequest->update([
@@ -323,56 +335,48 @@ class HRcontroller
             return strtoupper(substr($parts[0], 0, 1).substr($parts[1] ?? '', 0, 1));
         }
 
-    public function employeeLeaveHistory(Request $request) {
-            $query = DB::table('LeaveRequest')
-                ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
-                ->join('Role', 'Employee.idRole', '=', 'Role.idRole')
-                ->join('type_Leave', 'LeaveRequest.type_Leave_idtype_Leave', '=', 'type_Leave.idtype_Leave')
-                ->join('Department', 'Employee.Primary_Department_id', '=', 'Department.idDepartment')
-                ->select(
-                    'Employee.idEmployee',
-                    'Employee.Employee_Fname',
-                    'Employee.Employee_Lname',
-                    'Employee.idRole',
-                    'Role.Role_name' ,
-                    'type_Leave.Type_Leave_Name',
-                    'LeaveRequest.start_date',
-                    'LeaveRequest.end_date',
-                    'LeaveRequest.Status',      
-                    );
-                if($request->filled('department')) {
-                    $query->where(
-                        'Employee.Primary_Department_id', 
-                        '=',
-                        $request->department
-                    );
-                }
-                if($request->filled('Status')) {
-                    $query->where(
-                        'LeaveRequest.Status',
-                        '=',
-                        $request->Status
-                    );
-                }
-                if($request->filled('start_date')) {
-                    $query->whereDate('LeaveRequest.start_date',
-                        '>=',
-                        $request->start_date
-                    );
-                }
-                if($request->filled('end_date')) {
-                    $query->whereDate('LeaveRequest.start_date',
-                        '<=',
-                        $request->end_date
-                    );
-                }
-            $attendances = $query
-                ->orderBy('LeaveRequest.start_date', 'desc')
-                ->paginate(10)
-                ->withQueryString();
-            return view('HR.HrEmployeeLeaveHistory', compact('attendances'));
-        }
+public function employeeLeaveHistory(Request $request)
+{
+    $query = DB::table('LeaveRequest')
+        ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
+        ->join('Role', 'Employee.idRole', '=', 'Role.idRole')
+        ->join('type_Leave', 'LeaveRequest.type_Leave_idtype_Leave', '=', 'type_Leave.idtype_Leave')
+        ->select(
+            'Employee.idEmployee',
+            'Employee.Employee_Fname',
+            'Employee.Employee_Lname',
+            'Employee.idRole',
+            'Role.Role_name',
+            'type_Leave.Type_Leave_Name',
+            'LeaveRequest.start_date',
+            'LeaveRequest.end_date',
+            'LeaveRequest.Status'
+        );
+        // ไม่มี where idEmployee เพราะ HR ต้องเห็นทุกคน
 
+    if ($request->filled('department')) {
+        $query->where('Employee.Primary_Department_id', $request->department);
+    }
+
+    if ($request->filled('Status')) {   // S ใหญ่ ตรงกับ name="Status" ใน view
+        $query->where('LeaveRequest.Status', $request->Status);
+    }
+
+    if ($request->filled('start_date')) {
+        $query->whereDate('LeaveRequest.start_date', '>=', $request->start_date);
+    }
+
+    if ($request->filled('end_date')) {
+        $query->whereDate('LeaveRequest.start_date', '<=', $request->end_date);
+    }
+
+    $attendances = $query
+        ->orderBy('LeaveRequest.start_date', 'desc')
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('HR.HrEmployeeLeaveHistory', compact('attendances'));
+}
     public function profileOverviewEmployee($id)
         {
             $employee = Employee::with(['department', 'role'])->findOrFail($id);

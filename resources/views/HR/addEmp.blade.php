@@ -16,6 +16,13 @@
             <h1>Add Employee</h1>
             <p>Fill in the information below to register a new employee in the system.</p>
         </header>
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         <div class="form">
         <form method="POST" action="{{ route('employees.store') }}">

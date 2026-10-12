@@ -15,9 +15,19 @@
         <div class="header-section">
             <h1 style="color: #153594;">Profile Overview</h1>
         <p>Manage your organizational information and personal details.</p>
+<<<<<<< HEAD
 
         </div>
 
+=======
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
+>>>>>>> 61c4b9d5c5aed513983a63e5df74cd190ae7bbd9
         {{-- Profile Header --}}
         <div class="card-box profile-header">
             <div class="profile-header-left">
