@@ -172,10 +172,6 @@
 
                     </table>
 
-                    <a class="history-link" href="#">
-                        View All History →
-                    </a>
-
                 </div>
 
             </section>

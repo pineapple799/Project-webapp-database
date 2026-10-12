@@ -370,7 +370,7 @@ class HRcontroller
                 ->orderBy('LeaveRequest.start_date', 'desc')
                 ->paginate(10)
                 ->withQueryString();
-            return view('HrEmployeeLeaveHistory', compact('attendances'));
+            return view('HR.HrEmployeeLeaveHistory', compact('attendances'));
         }
 
     public function profileOverviewEmployee($id)

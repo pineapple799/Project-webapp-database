@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leave Management System</title>
     <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/EmployeeTimeAttendanceSystem.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -118,6 +119,9 @@
                         @endforelse
                     </tbody>
                 </table>
+                <a class="history-link" href="{{ route('EmployeeEmployeeLeaveHistory') }}">
+                        View All History →
+                </a>
             </div>
 
         </div>

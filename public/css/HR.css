@@ -89,41 +89,82 @@ a {
 }
 
 
-/* =========================================================
-   STATISTICS
-========================================================= */
-
+/* STATISTICS */
 .stats-container {
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 20px;
-
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
     width: 100%;
-
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
-
-/* =========================================================
-   STAT CARD
-========================================================= */
-
-.stat-card {
-    min-height: 130px;
+/* STAT BOX */
+.stats-container .stat-card {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 110px;
 
     display: flex;
     align-items: center;
+    gap: 12px;
 
-    gap: 16px;
+    padding: 20px;
 
-    padding: 24px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
 
-    background: #ffffff;
+/* STAT TEXT */
+.stats-container .stat-info {
+    min-width: 0;
+}
 
-    border: 1.5px solid #cbd5e1;
-    border-radius: 16px;
+.stats-container .stat-title {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #64748b;
+}
+
+.stats-container .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #153594;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .stats-container {
+        gap: 10px;
+    }
+
+    .stats-container .stat-card {
+        padding: 14px 10px;
+    }
+
+    .stats-container .stat-title {
+        font-size: 11px;
+    }
+
+    .stats-container .stat-value {
+        font-size: 23px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stats-container .stat-card {
+        min-height: 95px;
+        padding: 14px;
+    }
 }
 
 
@@ -1064,3 +1105,50 @@ dialog textarea {
     color: #6b7080;
 }
 
+.history-link {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    text-align: center;
+    text-decoration: none;
+    padding-bottom: 20px;
+}
+```css
+/* Statistics icons */
+.stats-container .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-bg {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.bg-blue {
+    background-color: #e8efff;
+    color: #3156c8;
+}
+
+.bg-light-blue {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.bg-red {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.bg-orange {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+```

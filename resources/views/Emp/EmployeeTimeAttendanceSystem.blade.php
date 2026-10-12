@@ -7,6 +7,7 @@
 
     <title>Time Attendance System</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/EmployeeTimeAttendanceSystem.css') }}">
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
 </head>
@@ -179,9 +180,6 @@
 
                     </table>
 
-                    <a class="history-link" href="{{ route('EmployeeEmployeeLeaveHistory') }}">
-                        View All History →
-                    </a>
 
                 </div>
 

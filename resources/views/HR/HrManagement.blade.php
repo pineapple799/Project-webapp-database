@@ -8,8 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
 
-
-
 </head>
 
 <body>
@@ -19,7 +17,7 @@
     <main class="main-content">
 
         <header class="header-section">
-            <h1>HR Management</h1>
+            <h1>Leave Management</h1>
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
 
@@ -177,13 +175,15 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-muted">ไม่มีข้อมูล</td>
+                            <td colspan="5" class="text-muted">No Data</td>
                         </tr>
                     @endforelse
                 </tbody>
 
             </table>
-
+        <a class="history-link" href="{{ route('HrEmployeeLeaveHistory') }}">
+            View All History →
+        </a>
         </div>
 
     </main>

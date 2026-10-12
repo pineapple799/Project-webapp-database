@@ -101,7 +101,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center;">ไม่มีข้อมูล</td>
+                                <td colspan="5" style="text-align: center;">No data</td>
                             </tr>
                         @endforelse
                     </tbody>
