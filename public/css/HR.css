@@ -673,7 +673,8 @@ a {
     width: 100%;
     max-width: 900px;
 
-    padding: 32px;
+    margin-top: 25px;
+    padding: 25px;
 
     background-color: #ffffff;
 

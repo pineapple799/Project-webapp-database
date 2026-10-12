@@ -11,8 +11,12 @@
 <body>
     @include('HR.nav')
     <main class="main-content">
-        <h1>Profile Overview</h1>
+        
+        <div class="header-section">
+            <h1 style="color: #153594;">Profile Overview</h1>
         <p>Manage your organizational information and personal details.</p>
+
+        </div>
 
         {{-- Profile Header --}}
         <div class="card-box profile-header">

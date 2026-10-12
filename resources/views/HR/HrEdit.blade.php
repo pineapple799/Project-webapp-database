@@ -6,17 +6,16 @@
     <title>Edit Employee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     @include('HR.nav')
 
     <div class="main-content">
-        <div class="header">
-            <h1>Edit Employee</h1>
+        <header class="header-section">
+            <h1 style="color: #153594;">Edit Employee</h1>
             <p>Update employee information and submit important changes for approval.</p>
-        </div>
-
-        <hr>
+        </header>
 
         <div class="form">
             <form action="{{ route('HrUpdate', ['Employee' => $emp->idEmployee]) }}" method="post">

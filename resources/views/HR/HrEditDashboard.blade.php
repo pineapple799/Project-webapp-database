@@ -40,7 +40,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">All Employee</span>
-                    <h2 class="stat-value">{{$emps->count()}}lists</h2>
+                    <h2 class="stat-value">{{$emps->count()}}</h2>
                 </div>
             </div>
 
@@ -52,10 +52,6 @@
             <div class="table-header">
                 <h2>Request</h2>
 
-                <button class="filter-btn" type="button" onclick="toggleFilter()">
-                    <i class="fa-solid fa-filter"></i>
-                    <span>Filter</span>
-                </button>
             </div>
         </div>
         <div class="table-card">

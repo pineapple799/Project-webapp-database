@@ -212,13 +212,19 @@ class EMPcontroller
         return $hours . 'h ' . $mins . 'm';
     }
 
+    
     public function employeeLeaveHistory(Request $request)
     {
+        $employee = Auth::user();
+
+        if (!$employee instanceof Employee) {
+            abort(403);
+        }
+
         $query = DB::table('LeaveRequest')
             ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
             ->join('Role', 'Employee.idRole', '=', 'Role.idRole')
             ->join('type_Leave', 'LeaveRequest.type_Leave_idtype_Leave', '=', 'type_Leave.idtype_Leave')
-            ->join('Department', 'Employee.Primary_Department_id', '=', 'Department.idDepartment')
             ->select(
                 'Employee.idEmployee',
                 'Employee.Employee_Fname',
@@ -228,22 +234,15 @@ class EMPcontroller
                 'type_Leave.Type_Leave_Name',
                 'LeaveRequest.start_date',
                 'LeaveRequest.end_date',
-                'LeaveRequest.Status',
-            );
-        if ($request->filled('department')) {
-            $query->where(
-                'Employee.Primary_Department_id',
-                '=',
-                $request->department
-            );
-        }
+                'LeaveRequest.Status'
+            )
+
+            ->where('LeaveRequest.idEmployee', $employee->idEmployee);
+
         if ($request->filled('Status')) {
-            $query->where(
-                'LeaveRequest.Status',
-                '=',
-                $request->Status
-            );
+            $query->where('LeaveRequest.Status', $request->Status);
         }
+
         if ($request->filled('start_date')) {
             $query->whereDate(
                 'LeaveRequest.start_date',
@@ -251,6 +250,7 @@ class EMPcontroller
                 $request->start_date
             );
         }
+
         if ($request->filled('end_date')) {
             $query->whereDate(
                 'LeaveRequest.start_date',
@@ -258,12 +258,18 @@ class EMPcontroller
                 $request->end_date
             );
         }
+
         $attendances = $query
             ->orderBy('LeaveRequest.start_date', 'desc')
             ->paginate(10)
             ->withQueryString();
-        return view('Emp.EmployeeEmployeeLeaveHistory', compact('attendances'));
+
+        return view(
+            'Emp.EmployeeEmployeeLeaveHistory',
+            compact('attendances')
+        );
     }
+
 
     public function tasks(Request $request)
     {

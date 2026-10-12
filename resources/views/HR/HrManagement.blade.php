@@ -39,7 +39,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Request</span>
-                    <h2 class="stat-value">{{$LEQ_count}}lists</h2>
+                    <h2 class="stat-value">{{$LEQ_count}}</h2>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Approval</span>
-                    <h2 class="stat-value">{{$LEQ_approved}}lists</h2>
+                    <h2 class="stat-value">{{$LEQ_approved}}</h2>
                 </div>
             </div>
 
@@ -59,7 +59,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Reject</span>
-                    <h2 class="stat-value">{{$LEQ_reject}} list</h2>
+                    <h2 class="stat-value">{{$LEQ_reject}}</h2>
                 </div>
             </div>
 
@@ -70,11 +70,6 @@
 
             <div class="table-header">
                 <h2>Request</h2>
-
-                <button class="filter-btn" type="button" onclick="toggleFilter()">
-                    <i class="fa-solid fa-filter"></i>
-                    <span>Filter</span>
-                </button>
             </div>
 
             <div class="filter-box" id="filterBox">
