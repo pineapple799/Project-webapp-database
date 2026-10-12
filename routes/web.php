@@ -11,6 +11,11 @@ use App\Http\Controllers\MDTeamController;
 use App\Http\Controllers\MDProjectController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HrEmployeeLeaveHistoryController;
+use App\Http\Controllers\EmployeeEmployeeLeaveHistoryController;
+use App\Http\Controllers\EmployeeAttendanceController;
+use App\Http\Controllers\TaskEmployeeController;
+use App\Http\Controllers\Empcontroller;
 
 Route::get('/', function () {
     if (!Auth::check()) {
