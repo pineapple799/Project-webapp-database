@@ -13,7 +13,13 @@
     <main class="main-content">
         <h1>Profile Overview</h1>
         <p>Manage your organizational information and personal details.</p>
-
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
         {{-- Profile Header --}}
         <div class="card-box profile-header">
             <div class="profile-header-left">

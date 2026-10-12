@@ -139,7 +139,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · Employee</span>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
             </div>
         </div>
 

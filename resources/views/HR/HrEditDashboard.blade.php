@@ -30,6 +30,13 @@
             <h1>Edit Dashboard</h1>
             <p>Update the information below to edit the employee's details.</p>
         </header>
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         {{-- Statistics --}}
         <section class="stats-container">
@@ -52,10 +59,24 @@
             <div class="table-header">
                 <h2>Request</h2>
 
-                <button class="filter-btn" type="button" onclick="toggleFilter()">
-                    <i class="fa-solid fa-filter"></i>
-                    <span>Filter</span>
-                </button>
+                <form method="GET" class="filter-card">
+                    <select class="filter-select" name="idRole" onchange="this.form.submit()">
+                        <option value="">All Roles</option>
+                        <option value="R001" @selected(request('idRole') == 'R001')>HR</option>
+                        <option value="R002" @selected(request('idRole') == 'R002')>TL</option>
+                        <option value="R003" @selected(request('idRole') == 'R003')>MD</option>
+                        <option value="R004" @selected(request('idRole') == 'R004')>EMP</option>
+                    </select>
+
+                    <select class="filter-select" name="Primary_Department_id" onchange="this.form.submit()">
+                        <option value="">All Departments</option>
+                        <option value="D001" @selected(request('Primary_Department_id') == 'D001')>Human Resources</option>
+                        <option value="D002" @selected(request('Primary_Department_id') == 'D002')>IT</option>
+                        <option value="D003" @selected(request('Primary_Department_id') == 'D003')>Marketing</option>
+                        <option value="D004" @selected(request('Primary_Department_id') == 'D004')>Finance</option>
+                        <option value="D005" @selected(request('Primary_Department_id') == 'D005')>Operations</option>
+                    </select>
+                </form>
             </div>
         </div>
         <div class="table-card">
@@ -91,13 +112,13 @@
                             @endif
 
 
-                            @if ($emp->Primary_Department_id == "DM0001")
+                            @if ($emp->Primary_Department_id == "D001")
                                 <td class="text-muted">Human Resources</td>
-                            @elseif($emp->Primary_Department_id == "DM0002")
+                            @elseif($emp->Primary_Department_id == "D002")
                                 <td class="text-muted">IT</td>
-                            @elseif($emp->Primary_Department_id == "DM0003")
+                            @elseif($emp->Primary_Department_id == "D003")
                                 <td class="text-muted">Marketing</td>
-                            @elseif($emp->Primary_Department_id == "DM0004")
+                            @elseif($emp->Primary_Department_id == "D004")
                                 <td class="text-muted">Finance</td>
                             @else
                                 <td class="text-muted">Operations</td>
