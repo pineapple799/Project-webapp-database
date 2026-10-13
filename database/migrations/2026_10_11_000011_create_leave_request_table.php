@@ -17,14 +17,14 @@ return new class extends Migration
             $table->char('idEmployee', 6);
             $table->char('type_Leave_idtype_Leave', 3);
             $table->char('hr_received_by', 6)->nullable();    // ผู้พิจารณา (HR / MD)
-            $table->dateTime('hr_received_at')->nullable();
+            $table->date('hr_received_at')->nullable();
             $table->text('reject_reason')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('idEmployee')->references('idEmployee')->on('Employee')
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreign('type_Leave_idtype_Leave')->references('idtype_Leave')->on('type_Leave')
+            $table->foreign('type_Leave_idtype_Leave')->references('idtype_Leave')->on('Type_Leave')
                 ->restrictOnDelete()->cascadeOnUpdate();
             $table->foreign('hr_received_by')->references('idEmployee')->on('Employee')
                 ->nullOnDelete()->cascadeOnUpdate();

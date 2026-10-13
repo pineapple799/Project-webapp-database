@@ -21,7 +21,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
             </div>
         </div>
         <form method="GET" action="{{ route('EmployeeEmployeeLeaveHistory') }}">

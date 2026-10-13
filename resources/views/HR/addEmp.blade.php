@@ -20,7 +20,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
 
@@ -54,7 +54,6 @@
                 <div>
                     <input type="radio" name="gender" value="Male" {{ old('gender') == 'Male' ? 'checked' : '' }}>Male
                     <input type="radio" name="gender" value="Female" {{ old('gender') == 'Female' ? 'checked' : '' }}>Female
-                    <input type="radio" name="gender" value="Other" {{ old('gender') == 'Other' ? 'checked' : '' }}>Other
                 </div>
             </div>
             <div class="">
@@ -96,20 +95,6 @@
             </div>
 
             <div class="">
-                <label>Team</label>
-                <select name="idTeam">
-                    <option value="">--- Select Team---</option>
-
-                    @foreach ($teams as $team)
-                        <option value="{{ $team->idTeam }}"
-                            {{ old('idTeam') == $team->idTeam ? 'selected' : '' }}>
-                            {{ $team->TeamName }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="">
                 <label>Manager</label>
                 <select name="manager_id">
                     <option value="">--- Select Manager ---</option>
@@ -127,6 +112,10 @@
             <div class="">
                 <label>Password</label>
                 <input type="password" name="password">
+            </div>
+            <div class="">
+                <label>Confirm Password</label>
+                <input type="password" name="password_confirmation">
             </div>
             <div>
                 <input type="submit" value="Add Employee">

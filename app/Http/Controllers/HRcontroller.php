@@ -22,7 +22,7 @@ class HRcontroller
 {
 
     public function addEmp(){
-            $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003' , 'R004'])->get();
+            $managers = Employee::where('idRole', 'R002')->get();
             $roles = Role::all() ;
             $departments = Department::all();
             $teams = Team::all();
@@ -147,13 +147,12 @@ class HRcontroller
                     'employee_Lname' => 'required|string|max:45',
                     'phone' => 'required|string|max:15',
                     'email' => 'required|email|unique:Employee,email',
-                    'password' => 'required|min:4',
+                    'password' => 'required|min:8|confirmed',
                     'gender' => 'required|string',
                     'address' => 'required|string',
                     'manager_id' => 'required|string',
                     'Primary_Department_id' => 'required|string',
                     'idRole' => 'required|string',
-                    'idTeam' => 'required|string',
                 ]);
 
                 DB::beginTransaction();
@@ -174,14 +173,6 @@ class HRcontroller
                 $employee->address = $validated['address'];
                 $employee->idRole = $validated['idRole'];
                 $employee->save();
-
-                Member::create([
-                    'idMember' => 'MB' . str_pad($number, 4, '0', STR_PAD_LEFT),
-                    'Employee_idEmployee' => $employee->idEmployee,
-                    'Team_idTeam' => $validated['idTeam'],
-                    'Joined_at' => now()->toDateString(),
-                    'Is_primary' => 1,
-                ]);
 
                 DB::commit();
                 return redirect()

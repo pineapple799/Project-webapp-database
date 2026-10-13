@@ -21,11 +21,12 @@
             <h1>Leave Management</h1>
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
+        
         @php $user = Auth::user(); @endphp
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
         @if (session('success'))
@@ -72,11 +73,9 @@
         {{-- Table --}}
         <div class="table-card">
 
-            <div class="table-header">
-                <h2>Request</h2>
-            </div>
                 {{-- Filter --}}
                 <form method="GET" action="{{ route('HrManagement') }}" class="filter-card">
+                    <h2>Request</h2>
                     <select class="filter-select" name="Status" onchange="this.form.submit()">
                         <option value="">All Status</option>
                         <option value="Pending"  @selected(request('Status') == 'Pending')>Pending</option>

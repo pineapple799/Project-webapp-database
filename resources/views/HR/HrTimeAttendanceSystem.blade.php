@@ -22,7 +22,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
 
@@ -157,13 +157,13 @@
                                     )
 
                                         <span class="status late">
-                                            ● Late
+                                            Late
                                         </span>
 
                                     @else
 
                                         <span class="status ontime">
-                                            ● On Time
+                                            On Time
                                         </span>
 
                                     @endif
@@ -177,10 +177,6 @@
                         </tbody>
 
                     </table>
-
-                    <a class="history-link" href="{{ route("HrEmployeeLeaveHistory") }}">
-                        View All History →
-                    </a>
 
                 </div>
 

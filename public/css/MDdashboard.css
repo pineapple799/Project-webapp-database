@@ -9,7 +9,7 @@
     body {
         margin: 0;
         font-family: Arial, sans-serif;
-        background: #F3F2FF;
+        background-color: #f8f8ff;
         color: #26364a;
     }
 
@@ -947,10 +947,6 @@
     background-color: #fff1f1;
     color: #d05252;
 }
-```css
-/* =========================
-   My Leave Page
-========================= */
 
 .leave-page {
     background: #f3f2ff;
@@ -1351,30 +1347,3 @@
         min-height: auto;
     }
 }
-<div class="form-group full">
-    <label for="attachment">
-        Supporting Document (Optional)
-    </label>
-
-    <div class="file-upload">
-        <label for="attachment" class="upload-button">
-            Choose File
-        </label>
-
-        <input
-            id="attachment"
-            type="file"
-            name="attachment"
-            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-        >
-
-        <small>
-            Accepted formats: PDF, JPG, PNG, DOC, DOCX.
-            Maximum 5 MB.
-        </small>
-    </div>
-
-    @error('attachment')
-        <span class="error">{{ $message }}</span>
-    @enderror
-</div>

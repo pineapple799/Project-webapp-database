@@ -11,9 +11,15 @@
 <body>
     @include('HR.nav')
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+    @if (session("success"))    
+            <div class="flash-success">
+                {{session("success")}}
+            </div>
+        @elseif (session("error"))
+            <div class="flash-error">
+                {{session("error")}}
+            </div>
+        @endif
 
     <main class="main-content">
         <header class="header-section">
@@ -24,7 +30,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
         <section class="stats-container">

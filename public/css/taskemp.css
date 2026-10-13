@@ -3,7 +3,9 @@
    Reuses from emp.css: .dashboard-header, .dashboard-card,
    .card-header, .card-icon, .balance-number
    ========================================================= */
-
+body {
+    background-color: #f8f8ff ;
+}
 .dashboard-header p {
     max-width: 560px;
     line-height: 1.5;

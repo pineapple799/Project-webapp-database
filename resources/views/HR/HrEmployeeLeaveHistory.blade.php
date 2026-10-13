@@ -20,7 +20,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
         <form method="GET" action="{{ route('HrEmployeeLeaveHistory') }}">
@@ -126,7 +126,6 @@
                             <th>Leave Type</th>
                             <th>Date</th>
                             <th>Status</th>
-                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -145,7 +144,7 @@
                                     {{ $row->Status }}
                                 </span>
                             </td>
-                            <td><a href="#" class="action-link">Details ></a></td>
+                            
                         </tr>
                         @endforeach
                     </tbody>

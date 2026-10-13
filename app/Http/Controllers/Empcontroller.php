@@ -212,7 +212,7 @@ class EMPcontroller
         return $hours . 'h ' . $mins . 'm';
     }
 
-    
+
     public function employeeLeaveHistory(Request $request)
     {
         $user = Auth::user();
@@ -365,33 +365,24 @@ class EMPcontroller
 
 
     public function taskShow($id)
-    {
-        $user = Auth::user();
-        $assignment = TaskAssignment::with('task.project')
-            ->where('idTask', $id)
-            ->whereHas('member', function ($query) {
-                $query->where(
-                    'Employee_idEmployee',
-                    Auth::id()
-                );
-            })
-            ->firstOrFail();
+{
+    $user = Auth::user();
 
+    $assignment = TaskAssignment::with('task.project')
+        ->where('idTask', $id)
+        ->whereHas('member', function ($query) {
+            $query->where('Employee_idEmployee', Auth::id());
+        })
+        ->firstOrFail();
 
-        $task = $assignment->task;
+    $task = $assignment->task;
 
-        $submission = TaskSubmittion::where(
-            'task_id',
-            $task->getKey()
-        )
-            ->where('user_id', Auth::id())
-            ->first();
+    $submission = TaskSubmittion::where('task_id', $task->getKey())
+        ->where('idEmployee', Auth::id())
+        ->first();
 
-        return view(
-            'Emp.emp_task_detail',
-            compact('task', 'assignment', 'submission', 'user')
-        );
-    }
+    return view('Emp.task_show', compact('user', 'task', 'submission'));
+}
 
     public function submitTask(Request $request, $id)
     {
@@ -403,7 +394,7 @@ class EMPcontroller
             'submission.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
             'file.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
             'file.file' => 'The selected file is invalid.',
-            'file.max' => 'The file size must not exceed 20 MB.',
+            'file.max' => 'The file size must not exceed 10 MB.',
             'file_url.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
             'file_url.url' => 'Please enter a valid URL.',
             'file_url.max' => 'The URL must not exceed 2048 characters.',
@@ -419,10 +410,10 @@ class EMPcontroller
         $task = $assignment->task;
 
         $existing = TaskSubmittion::where('task_id', $task->getKey())
-            ->where('user_id', Auth::id())
+            ->where('idEmployee', Auth::id())
             ->first();
 
-        $filePath = $existing?->file;
+        $filePath = $existing?->file_path;
 
         if ($request->hasFile('file')) {
             if ($filePath) {
@@ -434,20 +425,37 @@ class EMPcontroller
         TaskSubmittion::updateOrCreate(
             [
                 'task_id' => $task->getKey(),
-                'user_id' => Auth::id(),
+                'idEmployee' => Auth::id(),
             ],
             [
-                'submission' => $validated['submission'] ?? null,
-                'file' => $filePath,
-                'file_url' => $validated['file_url'] ?? null,
+                'Description' => $validated['submission'] ?? null,
+                'file_path' => $filePath,
+                'URL' => $validated['file_url'] ?? null,
                 'status' => 'Submitted',
-                'submitted_at' => now(),
+                'submitted_at' => now()->toDateString(),
             ]
         );
+
+        // เปลี่ยนสถานะของ Task ด้วย
+        Task::where('idTask', $task->getKey())->update(['Status' => 'Submitted']);
 
         return redirect()->route('EmpTask')
             ->with('success', 'Task Submitted Successfully.');
     }
 
+
+    public function deleteSubmission($id)
+    {
+        $submission = TaskSubmittion::where('task_id', $id)
+            ->where('idEmployee', Auth::id())
+            ->firstOrFail();
+
+        $submission->delete();
+
+        Task::where('idTask', $id)->update(['Status' => 'In Progress']);
+
+        return redirect()->route('EmpTask')
+            ->with('success', 'Submission deleted successfully.');
+    }
 }
 

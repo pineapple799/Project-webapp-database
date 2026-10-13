@@ -197,7 +197,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · {{ $user->role->Role_name }}</span>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
             </div>
         </div>
 
@@ -207,6 +207,12 @@
                 @method('PUT')
 
                 <h2>Personal Information</h2>
+
+                <div>
+                    <label for="employee_Fname">Employee ID</label>
+                    <input id="EmployeeId" type="text" name="EmployeeId"
+                        value="{{  $emp->idEmployee }}" disabled>
+                </div>
 
                 <div>
                     <label for="employee_Fname">First Name</label>

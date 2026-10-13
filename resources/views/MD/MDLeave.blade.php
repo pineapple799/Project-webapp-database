@@ -476,12 +476,12 @@
                                     id="attachment"
                                     type="file"
                                     name="attachment"
-                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                                    accept=".pdf"
                                 >
 
                                 <small>
-                                    Accepted formats: PDF, JPG, PNG, DOC, DOCX.
-                                    Maximum 5 MB.
+                                    Accepted formats: PDF
+                                    Maximum 20 MB.
                                 </small>
                             </div>
 

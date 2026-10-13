@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,6 +41,9 @@
         }
 
         .edit-dashboard-stats .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
             min-height: 120px;
             padding: 24px;
             background: #ffffff;
@@ -50,7 +52,50 @@
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
 
+        .edit-dashboard-stats .icon-bg {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 14px;
+            font-size: 22px;
+        }
+
+        .edit-dashboard-stats .bg-blue {
+            background: #e8eeff;
+            color: #153594;
+        }
+
+        .edit-dashboard-stats .bg-green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .edit-dashboard-stats .bg-orange {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .edit-dashboard-stats .bg-purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .edit-dashboard-stats .stat-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .edit-dashboard-stats .stat-title {
+            font-size: 14px;
+            color: #64748b;
+        }
+
         .edit-dashboard-stats .stat-value {
+            margin: 0;
             font-size: 28px;
             font-weight: 800;
             color: #153594;
@@ -318,7 +363,6 @@
                 padding: 12px;
             }
         }
-        
     </style>
 </head>
 
@@ -346,7 +390,7 @@
                         {{ $user->Employee_Fname }} {{ $user->Employee_Lname }}
                     </strong>
                     <span>
-                        {{ $user->idEmployee }} · {{ $user->role->Role_name ?? 'No Role' }}
+                        {{ $user->idEmployee }} {{ $user->role->Role_name ?? 'No Role' }}
                     </span>
                 </div>
             </div>
@@ -354,16 +398,47 @@
 
         {{-- Employee Statistics --}}
         <section class="edit-dashboard-stats">
+
             <div class="stat-card">
                 <div class="icon-bg bg-blue">
                     <i class="fa-solid fa-user-group"></i>
                 </div>
-
                 <div class="stat-info">
                     <span class="stat-title">Total Employees</span>
                     <h2 class="stat-value">{{ $emps->count() }}</h2>
                 </div>
             </div>
+
+            <div class="stat-card">
+                <div class="icon-bg bg-green">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-title">Manager Department</span>
+                    <h2 class="stat-value">{{ $emps->where('idRole', 'R003')->count() }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon-bg bg-orange">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-title">Team Leaders</span>
+                    <h2 class="stat-value">{{ $emps->where('idRole', 'R002')->count() }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon-bg bg-purple">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-title">Employees</span>
+                    <h2 class="stat-value">{{ $emps->where('idRole', 'R004')->count() }}</h2>
+                </div>
+            </div>
+
         </section>
 
         {{-- Employee Table Section --}}
@@ -378,7 +453,7 @@
                 <div class="employee-header-actions">
 
                     {{-- Role and Department Filters --}}
-                    <form method="GET" class="filter-card">
+                    <form method="GET" class="">
 
                         <select
                             class="filter-select"
@@ -386,18 +461,10 @@
                             onchange="this.form.submit()"
                         >
                             <option value="">All Roles</option>
-                            <option value="R001" @selected(request('idRole') == 'R001')>
-                                HR
-                            </option>
-                            <option value="R002" @selected(request('idRole') == 'R002')>
-                                TL
-                            </option>
-                            <option value="R003" @selected(request('idRole') == 'R003')>
-                                MD
-                            </option>
-                            <option value="R004" @selected(request('idRole') == 'R004')>
-                                EMP
-                            </option>
+                            <option value="R001" @selected(request('idRole') == 'R001')>HR</option>
+                            <option value="R002" @selected(request('idRole') == 'R002')>TL</option>
+                            <option value="R003" @selected(request('idRole') == 'R003')>MD</option>
+                            <option value="R004" @selected(request('idRole') == 'R004')>EMP</option>
                         </select>
 
                         <select
@@ -406,21 +473,11 @@
                             onchange="this.form.submit()"
                         >
                             <option value="">All Departments</option>
-                            <option value="D001" @selected(request('Primary_Department_id') == 'D001')>
-                                Human Resources
-                            </option>
-                            <option value="D002" @selected(request('Primary_Department_id') == 'D002')>
-                                IT
-                            </option>
-                            <option value="D003" @selected(request('Primary_Department_id') == 'D003')>
-                                Marketing
-                            </option>
-                            <option value="D004" @selected(request('Primary_Department_id') == 'D004')>
-                                Finance
-                            </option>
-                            <option value="D005" @selected(request('Primary_Department_id') == 'D005')>
-                                Operations
-                            </option>
+                            <option value="D001" @selected(request('Primary_Department_id') == 'D001')>Human Resources</option>
+                            <option value="D002" @selected(request('Primary_Department_id') == 'D002')>IT</option>
+                            <option value="D003" @selected(request('Primary_Department_id') == 'D003')>Marketing</option>
+                            <option value="D004" @selected(request('Primary_Department_id') == 'D004')>Finance</option>
+                            <option value="D005" @selected(request('Primary_Department_id') == 'D005')>Operations</option>
                         </select>
 
                     </form>
@@ -459,9 +516,7 @@
                                 </td>
 
                                 {{-- Email --}}
-                                <td>
-                                    {{ $emp->email ?? '-' }}
-                                </td>
+                                <td>{{ $emp->email ?? '-' }}</td>
 
                                 {{-- Role --}}
                                 <td>
