@@ -364,84 +364,125 @@ class EMPcontroller
 
 
 
-    public function taskShow($id)
+public function taskShow($id)
 {
     $user = Auth::user();
 
-    $assignment = TaskAssignment::with('task.project')
+    // ตรวจสอบว่าพนักงานได้รับมอบหมายงานนี้
+    $assignment = TaskAssignment::where('idTask', $id)
+        ->whereHas('member', function ($query) use ($user) {
+            $query->where('Employee_idEmployee', $user->idEmployee);
+        })
+        ->firstOrFail();
+
+    // ดึงข้อมูล Task และ Project จากตาราง Task
+    $task = Task::with('project')
+        ->where('idTask', $assignment->idTask)
+        ->firstOrFail();
+
+    // ดึงข้อมูลการส่งงานของพนักงานคนปัจจุบัน
+    $submission = TaskSubmittion::where('task_id', $task->idTask)
+        ->where('idEmployee', $user->idEmployee)
+        ->first();
+
+    // Status อ่านจากตาราง Task
+    $status = $task->Status;
+
+    return view('Emp.emp_task_detail', compact(
+        'user',
+        'task',
+        'submission',
+        'status'
+    ));
+}
+
+
+public function submitTask(Request $request, $id)
+{
+    $validated = $request->validate([
+        'submission' => 'nullable|string|required_without_all:file,file_url',
+        'file' => 'nullable|file|max:10240|required_without_all:submission,file_url',
+        'file_url' => 'nullable|url|max:2048|required_without_all:submission,file',
+    ], [
+        'submission.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
+        'file.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
+        'file.file' => 'The selected file is invalid.',
+        'file.max' => 'The file size must not exceed 10 MB.',
+        'file_url.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
+        'file_url.url' => 'Please enter a valid URL.',
+        'file_url.max' => 'The URL must not exceed 2048 characters.',
+    ]);
+
+    $user = Auth::user();
+
+    // ตรวจสอบสิทธิ์พนักงานใน TaskAssignment
+    $assignment = TaskAssignment::with('task')
         ->where('idTask', $id)
-        ->whereHas('member', function ($query) {
-            $query->where('Employee_idEmployee', Auth::id());
+        ->whereHas('member', function ($query) use ($user) {
+            $query->where('Employee_idEmployee', $user->idEmployee);
         })
         ->firstOrFail();
 
     $task = $assignment->task;
 
-    $submission = TaskSubmittion::where('task_id', $task->getKey())
-        ->where('idEmployee', Auth::id())
+    // ตรวจสอบว่า Task มีอยู่จริงในตาราง Task
+    $taskId = $task->idTask;
+
+    $taskCheck = Task::where('idTask', $taskId)->firstOrFail();
+
+    // ค้นหาข้อมูลการส่งงานเดิมของพนักงาน
+    $existing = TaskSubmittion::where('task_id', $taskId)
+        ->where('idEmployee', $user->idEmployee)
         ->first();
 
-    return view('Emp.task_show', compact('user', 'task', 'submission'));
-}
+    $filePath = $existing?->file_path;
 
-    public function submitTask(Request $request, $id)
-    {
-        $validated = $request->validate([
-            'submission' => 'nullable|string|required_without_all:file,file_url',
-            'file' => 'nullable|file|max:10240|required_without_all:submission,file_url',
-            'file_url' => 'nullable|url|max:2048|required_without_all:submission,file',
-        ], [
-            'submission.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
-            'file.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
-            'file.file' => 'The selected file is invalid.',
-            'file.max' => 'The file size must not exceed 10 MB.',
-            'file_url.required_without_all' => 'Please provide a submission description, upload a file, or enter a URL.',
-            'file_url.url' => 'Please enter a valid URL.',
-            'file_url.max' => 'The URL must not exceed 2048 characters.',
-        ]);
-
-        $assignment = TaskAssignment::with('task')
-            ->where('idTask', $id)
-            ->whereHas('member', function ($query) {
-                $query->where('Employee_idEmployee', Auth::id());
-            })
-            ->firstOrFail();
-
-        $task = $assignment->task;
-
-        $existing = TaskSubmittion::where('task_id', $task->getKey())
-            ->where('idEmployee', Auth::id())
-            ->first();
-
-        $filePath = $existing?->file_path;
-
-        if ($request->hasFile('file')) {
-            if ($filePath) {
-                Storage::disk('public')->delete($filePath);
-            }
-            $filePath = $request->file('file')->store('task_submissions', 'public');
+    // อัปโหลดไฟล์ใหม่
+    if ($request->hasFile('file')) {
+        if ($filePath) {
+            Storage::disk('public')->delete($filePath);
         }
 
-        TaskSubmittion::updateOrCreate(
-            [
-                'task_id' => $task->getKey(),
-                'idEmployee' => Auth::id(),
-            ],
-            [
-                'Description' => $validated['submission'] ?? null,
-                'file_path' => $filePath,
-                'URL' => $validated['file_url'] ?? null,
-                'status' => 'Submitted',
-                'submitted_at' => now()->toDateString(),
-            ]
-        );
-
-        // เปลี่ยนสถานะของ Task ด้วย
-        Task::where('idTask', $task->getKey())->update(['Status' => 'Submitted']);
-
-        return redirect()->route('EmpTask')
-            ->with('success', 'Task Submitted Successfully.');
+        $filePath = $request->file('file')
+            ->store('task_submissions', 'public');
     }
+
+    // บันทึกข้อมูลการส่งงาน
+    TaskSubmittion::updateOrCreate(
+        [
+            'task_id' => $taskId,
+            'idEmployee' => $user->idEmployee,
+        ],
+        [
+            'Description' => $validated['submission'] ?? null,
+            'file_path' => $filePath,
+            'URL' => $validated['file_url'] ?? null,
+            'status' => 'Submitted',
+            'submitted_at' => now()->toDateString(),
+        ]
+    );
+
+    // เปลี่ยน Status ในตาราง Task โดยตรง
+    Task::where('idTask', $taskId)
+        ->update([
+            'Status' => 'Submitted',
+        ]);
+
+    // ตรวจสอบค่าที่บันทึกจริงจากฐานข้อมูล
+    $statusAfterUpdate = Task::where('idTask', $taskId)
+        ->value('Status');
+
+    if ($statusAfterUpdate !== 'Submitted') {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Unable to update task status. Current status: ' . ($statusAfterUpdate ?? 'NULL'));
+    }
+
+    return redirect()
+        ->route('EmpTask')
+        ->with('success', 'Task Submitted Successfully.');
+}
 
 
     public function deleteSubmission($id)
