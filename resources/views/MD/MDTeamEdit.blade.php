@@ -8,7 +8,6 @@
 </head>
 <body>
     @include('MD.nav')
-
     <main class="main">
         <div class="topbar">
             <div class="crumb">
@@ -18,12 +17,10 @@
                 {{ auth()->user()->Employee_Fname ?? '' }} {{ auth()->user()->Employee_Lname ?? '' }}
             </div>
         </div>
-
         <div class="page-title">
             <h2>Edit Team</h2>
             <p>Update the team name, team leader, or team members.</p>
         </div>
-
         @if (session('success'))
             <div class="alert">{{ session('success') }}</div>
         @endif
@@ -37,11 +34,9 @@
                 </ul>
             </div>
         @endif
-
         <form class="form-box form" method="POST" action="{{ route('MDTeamUpdate', $team->idTeam) }}">
             @csrf
             @method('PUT')
-
             <p class="section-title">{{ $team->idTeam }}</p>
             <div class="form-grid">
                 <div class="form-group full">
@@ -63,7 +58,6 @@
                     @error('Employee_idLeader') <span class="error">{{ $message }}</span> @enderror
                 </div>
             </div>
-
             <p class="section-title" style="margin-top:20px;">Team members</p>
             <div class="check-list">
                 @foreach ($employees as $employee)
@@ -82,7 +76,6 @@
             </div>
         </form>
     </main>
-
     <script>
         const teamNameInput = document.querySelector('[data-team-name]');
         const teamNameAllowed = /^[\p{L}\p{N}\s&]*$/u;
@@ -91,7 +84,6 @@
                 ? ''
                 : 'Use letters, numbers, spaces, and & only.');
         });
-
         const teamLeaderSelect = document.querySelector('[data-team-leader]');
         const updateMemberOptions = () => {
             document.querySelectorAll('[data-team-member]').forEach((checkbox) => {

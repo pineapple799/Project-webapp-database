@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ---- Role (4 records)
+        
         DB::table('Role')->insert([
             ['idRole' => 'R001', 'Role_name' => 'HR', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
             ['idRole' => 'R002', 'Role_name' => 'Team Leader', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             ['idRole' => 'R004', 'Role_name' => 'Employee', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
         ]);
 
-        // ---- Department (5 records)
+        
         DB::table('Department')->insert([
             ['idDepartment' => 'D001', 'DepartmentName' => 'Information Technology', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
             ['idDepartment' => 'D002', 'DepartmentName' => 'Human Resources', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
@@ -27,16 +27,16 @@ class DatabaseSeeder extends Seeder
             ['idDepartment' => 'D005', 'DepartmentName' => 'Operations', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
         ]);
 
-        // ---- type_Leave (5 records)
-        DB::table('type_Leave')->insert([
+        
+        DB::table('Type_Leave')->insert([
             ['idtype_Leave' => 'L01', 'Type_Leave_Name' => 'Annual Leave', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
             ['idtype_Leave' => 'L02', 'Type_Leave_Name' => 'Sick Leave', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
             ['idtype_Leave' => 'L03', 'Type_Leave_Name' => 'Personal Leave', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
-            ['idtype_Leave' => 'L04', 'Type_Leave_Name' => 'Maternity Leave', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
-            ['idtype_Leave' => 'L05', 'Type_Leave_Name' => 'Ordination Leave', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
+            ['idtype_Leave' => 'L04', 'Type_Leave_Name' => 'ลาคลอด', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
+            ['idtype_Leave' => 'L05', 'Type_Leave_Name' => 'ลาบวช', 'created_at' => '2026-01-01 09:00:00', 'updated_at' => '2026-01-01 09:00:00', 'deleted_at' => null],
         ]);
 
-        // ---- Employee (11 records) — Password hashes are preserved from the original database, so the existing passwords can still be used to log in.
+        
         DB::table('Employee')->insert([
             ['idEmployee' => 'EMP002', 'Employee_Fname' => 'Prasert', 'Employee_Lname' => 'Wongsawat', 'phone' => '0891000002', 'email' => 'md@md.com', 'password_hash' => '$2y$12$0SzqM5eqs2f2zo7vzFi.1.7zTcZnzLxRz5L25F7e0cRA.TgtwhTvK', 'idRole' => 'R003', 'manager_id' => null, 'Gender' => 'Male', 'Address' => 'Bangkok', 'Primary_Department_id' => 'D001', 'created_at' => '2026-01-02 09:00:00', 'updated_at' => '2026-01-02 09:00:00', 'deleted_at' => null],
             ['idEmployee' => 'EMP001', 'Employee_Fname' => 'Suda', 'Employee_Lname' => 'Rakdee', 'phone' => '0891000001', 'email' => 'hr@hr.com', 'password_hash' => '$2y$12$juV7jIjrBB4lnVtKmqsPxOUSovX0dNDiGfIrGC6ObzMTXe5pHHHwK', 'idRole' => 'R001', 'manager_id' => 'EMP002', 'Gender' => 'Female', 'Address' => 'Bangkok', 'Primary_Department_id' => 'D002', 'created_at' => '2026-01-02 09:00:00', 'updated_at' => '2026-01-02 09:00:00', 'deleted_at' => null],
@@ -51,14 +51,14 @@ class DatabaseSeeder extends Seeder
             ['idEmployee' => 'EMP011', 'Employee_Fname' => '123', 'Employee_Lname' => '321', 'phone' => '000', 'email' => 'eiei@eiei.com', 'password_hash' => '$2y$12$JOpDVJYN5gI1ym8KLnfL1uX3eAm40TkVyL5/ne7AqFbome6ev9TxW', 'idRole' => 'R004', 'manager_id' => 'EMP001', 'Gender' => 'Male', 'Address' => '123456789', 'Primary_Department_id' => 'D004', 'created_at' => '2026-10-08 11:32:31', 'updated_at' => '2026-10-08 11:32:31', 'deleted_at' => null],
         ]);
 
-        // ---- Team (3 records)
+       
         DB::table('Team')->insert([
             ['idTeam' => 'T001', 'TeamName' => 'Web Development', 'Department_idDepartment' => 'D001', 'Employee_idLeader' => 'EMP003', 'created_at' => '2026-01-05 08:30:00', 'updated_at' => '2026-01-05 08:30:00', 'deleted_at' => null],
             ['idTeam' => 'T002', 'TeamName' => 'Mobile Development', 'Department_idDepartment' => 'D001', 'Employee_idLeader' => 'EMP003', 'created_at' => '2026-03-02 08:30:00', 'updated_at' => '2026-03-02 08:30:00', 'deleted_at' => null],
             ['idTeam' => 'T003', 'TeamName' => 'QA & Testing', 'Department_idDepartment' => 'D001', 'Employee_idLeader' => 'EMP008', 'created_at' => '2026-01-12 08:30:00', 'updated_at' => '2026-01-12 08:30:00', 'deleted_at' => null],
         ]);
 
-        // ---- Member (9 records)
+       
         DB::table('Member')->insert([
             ['idMember' => 'M001', 'Employee_idEmployee' => 'EMP004', 'Team_idTeam' => 'T001', 'Joined_at' => '2026-01-05', 'Left_at' => null, 'Is_primary' => 1, 'created_at' => '2026-01-05 09:00:00', 'updated_at' => '2026-01-05 09:00:00', 'deleted_at' => null],
             ['idMember' => 'M002', 'Employee_idEmployee' => 'EMP005', 'Team_idTeam' => 'T001', 'Joined_at' => '2026-01-05', 'Left_at' => null, 'Is_primary' => 1, 'created_at' => '2026-01-05 09:00:00', 'updated_at' => '2026-01-05 09:00:00', 'deleted_at' => null],
@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
             ['idMember' => 'MB0011', 'Employee_idEmployee' => 'EMP011', 'Team_idTeam' => 'T002', 'Joined_at' => '2026-10-08', 'Left_at' => null, 'Is_primary' => 1, 'created_at' => '2026-10-08 11:32:31', 'updated_at' => '2026-10-08 11:32:31', 'deleted_at' => null],
         ]);
 
-        // ---- Project (4 records)
+       
         DB::table('Project')->insert([
             ['idProject' => 'P001', 'Project_name' => 'Company Website Redesign', 'Status' => 'In Progress', 'Description' => 'Redesign and develop the company website from the ground up', 'Deadline' => '2026-12-31', 'ProjectleaderByEmployee_idEmployee' => 'EMP003', 'created_at' => '2026-08-28 09:00:00', 'updated_at' => '2026-10-01 10:00:00', 'deleted_at' => null],
             ['idProject' => 'P002', 'Project_name' => 'Customer Mobile App', 'Status' => 'In Progress', 'Description' => 'Develop a mobile application for customers', 'Deadline' => '2027-01-31', 'ProjectleaderByEmployee_idEmployee' => 'EMP003', 'created_at' => '2026-09-10 09:00:00', 'updated_at' => '2026-10-06 15:00:00', 'deleted_at' => null],
@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
             ['idProject' => 'P004', 'Project_name' => 'Legacy Intranet Migration', 'Status' => 'Completed', 'Description' => 'Migrate the legacy intranet to the new system', 'Deadline' => null, 'ProjectleaderByEmployee_idEmployee' => 'EMP003', 'created_at' => '2026-06-01 09:00:00', 'updated_at' => '2026-10-09 07:06:16', 'deleted_at' => null],
         ]);
 
-        // ---- ProjectTeam (8 records)
+       
         DB::table('ProjectTeam')->insert([
             ['idProjectTeam' => 'PT0001', 'Project_idProject' => 'P001', 'Team_idTeam' => 'T001', 'Responsibility_type' => 'Development', 'Start_date' => '2026-09-01', 'End_date' => '2026-12-31', 'created_at' => '2026-08-28 09:30:00', 'updated_at' => '2026-08-28 09:30:00', 'deleted_at' => null],
             ['idProjectTeam' => 'PT0002', 'Project_idProject' => 'P001', 'Team_idTeam' => 'T003', 'Responsibility_type' => 'Testing', 'Start_date' => '2026-10-01', 'End_date' => '2026-12-31', 'created_at' => '2026-09-28 10:00:00', 'updated_at' => '2026-09-28 10:00:00', 'deleted_at' => null],
@@ -91,7 +91,6 @@ class DatabaseSeeder extends Seeder
             ['idProjectTeam' => 'PT0008', 'Project_idProject' => 'P003', 'Team_idTeam' => 'T002', 'Responsibility_type' => 'Main Team', 'Start_date' => '2026-10-09', 'End_date' => null, 'created_at' => '2026-10-09 08:56:19', 'updated_at' => '2026-10-09 08:56:19', 'deleted_at' => null],
         ]);
 
-        // ---- Task (14 records)
         DB::table('Task')->insert([
             ['idTask' => 'TSK001', 'idProject' => 'P001', 'NameTask' => 'Requirement & Wireframe', 'Status' => 'In Progress', 'created_at' => '2026-08-29 09:00:00', 'updated_at' => '2026-09-25 16:00:00', 'deleted_at' => null],
             ['idTask' => 'TSK002', 'idProject' => 'P001', 'NameTask' => 'Frontend Development', 'Status' => 'In Progress', 'created_at' => '2026-08-29 09:00:00', 'updated_at' => '2026-09-01 10:00:00', 'deleted_at' => null],
@@ -109,7 +108,7 @@ class DatabaseSeeder extends Seeder
             ['idTask' => 'TSK014', 'idProject' => 'P001', 'NameTask' => '123', 'Status' => 'Pending', 'created_at' => '2026-10-09 12:29:05', 'updated_at' => '2026-10-09 12:29:05', 'deleted_at' => null],
         ]);
 
-        // ---- TaskAssignment (20 records)
+   
         DB::table('TaskAssignment')->insert([
             ['idTaskAssignment' => 'TA0001', 'Task_idTask' => 'TSK001', 'Employee_idEmployee' => 'EMP004', 'created_at' => '2026-08-31 10:00:00', 'updated_at' => '2026-08-31 10:00:00', 'deleted_at' => null],
             ['idTaskAssignment' => 'TA0002', 'Task_idTask' => 'TSK001', 'Employee_idEmployee' => 'EMP005', 'created_at' => '2026-08-31 10:00:00', 'updated_at' => '2026-08-31 10:00:00', 'deleted_at' => null],
@@ -133,25 +132,25 @@ class DatabaseSeeder extends Seeder
             ['idTaskAssignment' => 'TA0020', 'Task_idTask' => 'TSK006', 'Employee_idEmployee' => 'EMP005', 'created_at' => '2026-10-09 06:50:28', 'updated_at' => '2026-10-09 06:50:28', 'deleted_at' => null],
         ]);
 
-        // ---- LeaveRequest (8 records)
+     
         DB::table('LeaveRequest')->insert([
-            ['idLeaveRequest' => 'LR0001', 'start_date' => '2026-10-19', 'end_date' => '2026-10-21', 'reason' => 'Family vacation', 'Status' => 'Pending', 'idEmployee' => 'EMP004', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => null, 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-06 14:20:00', 'updated_at' => '2026-10-06 14:20:00', 'deleted_at' => null],
-            ['idLeaveRequest' => 'LR0002', 'start_date' => '2026-09-24', 'end_date' => '2026-09-25', 'reason' => 'Influenza', 'Status' => 'Approved', 'idEmployee' => 'EMP004', 'type_Leave_idtype_Leave' => 'L02', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-09-24', 'reject_reason' => null, 'created_at' => '2026-09-24 08:10:00', 'updated_at' => '2026-09-24 10:30:00', 'deleted_at' => null],
-            ['idLeaveRequest' => 'LR0003', 'start_date' => '2026-10-14', 'end_date' => '2026-10-14', 'reason' => 'Personal matters', 'Status' => 'Rejected', 'idEmployee' => 'EMP005', 'type_Leave_idtype_Leave' => 'L03', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-07', 'reject_reason' => 'The project deadline is approaching. Please reschedule this leave to the following week.', 'created_at' => '2026-10-06 16:00:00', 'updated_at' => '2026-10-07 09:15:00', 'deleted_at' => null],
-            ['idLeaveRequest' => 'LR0004', 'start_date' => '2026-11-02', 'end_date' => '2026-11-04', 'reason' => 'Annual vacation', 'Status' => 'Approved', 'idEmployee' => 'EMP003', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => 'EMP001', 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-07 11:00:00', 'updated_at' => '2026-10-09 08:50:52', 'deleted_at' => null],
-            ['idLeaveRequest' => 'LR0005', 'start_date' => '2026-10-06', 'end_date' => '2026-10-06', 'reason' => 'Migraine', 'Status' => 'Approved', 'idEmployee' => 'EMP009', 'type_Leave_idtype_Leave' => 'L02', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-06', 'reject_reason' => null, 'created_at' => '2026-10-06 07:45:00', 'updated_at' => '2026-10-06 09:30:00', 'deleted_at' => null],
-            ['idLeaveRequest' => 'LR0006', 'start_date' => '2026-10-12', 'end_date' => '2026-10-13', 'reason' => 'Family matters in another province', 'Status' => 'Approved', 'idEmployee' => 'EMP007', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-05', 'reject_reason' => null, 'created_at' => '2026-10-02 10:00:00', 'updated_at' => '2026-10-05 10:00:00', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0001', 'start_date' => '2026-10-19', 'end_date' => '2026-10-21', 'reason' => 'Traveling with family', 'Status' => 'Pending', 'idEmployee' => 'EMP004', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => null, 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-06 14:20:00', 'updated_at' => '2026-10-06 14:20:00', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0002', 'start_date' => '2026-09-24', 'end_date' => '2026-09-25', 'reason' => 'influenza', 'Status' => 'Approved', 'idEmployee' => 'EMP004', 'type_Leave_idtype_Leave' => 'L02', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-09-24', 'reject_reason' => null, 'created_at' => '2026-09-24 08:10:00', 'updated_at' => '2026-09-24 10:30:00', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0003', 'start_date' => '2026-10-14', 'end_date' => '2026-10-14', 'reason' => 'Personal business', 'Status' => 'Rejected', 'idEmployee' => 'EMP005', 'type_Leave_idtype_Leave' => 'L03', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-07', 'reject_reason' => 'ช่วงนี้ใกล้ส่งงานโปรเจกต์ ขอให้เลื่อนไปสัปดาห์ถัดไป', 'created_at' => '2026-10-06 16:00:00', 'updated_at' => '2026-10-07 09:15:00', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0004', 'start_date' => '2026-11-02', 'end_date' => '2026-11-04', 'reason' => 'Annual leave', 'Status' => 'Approved', 'idEmployee' => 'EMP003', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => 'EMP001', 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-07 11:00:00', 'updated_at' => '2026-10-09 08:50:52', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0005', 'start_date' => '2026-10-06', 'end_date' => '2026-10-06', 'reason' => 'Migraine headache', 'Status' => 'Approved', 'idEmployee' => 'EMP009', 'type_Leave_idtype_Leave' => 'L02', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-06', 'reject_reason' => null, 'created_at' => '2026-10-06 07:45:00', 'updated_at' => '2026-10-06 09:30:00', 'deleted_at' => null],
+            ['idLeaveRequest' => 'LR0006', 'start_date' => '2026-10-12', 'end_date' => '2026-10-13', 'reason' => 'Personal business back home in the province', 'Status' => 'Approved', 'idEmployee' => 'EMP007', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => 'EMP001', 'hr_received_at' => '2026-10-05', 'reject_reason' => null, 'created_at' => '2026-10-02 10:00:00', 'updated_at' => '2026-10-05 10:00:00', 'deleted_at' => null],
             ['idLeaveRequest' => 'LR0007', 'start_date' => '2026-10-07', 'end_date' => '2026-10-17', 'reason' => '123', 'Status' => 'Approved', 'idEmployee' => 'EMP003', 'type_Leave_idtype_Leave' => 'L04', 'hr_received_by' => 'EMP001', 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-08 11:00:18', 'updated_at' => '2026-10-08 11:00:44', 'deleted_at' => null],
             ['idLeaveRequest' => 'LR0008', 'start_date' => '2026-10-08', 'end_date' => '2026-10-08', 'reason' => 'asdads', 'Status' => 'Pending', 'idEmployee' => 'EMP003', 'type_Leave_idtype_Leave' => 'L01', 'hr_received_by' => null, 'hr_received_at' => null, 'reject_reason' => null, 'created_at' => '2026-10-09 12:26:44', 'updated_at' => '2026-10-09 12:26:44', 'deleted_at' => null],
         ]);
 
-        // ---- LeaveDocument (2 records)
+        
         DB::table('LeaveDocument')->insert([
             ['idLeaveDocument' => 'LD0001', 'file_name' => 'medical_certificate_EMP004.pdf', 'file_path' => '/storage/leave_docs/medical_certificate_EMP004.pdf', 'LeaveRequest_idLeaveRequest' => 'LR0002', 'created_at' => '2026-09-24 08:15:00', 'updated_at' => '2026-09-24 08:15:00', 'deleted_at' => null],
             ['idLeaveDocument' => 'LD0002', 'file_name' => 'medical_certificate_EMP009.pdf', 'file_path' => '/storage/leave_docs/medical_certificate_EMP009.pdf', 'LeaveRequest_idLeaveRequest' => 'LR0005', 'created_at' => '2026-10-06 07:50:00', 'updated_at' => '2026-10-06 07:50:00', 'deleted_at' => null],
         ]);
 
-        // ---- Attendance (54 records)
+      
         DB::table('Attendance')->insert([
             ['idAttendance' => 'AD0001', 'idEmployee' => 'EMP001', 'Date' => '2026-10-01', 'check_in' => '08:26:00', 'check_out' => '18:07:00', 'created_at' => '2026-10-01 08:26:00', 'updated_at' => '2026-10-01 18:07:00', 'deleted_at' => null],
             ['idAttendance' => 'AD0002', 'idEmployee' => 'EMP002', 'Date' => '2026-10-01', 'check_in' => '08:31:00', 'check_out' => '17:18:00', 'created_at' => '2026-10-01 08:31:00', 'updated_at' => '2026-10-01 17:18:00', 'deleted_at' => null],
@@ -209,14 +208,11 @@ class DatabaseSeeder extends Seeder
             ['idAttendance' => 'AD0054', 'idEmployee' => 'EMP002', 'Date' => '2026-10-10', 'check_in' => '05:21:51', 'check_out' => '05:21:52', 'created_at' => '2026-10-10 05:21:51', 'updated_at' => '2026-10-10 05:21:52', 'deleted_at' => null],
         ]);
 
-        // ---- Legacy taskSubmittion records are seeded only when the table exists (no MD migration creates it).
-        if (Schema::hasTable('taskSubmittion')) {
-            DB::table('taskSubmittion')->insert([
-            ['idTaskSubmittion' => 'TS0001', 'task_id' => 'TSK001', 'user_id' => 'EMP004', 'submission' => '123', 'file' => 'task_submissions/MldpsuuYOckLV21vIWJJhvYARfJcErhozvEZelO6.jpg', 'file_url' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:55:02', 'updated_at' => '2026-10-09 13:55:16'],
-            ['idTaskSubmittion' => 'TS0002', 'task_id' => 'TSK003', 'user_id' => 'EMP004', 'submission' => '222', 'file' => 'task_submissions/w0QJvKsSpYZLL3kHQ6krcdiRK556XkkneKORu9PN.png', 'file_url' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:57:27', 'updated_at' => '2026-10-09 13:57:27'],
-            ['idTaskSubmittion' => 'TS0003', 'task_id' => 'TSK005', 'user_id' => 'EMP004', 'submission' => '3555', 'file' => 'task_submissions/mXYmtSkbZO6vRCiUv7ETL2OMWsBDKYjrTH24pnQQ.png', 'file_url' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:59:02', 'updated_at' => '2026-10-09 14:08:21'],
-            ['idTaskSubmittion' => 'TS0004', 'task_id' => 'TSK013', 'user_id' => 'EMP004', 'submission' => '55', 'file' => 'task_submissions/r6WPB3ajIRmVRmjzA0yT7y2YT6WHg3Ds38MfZ1c0.png', 'file_url' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 14:00:19', 'updated_at' => '2026-10-09 14:00:19'],]
-            );
-        }
+        DB::table('TaskSubmittion')->insert([
+            ['idTaskSubmittion' => 'TS0001', 'task_id' => 'TSK001', 'idEmployee' => 'EMP004', 'Description' => '123', 'file_path' => 'task_submissions/MldpsuuYOckLV21vIWJJhvYARfJcErhozvEZelO6.jpg', 'URL' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:55:02', 'updated_at' => '2026-10-09 13:55:16', 'deleted_at' => null],
+            ['idTaskSubmittion' => 'TS0002', 'task_id' => 'TSK003', 'idEmployee' => 'EMP004', 'Description' => '222', 'file_path' => 'task_submissions/w0QJvKsSpYZLL3kHQ6krcdiRK556XkkneKORu9PN.png', 'URL' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:57:27', 'updated_at' => '2026-10-09 13:57:27', 'deleted_at' => null],
+            ['idTaskSubmittion' => 'TS0003', 'task_id' => 'TSK005', 'idEmployee' => 'EMP004', 'Description' => '3555', 'file_path' => 'task_submissions/mXYmtSkbZO6vRCiUv7ETL2OMWsBDKYjrTH24pnQQ.png', 'URL' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 13:59:02', 'updated_at' => '2026-10-09 14:08:21', 'deleted_at' => null],
+            ['idTaskSubmittion' => 'TS0004', 'task_id' => 'TSK013', 'idEmployee' => 'EMP004', 'Description' => '55', 'file_path' => 'task_submissions/r6WPB3ajIRmVRmjzA0yT7y2YT6WHg3Ds38MfZ1c0.png', 'URL' => null, 'status' => 'submitted', 'submitted_at' => '2026-10-09', 'created_at' => '2026-10-09 14:00:19', 'updated_at' => '2026-10-09 14:00:19', 'deleted_at' => null],
+        ]);
     }
 }

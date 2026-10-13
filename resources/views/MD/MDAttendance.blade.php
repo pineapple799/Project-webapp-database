@@ -52,7 +52,6 @@
                 <div class="small">You can record attendance only for your own account.</div>
             </div>
         </section>
-
         <div class="page-title"><h2>Attendance history</h2></div>
         <section class="table-box">
             <table>

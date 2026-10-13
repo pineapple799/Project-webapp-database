@@ -18,7 +18,6 @@ class MDProjectController
     public function MDProject(Request $request)
     {
         $departmentId = $this->departmentId();
-
         $search = trim($request->search ?? '');
         $status = $request->Status ?? '';
         $query = Project::with([
@@ -33,11 +32,8 @@ class MDProjectController
                     $departmentId
                 )
             );
-
         if ($search !== '') {
-
             $query->where(function ($q) use ($search) {
-
                 $q->where(
                     'Project_name',
                     'like',
@@ -51,7 +47,6 @@ class MDProjectController
                 ->orWhereHas(
                     'responsible',
                     function ($employee) use ($search) {
-
                         $employee
                             ->where(
                                 'Employee_Fname',
@@ -67,14 +62,12 @@ class MDProjectController
                 );
             });
         }
-
         if ($status !== '') {
             $query->where(
                 'Status',
                 $status
             );
         }
-
         $projects = $query
             ->orderByDesc('idProject')
             ->paginate(10);
@@ -83,7 +76,6 @@ class MDProjectController
                 ? Carbon::parse($project->Deadline)->format('d/m/Y')
                 : '-';
         });
-
         $departmentProjects = Project::whereHas(
             'projectTeams.team',
             fn ($q) =>
@@ -92,7 +84,6 @@ class MDProjectController
                 $departmentId
             )
         );
-
         $totalProject =
             (clone $departmentProjects)->count();
 
@@ -103,7 +94,6 @@ class MDProjectController
                     'In Progress'
                 )
                 ->count();
-
         $underReview =
             (clone $departmentProjects)
                 ->where(
@@ -111,7 +101,6 @@ class MDProjectController
                     'Review'
                 )
                 ->count();
-
         $completed =
             (clone $departmentProjects)
                 ->where(
@@ -120,60 +109,26 @@ class MDProjectController
                 )
                 ->count();
 
-        return view(
-            'MD.MDProject',
-            compact(
-                'projects',
-                'totalProject',
-                'inProgress',
-                'underReview',
-                'completed',
-                'search',
-                'status'
-            )
-        );
+        return view('MD.MDProject',compact('projects','totalProject','inProgress','underReview','completed','search','status'));
     }
-
-    // =========================
-    // Create Project
-    // =========================
-
     public function MDCreateProject()
     {
         $departmentId = $this->departmentId();
-
         $teams = Team::where(
             'Department_idDepartment',
             $departmentId
-        )
-            ->orderBy('TeamName')
-            ->get();
-
+        )->orderBy('TeamName')->get();
         $employees = Employee::where(
             'Primary_Department_id',
             $departmentId
-        )
-            ->orderBy('Employee_Fname')
-            ->get();
+        )->orderBy('Employee_Fname')->get();
 
-        return view(
-            'MD.MDCreateProject',
-            compact(
-                'teams',
-                'employees'
-            )
-        );
+        return view('MD.MDCreateProject',compact('teams','employees'));
     }
 
-    // =========================
-    // Store Project
-    // =========================
-
-    
 public function MDProjectStore(Request $request)
 {
     $departmentId = $this->departmentId();
-
     $data = $request->validate([
         'Project_name' => 'required|string|max:255',
         'type_Project' => 'nullable|string|max:255',
@@ -183,15 +138,12 @@ public function MDProjectStore(Request $request)
         'ProjectleaderByEmployee_idEmployee' => 'required|exists:Employee,idEmployee',
         'Team_idTeam' => 'required|exists:Team,idTeam',
     ]);
-
     Employee::where('idEmployee', $data['ProjectleaderByEmployee_idEmployee'])
         ->where('Primary_Department_id', $departmentId)
         ->firstOrFail();
-
     Team::where('idTeam', $data['Team_idTeam'])
         ->where('Department_idDepartment', $departmentId)
         ->firstOrFail();
-
     DB::transaction(function () use ($data) {
         $project = Project::create([
             'Project_name' => $data['Project_name'],
@@ -202,7 +154,6 @@ public function MDProjectStore(Request $request)
             'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee_idEmployee'],
             'AssignedByidEmployee' => $user->idEmployee ?? null,
         ]);
-
         ProjectTeam::create([
             'Project_idProject' => $project->idProject,
             'Team_idTeam' => $data['Team_idTeam'],
@@ -210,14 +161,12 @@ public function MDProjectStore(Request $request)
             'Start_date' => today(),
         ]);
     });
-
     return redirect()->route('MDProject')->with('success', 'Project created successfully.');
 }
 
 public function MDProjectDetail($id)
 {
     $departmentId = $this->departmentId();
-
     $project = Project::with([
         'projectLeader',
         'projectTeams.team',
@@ -231,71 +180,36 @@ public function MDProjectDetail($id)
         );
     })
     ->firstOrFail();
-    $deadlineDisplay = $project->Deadline
-        ? Carbon::parse($project->Deadline)->format('d/m/Y')
-        : '-';
-
-
-    // Employee ใน Department เดียวกัน
+    $deadlineDisplay = $project->Deadline? Carbon::parse($project->Deadline)->format('d/m/Y'): '-';
     $employees = Employee::where(
         'Primary_Department_id',
         $departmentId
-    )
-    ->orderBy('Employee_Fname')
-    ->get();
-
-
-    // Team ใน Department เดียวกัน
+    )->orderBy('Employee_Fname')->get();
     $teams = Team::where(
         'Department_idDepartment',
         $departmentId
-    )
-    ->orderBy('TeamName')
-    ->get();
-
-
-    // Main Team ของ Project
+    )->orderBy('TeamName')->get();
     $currentTeam = $project->projectTeams
         ->where(
             'Responsibility_type',
             'Main Team'
-        )
-        ->first();
-
-
-    return view(
-        'MD.MDProjectDetail',
-        compact(
-            'project',
-            'deadlineDisplay',
-            'employees',
-            'teams',
-            'currentTeam'
-        )
-    );
+        )->first();
+    return view('MD.MDProjectDetail',compact('project','deadlineDisplay','employees','teams','currentTeam'));
 }
 public function MDProjectUpdate(Request $request, $id)
 {
-
     try {
         $departmentId = $this->departmentId();
-
         $project = Project::where('idProject', $id)
             ->whereHas('projectTeams.team', function ($query) use ($departmentId) {
                 $query->where('Department_idDepartment', $departmentId);
-            })
-            ->firstOrFail();
-
+            })->firstOrFail();
         $deadlineRules = ['nullable', 'date'];
         $submittedDeadline = $request->input('Deadline');
-        $currentDeadline = $project->Deadline
-            ? \Carbon\Carbon::parse($project->Deadline)->toDateString()
-            : null;
-
+        $currentDeadline = $project->Deadline? \Carbon\Carbon::parse($project->Deadline)->toDateString(): null;
         if ($submittedDeadline !== $currentDeadline) {
             $deadlineRules[] = 'after_or_equal:today';
         }
-
         $data = $request->validate([
             'Project_name' => 'required|string|max:255',
             'type_Project' => 'nullable|string|max:255',
@@ -305,15 +219,12 @@ public function MDProjectUpdate(Request $request, $id)
             'ProjectleaderByEmployee_idEmployee' => 'required|exists:Employee,idEmployee',
             'Team_idTeam' => 'required|exists:Team,idTeam',
         ]);
-
         Employee::where('idEmployee', $data['ProjectleaderByEmployee'])
             ->where('Primary_Department_id', $departmentId)
             ->firstOrFail();
-
         Team::where('idTeam', $data['Team_idTeam'])
             ->where('Department_idDepartment', $departmentId)
             ->firstOrFail();
-
         DB::transaction(function () use ($project, $data) {
             $project->update([
                 'Project_name' => $data['Project_name'],
@@ -323,11 +234,9 @@ public function MDProjectUpdate(Request $request, $id)
                 'Deadline' => $data['Deadline'] ?? null,
                 'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee'],
             ]);
-
             $projectTeam = $project->projectTeams()
                 ->where('Responsibility_type', 'Main Team')
                 ->first();
-
             if ($projectTeam) {
                 $projectTeam->update([
                     'Team_idTeam' => $data['Team_idTeam'],
@@ -341,46 +250,28 @@ public function MDProjectUpdate(Request $request, $id)
                 ]);
             }
         });
-
-        return redirect()
-            ->route('MDProjectDetail', ['id' => $project->idProject])
-            ->with('success', 'Project updated successfully.');
+        return redirect()->route('MDProjectDetail', ['id' => $project->idProject])->with('success', 'Project updated successfully.');
 
     } catch (\Throwable $th) {
         report($th);
-
-        return redirect()
-            ->back()
-            ->withInput()
-            ->with('error', $th->getMessage());
+        return redirect()->back()->withInput()->with('error', $th->getMessage());
     }
 }
-//------------------
 public function MDProjectDelete(string $id)
 {
     $departmentId = $this->departmentId();
-
     $project = Project::where('idProject', $id)
         ->whereHas('projectTeams.team', function ($query) use ($departmentId) {
             $query->where('Department_idDepartment', $departmentId);
-        })
-        ->firstOrFail();
+        })->firstOrFail();
 
     DB::transaction(function () use ($project): void {
         $project->projectTeams()->get()->each(function (ProjectTeam $projectTeam): void {
             $projectTeam->delete();
         });
-
-        $project->tasks()->get()->each(function ($task): void {
-            $task->delete();
-        });
-
+        $project->tasks()->get()->each(function ($task): void {$task->delete();});
         $project->delete();
     });
-
-    return redirect()
-        ->route('MDProject')
-        ->with('success', 'Project deleted successfully.');
+    return redirect()->route('MDProject')->with('success', 'Project deleted successfully.');
 }
-
 }
