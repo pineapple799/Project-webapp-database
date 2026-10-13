@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/nav.css')  }}">
+    
 </head>
 
 <body>
@@ -22,19 +23,14 @@
                 </a>
             </li>
             <li>
-                <a href="{{ route('addEmp') }}" class="{{ request()->routeIs('addEmp') ? 'active' : '' }}">
-                    <i class="fa-solid fa-user-plus"></i> Add Employee
-                </a>
-            </li>
-            <li>
                 <a href="{{ route('HrManagement') }}" class="{{ request()->routeIs('HrManagement') ? 'active' : '' }}">
-                    <i class="fa-solid fa-envelope-open-text"></i> Leave Request
+                    <i class="fa-solid fa-envelope-open-text"></i> Leave Management 
                 </a>
             </li>
             <li>
                 <a href="{{ route('HrEditDashboard') }}"
                     class="{{ request()->routeIs('HrEditDashboard') ? 'active' : '' }}">
-                    <i class="fa-solid fa-user-pen"></i> Edit Employee
+                    <i class="fa-solid fa-user-pen"></i> Manage Employee
                 </a>
             </li>
             <li>

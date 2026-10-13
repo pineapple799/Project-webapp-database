@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leave Management System</title>
-    <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/emp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/EmployeeTimeAttendanceSystem.css') }}">
 </head>
 <body>
     @include('Emp.nav')
@@ -15,6 +17,12 @@
         <h1>Leave Management System</h1>
         <p class="subtitle">Manage your leaves and view history</p>
 
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
         <div class="leave-grid">
 
             {{-- Leave Request Form --}}
@@ -67,7 +75,7 @@
                             id="leave_document"
                             accept=".pdf"
                         >
-                        <small>PDF format only (maximum 2 MB)</small>
+                        <small>PDF format only (maximum 20 MB)</small>
                     </div>
 
                     <button type="submit" class="btn-submit">Submit Request</button>
@@ -112,6 +120,9 @@
                         @endforelse
                     </tbody>
                 </table>
+                <a class="history-link" href="{{ route('EmployeeEmployeeLeaveHistory') }}">
+                        View All History →
+                </a>
             </div>
 
         </div>

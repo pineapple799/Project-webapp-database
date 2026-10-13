@@ -46,7 +46,15 @@
                     <div class="form-group task-weight">
                         <label>Deadline</label>
                         <div class="input-box">
-                            <input type="date" name="tasks[${taskIndex}][deadline]" required>
+                            <input type="date" name="tasks[${taskIndex}][deadline]" min="{{ today()->toDateString() }}" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="task-bottom-row">
+                        <div class="form-group task-description">
+                            <label>Description</label>
+                            <div class="input-box">
+                            <textarea name="tasks[${taskIndex}][description]" rows="3" placeholder="Enter task description" required></textarea>
                         </div>
                     </div>
                 </div>
@@ -128,6 +136,12 @@
             </div>
         @endif
 
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         <div class="task-section-header">
             <div>
@@ -138,7 +152,7 @@
 
             <span class="task-count" id="taskCount">1 Task</span>
         </div>
-        
+
         <div class="table-card">
             <table class="attendance-table">
                 <tr>
@@ -146,25 +160,32 @@
                     <th>Status</th>
                     <th>Created</th>
                     <th>Weight</th>
-                </tr>    
+                    <th>Action</th>
+                </tr>
 
-                @forelse($Tasks as $Task)
-                <tr>
-                    <td>{{ $Task->NameTask }}</td>
-                    <td>{{ $Task->Status}}</td>
-                    <td>{{ $Task->created_at }}</td>
-                    <td>{{ $Task->Weight }}%</td>
-                </tr>        
+                @forelse($Tasks as $row)
+                    <tr>
+                        <td>{{ $row->NameTask }}</td>
+                        <td>{{ $row->Status }}</td>
+                        <td>{{ $row->created_at }}</td>
+                        <td>{{ $row->Weight }}%</td>
+                        <td>
+                            <form action="{{ route('TLdeleteTask', $row->idTask) }}" method="POST"
+                                onsubmit="return confirm('Delete this task?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
                 @empty
-                <td>
-                    <td colspan="2">
-                        <p>Empty</p>
-                    </td>
-                </td>
+                    <tr>
+                        <td colspan="5">No tasks found</td>
+                    </tr>
                 @endforelse
             </table>
-    </div>
-    
+        </div>
+
 
 
         <form method="POST" action="{{ route('TLstore') }}">
@@ -197,7 +218,8 @@
                         <div class="form-group task-weight">
                             <label>Weight</label>
                             <div class="input-box">
-                                <input type="number" name="tasks[0][weight]" placeholder="0-100" min="0" max="100"required>
+                                <input type="number" name="tasks[0][weight]" placeholder="0-100" min="0" max="100"
+                                    required>
                             </div>
                         </div>
                     </div>
@@ -206,7 +228,17 @@
                         <div class="form-group task-weight">
                             <label>Deadline</label>
                             <div class="input-box">
-                                <input type="date" name="tasks[0][deadline]" required>
+                                <input type="date" name="tasks[0][deadline]" min="{{ today()->toDateString() }}"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-bottom-row">
+                        <div class="form-group task-description">
+                            <label>Description</label>
+                            <div class="">
+                                <textarea name="tasks[0][description]" rows="3" placeholder="Enter task description"
+                                    required></textarea>
                             </div>
                         </div>
                     </div>

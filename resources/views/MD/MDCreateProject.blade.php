@@ -29,6 +29,11 @@
             {{ session('success') }}
         </div>
     @endif
+    @if(session('error'))
+            <div class="flash-message flash-error">
+                {{ session('error') }}
+            </div>
+        @endif
 
     @if($errors->any())
         <div class="alert" style="background:#ffeded;color:#c54a4a;">
@@ -143,6 +148,7 @@
                     type="date"
                     name="Deadline"
                     value="{{ old('Deadline') }}"
+                    min="{{ today()->toDateString() }}"
                 >
 
                 @error('Deadline')

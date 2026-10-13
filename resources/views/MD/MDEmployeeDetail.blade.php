@@ -68,7 +68,7 @@
                     EMPLOYEE
                 </label>
 
-                <div class="info-value employee">
+                <div class="info-value">
 
                     {{ $employee->Employee_Fname }}
                     {{ $employee->Employee_Lname }}
@@ -85,7 +85,7 @@
                     EMPLOYEE ID
                 </label>
 
-                <div class="info-value employee-id">
+                <div class="info-value">
 
                     {{ $employee->idEmployee }}
 
@@ -330,7 +330,7 @@
 
                         <!-- Date -->
                         <td>
-                            {{ optional($attendance->Date)->format('d/m/Y') }}
+                            {{ $attendance->date_display }}
                         </td>
 
 

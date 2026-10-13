@@ -7,6 +7,7 @@
 
     <title>Time Attendance System</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/EmployeeTimeAttendanceSystem.css') }}">
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
 </head>
@@ -18,7 +19,14 @@
 
         <h1>Time Attendance System</h1>
         <p class="subtitle">Daily Time Attendance</p>
-
+        
+        @php $user = Auth::user() ; @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         <div class="dashboard">
 
@@ -151,13 +159,13 @@
                                     )
 
                                         <span class="status late">
-                                            ● Late
+                                            Late
                                         </span>
 
                                     @else
 
                                         <span class="status ontime">
-                                            ● On Time
+                                            On Time
                                         </span>
 
                                     @endif
@@ -172,9 +180,6 @@
 
                     </table>
 
-                    <a class="history-link" href="{{ route('EmployeeEmployeeLeaveHistory') }}">
-                        View All History →
-                    </a>
 
                 </div>
 

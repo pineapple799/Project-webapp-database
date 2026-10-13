@@ -18,6 +18,13 @@
             <p>Create and assign new tasks to maintain a balanced workload across your team.</p>
         </header>
 
+                <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
+
         @if (session("success"))
             <div class="flash-success">
                 {{session("success")}}
@@ -36,6 +43,7 @@
                     <th>Status</th>
                     <th>Created</th>
                     <th>Weight</th>
+                    <th>Action</th>
                 </tr>
 
                 @forelse($Tasks as $row)
@@ -44,12 +52,18 @@
                         <td>{{ $row->Status }}</td>
                         <td>{{ $row->created_at }}</td>
                         <td>{{ $row->Weight }}%</td>
+                        <td>
+                            <form action="{{ route('TLdeleteTask', $row->idTask) }}" method="POST"
+                                onsubmit="return confirm('Delete this task?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4">
-                            <p>Empty</p>
-                        </td>
+                        <td colspan="5">No tasks found</td>
                     </tr>
                 @endforelse
             </table>
@@ -59,19 +73,21 @@
         <h4>Select Task</h4>
 
         <form method="GET" class="filter-card">
-            <label>Team</label><br>
+            <label>Teams</label><br>
             <select class="filter-select" name="Team" onchange="this.form.submit()">
                 @foreach ($Teams as $te)
                 <option value="{{ $te->idTeam }}" @selected($Team == $te->idTeam)>{{ $te->TeamName }}</option>
                 @endforeach
             </select>
-            <label>Team</label><br>
+            <label>Tasks</label><br>
             <select class="filter-select" name="Task" onchange="this.form.submit()">
                 @foreach ($Tasks as $t)
                     <option value="{{ $t->idTask }}" @selected($Task == $t->idTask)>{{ $t->NameTask }}</option>
                 @endforeach
             </select>
         </form>
+
+        
 
         @if ($Task)
             <div class="select">
@@ -81,6 +97,10 @@
                     <input type="hidden" name="task_id" value="{{ $Task }}">
 
                     <div class="row">
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="btn-select-all">Select  All</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-all">clear </button>
+                        </div>
                         @foreach ($Members as $Member)
                             @php
                                 $isAssigned = $Member->taskAssignments->contains('idTask', $Task);
@@ -110,6 +130,17 @@
         <script>
             function are_you_sure() {
                 return confirm("Are you sure you want to assign this task?");
+            }
+
+            const btnAll = document.getElementById('btn-select-all');
+            const btnClear = document.getElementById('btn-clear-all');
+            const boxes = () => document.querySelectorAll('input[name="employees[]"]');
+
+            if (btnAll) {
+                btnAll.addEventListener('click', () => boxes().forEach(c => c.checked = true));
+            }
+            if (btnClear) {
+                btnClear.addEventListener('click', () => boxes().forEach(c => c.checked = false));
             }
         </script>
 

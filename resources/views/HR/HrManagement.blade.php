@@ -6,19 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/HR.css') }}">
-
-    <script>
-        function toggleFilter() {
-            const filterBox = document.getElementById('filterBox');
-
-            if (filterBox.style.display === 'none' || filterBox.style.display === '') {
-                filterBox.style.display = 'block';
-            } else {
-                filterBox.style.display = 'none';
-            }
-        }
-    </script>
 
 </head>
 
@@ -29,16 +18,22 @@
     <main class="main-content">
 
         <header class="header-section">
-            <h1>HR Management</h1>
+            <h1>Leave Management</h1>
             <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
-
+        
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
-
 
         {{-- Statistics --}}
         <section class="stats-container">
@@ -49,7 +44,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Request</span>
-                    <h2 class="stat-value">{{$LEQ_count}}lists</h2>
+                    <h2 class="stat-value">{{$LEQ_count}}</h2>
                 </div>
             </div>
 
@@ -59,7 +54,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Approval</span>
-                    <h2 class="stat-value">{{$LEQ_approved}}lists</h2>
+                    <h2 class="stat-value">{{$LEQ_approved}}</h2>
                 </div>
             </div>
 
@@ -69,7 +64,7 @@
                 </div>
                 <div class="stat-info">
                     <span class="stat-title">Reject</span>
-                    <h2 class="stat-value">{{$LEQ_reject}} list</h2>
+                    <h2 class="stat-value">{{$LEQ_reject}}</h2>
                 </div>
             </div>
 
@@ -78,44 +73,31 @@
         {{-- Table --}}
         <div class="table-card">
 
-            <div class="table-header">
-                <h2>Request</h2>
+                {{-- Filter --}}
+                <form method="GET" action="{{ route('HrManagement') }}" class="filter-card">
+                    <h2>Request</h2>
+                    <select class="filter-select" name="Status" onchange="this.form.submit()">
+                        <option value="">All Status</option>
+                        <option value="Pending"  @selected(request('Status') == 'Pending')>Pending</option>
+                        <option value="Approved" @selected(request('Status') == 'Approved')>Approved</option>
+                        <option value="Rejected" @selected(request('Status') == 'Rejected')>Rejected</option>
+                    </select>
 
-                <button class="filter-btn" type="button" onclick="toggleFilter()">
-                    <i class="fa-solid fa-filter"></i>
-                    <span>Filter</span>
-                </button>
-            </div>
+                    <select class="filter-select" name="type_Leave_idtype_Leave" onchange="this.form.submit()">
+                        <option value="">All Types</option>
+                        @foreach ($leaveType as $type)
+                            <option value="{{ $type->idtype_Leave }}"
+                                @selected(request('type_Leave_idtype_Leave') == $type->idtype_Leave)>
+                                {{ $type->Type_Leave_Name }}
+                            </option>
+                        @endforeach
+                    </select>
 
-            <div class="filter-box" id="filterBox">
-                <form method="GET" action="{{ route('HrManagement') }}">
-                    @csrf
-                    <div class="filter-item">
-                        <label>Status</label>
-                        <select name="Status">
-                            <option value="">All</option>
-                            <option value="Pending" {{ request('Status') == 'Pending' ? 'selected' : '' }}>Pending</option>
-                            <option value="Approved" {{ request('Status') == 'Approved' ? 'selected' : '' }}>Approved</option>
-                            <option value="Rejected" {{ request('Status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-item">
-                        <label>Type Leave</label>
-                        <select name="type_Leave_idtype_Leave">
-                            <option value="">All</option>
-                            <option value="TL1" {{ request('type_Leave_idtype_Leave') == 'ลาป่วย' ? 'selected' : '' }}>ลาป่วย</option>
-                            <option value="TL2" {{ request('type_Leave_idtype_Leave') == 'ลาพักร้อน' ? 'selected' : '' }}>ลาพักร้อน</option>
-                            <option value="TL3" {{ request('type_Leave_idtype_Leave') == 'ลากิจ' ? 'selected' : '' }}>ลากิจ</option>
-                            <option value="TL4" {{ request('type_Leave_idtype_Leave') == 'ลาคลอด' ? 'selected' : '' }}>ลาคลอด</option>
-                            <option value="TL5" {{ request('type_Leave_idtype_Leave') == 'ลาบวช' ? 'selected' : '' }}>ลาบวช</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="apply-filter">Apply</button>
-
+                    @if (request()->hasAny(['Status', 'type_Leave_idtype_Leave']))
+                        <a href="{{ route('HrManagement') }}" class="filter-reset">Reset</a>
+                    @endif
                 </form>
-            </div>
+            
 
             <table class="attendance-table">
 
@@ -130,34 +112,38 @@
                     </tr>
                 </thead>
 
-
                 <tbody>
                     @forelse ($leaveRequests as $leq)
                         <tr>
                             <td class="emp-profile">
                                 {{ $leq->employee->Employee_Fname }} {{ $leq->employee->Employee_Lname }}
                             </td>
+
                             <td class="text-muted">
                                 {{ \Carbon\Carbon::parse($leq->start_date)->format('d') }}
                                 -
                                 {{ \Carbon\Carbon::parse($leq->end_date)->format('d M') }}
                             </td>
+
                             <td class="text-muted">
-                                {{$leq->typeLeave->Type_Leave_Name }}
+                                {{ $leq->typeLeave->Type_Leave_Name }}
                             </td>
+
                             <td class="text-muted">{{ $leq->reason }}</td>
 
                             <td>{{ $leq->Status }}</td>
+
                             @if ($leq->Status === 'Pending')
-
                                 <td class="management-buttons">
-                                    <form action="{{ route('leave.approved', $leq->idLeaveRequest)}}" method="POST"
-                                        style="display:inline;" onsubmit="return confirm('ยืนยันการอนุมัติใบลานี้หรือไม่?')">
-
+                                    {{-- Approve --}}
+                                    <form action="{{ route('leave.approved', $leq->idLeaveRequest) }}" method="POST"
+                                        style="display:inline;"
+                                        onsubmit="return confirm('Are you sure you want to approve this leave request?')">
                                         @csrf
                                         <button type="submit" class="btn-approved">Approved</button>
                                     </form>
 
+                                    {{-- Reject --}}
                                     <button type="button" class="btn-reject"
                                         onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
                                         Reject
@@ -167,41 +153,35 @@
                                         style="border-radius:8px; border:none; padding:20px; width:320px;">
                                         <form action="{{ route('leave.reject', $leq) }}" method="POST">
                                             @csrf
-                                            <p style="margin-top:0;"><strong>เหตุผลในการปฏิเสธ</strong></p>
+                                            <p style="margin-top:0;"><strong>Reason for rejection</strong></p>
                                             <textarea name="reject_reason" rows="4" required
                                                 style="width:100%; box-sizing:border-box;"
-                                                placeholder="ระบุเหตุผล..."></textarea>
+                                                placeholder="Enter reason..."></textarea>
 
                                             <div style="margin-top:12px; text-align:right;">
-                                                <button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button>
-                                                <button type="submit" class="btn-reject">ยืนยันปฏิเสธ</button>
+                                                <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+                                                <button type="submit" class="btn-reject">Confirm Reject</button>
                                             </div>
                                         </form>
                                     </dialog>
                                 </td>
-
-                            @elseif($leq->Status === 'Rejected')
-                                <td>
-                                    <form action="">
-                                        @csrf
-                                        <button type="submit">View More</a></button>
-                                    </form>
-                                </td>
-
+                            @elseif ($leq->Status === 'Rejected')
+                                <td>{{ $leq->reject_reason }}</td>
                             @else
                                 <td>-</td>
-
                             @endif
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-muted">ไม่มีข้อมูล</td>
+                            <td colspan="5" class="text-muted">No Data</td>
                         </tr>
                     @endforelse
                 </tbody>
 
             </table>
-
+        <a class="history-link" href="{{ route('HrEmployeeLeaveHistory') }}">
+            View All History →
+        </a>
         </div>
 
     </main>

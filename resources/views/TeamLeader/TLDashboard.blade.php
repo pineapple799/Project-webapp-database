@@ -17,6 +17,13 @@
             <h2>Attendance Overview</h2>
         </header>
         
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
+
         @if (session("success"))    
             <div class="flash-success">
                 {{session("success")}}
@@ -94,7 +101,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center;">ไม่มีข้อมูล</td>
+                                <td colspan="5" style="text-align: center;">No Projects</td>
                             </tr>
                         @endforelse
                     </tbody>

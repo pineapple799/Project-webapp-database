@@ -14,11 +14,20 @@
 <body>
 @include('TeamLeader.nav')
     <!-- Main -->
-    <main class="main">
+    
+        <main class="main">
+            
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
 
         <h1>Time Attendance System</h1>
         <p class="subtitle">Daily Time Attendance</p>
-
+        
 
         <div class="dashboard">
 
@@ -172,7 +181,7 @@
 
                     </table>
 
-                    <a class="history-link" href="#">
+                    <a class="history-link" href="{{ route("TLEmployeeLeaveHistory") }}">
                         View All History →
                     </a>
 
