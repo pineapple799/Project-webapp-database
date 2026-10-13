@@ -25,32 +25,54 @@ class EMPcontroller
         return view('Emp.EmpDashboard', compact('user'));
     }
 
+    
     public function attendance()
     {
         $employee = Auth::user();
+
+        if (!$employee instanceof Employee) {
+            abort(403);
+        }
 
         $Attendance = Attendance::where(
             'idEmployee',
             $employee->idEmployee
         )->get();
 
-        $Status = '';
+        $LeaveRequests = LeaveRequest::where(
+            'idEmployee',
+            $employee->idEmployee
+        )->get();
 
-        if (!$employee instanceof Employee) {
-            abort(403);
+        foreach ($Attendance as $atten) {
+
+            $date = \Carbon\Carbon::parse($atten->Date)->toDateString();
+
+            $onLeave = $LeaveRequests->contains(function ($leave) use ($date) {
+                return $leave->status === 'Approved'
+                    && $date >= $leave->start_date
+                    && $date <= $leave->end_date;
+            });
+
+            if ($onLeave) {
+                $atten->display_status = 'Leave';
+            } elseif (empty($atten->check_in)) {
+                $atten->display_status = 'Absent';
+            } elseif (\Carbon\Carbon::parse($atten->check_in)->format('H:i:s') <= '09:00:00') {
+                $atten->display_status = 'On Time';
+            } else {
+                $atten->display_status = 'Late';
+            }
         }
 
         $TaskAssigned = $employee
             ->taskAssignments()
             ->with('task')
             ->get();
-        $LeaveRequests = LeaveRequest::where(
-            'idEmployee',
-            $employee->idEmployee
-        )->get();
 
-        return view('Emp.EmpAttendance', compact('Attendance', 'TaskAssigned', 'LeaveRequests', 'employee'));
+        return view('Emp.EmpAttendance',compact('Attendance', 'TaskAssigned', 'LeaveRequests', 'employee'));
     }
+
 
     public function employeeAttendance(Request $request)
     {
@@ -262,7 +284,7 @@ class EMPcontroller
             ->filter(fn($a) => $a->task !== null)
             ->values();
 
-        // ดึงสถานะการส่งงานของพนักงานคนปัจจุบัน
+
         $taskIds = $allTasks->map(fn($a) => $a->task->getKey())
             ->unique()
             ->values();
@@ -272,7 +294,7 @@ class EMPcontroller
             ->get()
             ->keyBy('task_id');
 
-        // ถ้ายังไม่มีข้อมูลส่งงาน ให้ถือว่ายังอยู่ระหว่างดำเนินการ
+
         $allTasks->each(function ($assignment) use ($submissions) {
             $submission = $submissions->get($assignment->task->getKey());
 
@@ -281,7 +303,6 @@ class EMPcontroller
             );
         });
 
-        // นับสถานะจาก TaskSubmittion
         $InProgressCount = $allTasks->filter(
             fn($a) => $a->submissionStatus === 'in progress'
         )->count();
@@ -298,7 +319,6 @@ class EMPcontroller
             fn($a) => $a->submissionStatus === 'approved'
         )->count();
 
-        // กรองรายการงานตามสถานะที่เลือก
         $Tasks = $request->filled('status')
             ? $allTasks->filter(
                 fn($a) => $a->submissionStatus === strtolower(trim($request->status))
@@ -345,8 +365,6 @@ class EMPcontroller
 
         if ($request->hasFile('leave_document')) {
             $file = $request->file('leave_document');
-
-            // Store the PDF privately
             $path = $file->store('leave-documents', 'local');
 
             LeaveDocument::create([
