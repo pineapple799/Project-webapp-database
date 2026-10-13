@@ -22,14 +22,10 @@ class MDLeaveController
             ->paginate(10)
             ->withQueryString();
         $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
-            $leaveRequest->dates_display = sprintf(
-                '%s – %s',
-                Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),
-                Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
+            $leaveRequest->dates_display = sprintf('%s – %s',Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
             );
         });
         $leaveTypes = TypeLeave::orderBy('Type_Leave_Name')->get();
-
         return view('MD.MDLeave', compact('leaveRequests', 'leaveTypes'));
     }
 
@@ -41,21 +37,13 @@ class MDLeaveController
             'end_date' => 'required|date|after_or_equal:start_date',
             'reason' => 'required|string|max:500',
         ]);
-
         $employeeId = Auth::user()->idEmployee;
         $created = DB::transaction(function () use ($employeeId, $data): bool {
             Employee::where('idEmployee', $employeeId)->lockForUpdate()->firstOrFail();
-
-            $overlappingRequest = LeaveRequest::where('idEmployee', $employeeId)
-                ->whereIn('Status', ['Pending', 'Approved'])
-                ->whereDate('start_date', '<=', $data['end_date'])
-                ->whereDate('end_date', '>=', $data['start_date'])
-                ->exists();
-
+            $overlappingRequest = LeaveRequest::where('idEmployee', $employeeId)->whereIn('Status', ['Pending', 'Approved'])->whereDate('start_date', '<=', $data['end_date'])->whereDate('end_date', '>=', $data['start_date'])->exists();
             if ($overlappingRequest) {
                 return false;
             }
-
             LeaveRequest::create([
                 'idEmployee' => $employeeId,
                 'type_Leave_idtype_Leave' => $data['type_Leave_idtype_Leave'],
@@ -64,16 +52,11 @@ class MDLeaveController
                 'reason' => $data['reason'],
                 'Status' => 'Pending',
             ]);
-
             return true;
         });
-
         if (! $created) {
-            return back()
-                ->withInput()
-                ->withErrors(['start_date' => 'These dates overlap with a pending or approved leave request.']);
+            return back()->withInput()->withErrors(['start_date' => 'These dates overlap with a pending or approved leave request.']);
         }
-
         return redirect()->route('MDLeave')->with('success', 'Leave request submitted successfully.');
     }
 
@@ -91,13 +74,8 @@ class MDLeaveController
             ->paginate(15)
             ->withQueryString();
         $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
-            $leaveRequest->dates_display = sprintf(
-                '%s – %s',
-                Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),
-                Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
-            );
+            $leaveRequest->dates_display = sprintf('%s – %s',Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),Carbon::parse($leaveRequest->end_date)->format('d/m/Y'));
         });
-
         return view('MD.MDLeaveApprovals', compact('leaveRequests'));
     }
 
@@ -111,16 +89,12 @@ class MDLeaveController
             $leaveRequest->reject_reason = null;
             $leaveRequest->save();
         });
-
         return back()->with('success', 'Leave request approved successfully.');
     }
 
     public function MDLeaveReject(Request $request, string $id)
     {
-        $data = $request->validate([
-            'reject_reason' => 'required|string|max:500',
-        ]);
-
+        $data = $request->validate(['reject_reason' => 'required|string|max:500',]);
         DB::transaction(function () use ($id, $data): void {
             $leaveRequest = $this->pendingDepartmentLeave($id, true);
             $leaveRequest->Status = 'Rejected';
@@ -129,14 +103,11 @@ class MDLeaveController
             $leaveRequest->reject_reason = $data['reject_reason'];
             $leaveRequest->save();
         });
-
         return back()->with('success', 'Leave request rejected successfully.');
     }
-
     private function pendingDepartmentLeave(string $id, bool $lock = false): LeaveRequest
     {
         $employee = Auth::user();
-
         $query = LeaveRequest::where('idLeaveRequest', $id)
             ->where('Status', 'Pending')
             ->where('idEmployee', '!=', $employee->idEmployee)
@@ -144,12 +115,9 @@ class MDLeaveController
                 'Primary_Department_id',
                 $employee->Primary_Department_id
             ));
-
         if ($lock) {
             $query->lockForUpdate();
         }
-
         return $query->firstOrFail();
     }
-
 }

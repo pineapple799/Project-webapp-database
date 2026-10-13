@@ -12,7 +12,6 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-
         .reject-panel {
             flex-basis: 100%;
             margin-top: 4px;
@@ -21,24 +20,20 @@
             border-radius: 10px;
             background: #fff8f8;
         }
-
         .reject-panel[hidden] {
             display: none;
         }
-
         .reject-panel__title {
             margin: 0 0 4px;
             color: #26364a;
             font-size: 13px;
             font-weight: 700;
         }
-
         .reject-panel__hint {
             margin: 0 0 10px;
             color: #718096;
             font-size: 12px;
         }
-
         .reject-panel textarea {
             box-sizing: border-box;
             width: 100%;
@@ -50,14 +45,12 @@
             color: #26364a;
             resize: vertical;
         }
-
         .reject-panel__actions {
             display: flex;
             justify-content: flex-end;
             gap: 8px;
             margin-top: 10px;
         }
-
         .btn.reject-confirm {
             background: #c94c4c;
         }
@@ -70,15 +63,12 @@
             <div class="crumb">{{ auth()->user()->department->DepartmentName ?? 'Department' }} / Leave approvals</div>
             <div class="user">{{ auth()->user()->Employee_Fname }} {{ auth()->user()->Employee_Lname }}</div>
         </div>
-
         <div class="page-title">
             <h2>Leave approvals</h2>
             <p>Pending requests from employees in your department.</p>
         </div>
-
         @if (session('success')) <div class="alert">{{ session('success') }}</div> @endif
         @if (session('error')) <div class="alert" style="background:#ffeded;color:#c54a4a">{{ session('error') }}</div> @endif
-
         <section class="table-box">
             <table>
                 <thead><tr><th>Employee</th><th>Type</th><th>Leave dates</th><th>Reason</th><th>Actions</th></tr></thead>
