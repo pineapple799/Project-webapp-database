@@ -1,16 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Task Submissions</title>
-
+    <title>TL Management</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
+
 </head>
 
 <body>
@@ -18,230 +15,130 @@
     @include('TeamLeader.nav')
 
     <main class="main-content">
-
-        <!-- Header -->
+        
         <header class="header-section">
-            <h1>Task Submissions</h1>
-            <p>Review files and links submitted by your team members.</p>
+            <h1>TL Management</h1>
+            <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
         </header>
-
-        <!-- User Information -->
+        
         <div class="user-box">
             <div class="user-info">
-                <strong>
-                    {{ $user->Employee_Fname }}
-                    {{ $user->Employee_Lname }}
-                </strong>
-
-                <span>
-                    {{ $user->idEmployee }}
-                    {{ $user->role->Role_name }}
-                </span>
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
             </div>
         </div>
-
-        <!-- Success Message -->
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Error Message -->
-        @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
-        @endif
 
-        <!-- Submission Count -->
+        {{-- Statistics --}}
         <section class="stats-container">
+
             <div class="stat-card">
                 <div class="stat-info">
-                    <span class="stat-title">Submitted Tasks</span>
-                    <h2 class="stat-value">
-                        {{ $taskSubmissions->count() }}
-                    </h2>
+                    <span class="stat-title">Request</span>
+                    <h2 class="stat-value">{{$LEQ_count}}</h2>
                 </div>
             </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">Approval</span>
+                    <h2 class="stat-value">{{$LEQ_approved}}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">Reject</span>
+                    <h2 class="stat-value">{{$LEQ_reject}} </h2>
+                </div>
+            </div>
+
         </section>
 
-        <!-- Submissions Table -->
+        {{-- Table --}}
         <div class="table-card">
-
             <table class="attendance-table">
 
                 <thead>
                     <tr>
                         <th>Employee</th>
-                        <th>Task</th>
-                        <th>Description</th>
-                        <th>Submitted Date</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Reason</th>
                         <th>Status</th>
-                        <th>Submitted Work</th>
+                        <th>Management</th>
                     </tr>
                 </thead>
 
+
+                
+
                 <tbody>
-
-                    @forelse ($taskSubmissions as $submission)
-
-                        @php
-                            // ดึงข้อมูลพนักงานที่ส่งงาน
-                            $employee = \App\Models\Employee::where(
-                                'idEmployee',
-                                $submission->idEmployee
-                            )->first();
-
-                            // ดึงข้อมูลงานจากตาราง Task
-                            $task = \App\Models\Task::where(
-                                'idTask',
-                                $submission->task_id
-                            )->first();
-
-                            // รองรับชื่อคอลัมน์ทั้งแบบเก่าและแบบปัจจุบัน
-                            $filePath = $submission->file_path
-                                ?? $submission->file
-                                ?? null;
-
-                            $fileUrl = $submission->URL
-                                ?? $submission->file_url
-                                ?? null;
-
-                            $description = $submission->Description
-                                ?? $submission->submission
-                                ?? null;
-                        @endphp
-
+                    @forelse ($leaveRequests as $leq)
                         <tr>
-
-                            <!-- Employee -->
                             <td class="emp-profile">
-                                @if ($employee)
-                                    {{ $employee->Employee_Fname }}
-                                    {{ $employee->Employee_Lname }}
-
-                                    <br>
-
-                                    <small>
-                                        {{ $employee->idEmployee }}
-                                    </small>
-                                @else
-                                    Unknown Employee
-                                @endif
+                                {{ $leq->employee->Employee_Fname }} {{ $leq->employee->Employee_Lname }}
                             </td>
-
-                            <!-- Task -->
-                            <td>
-                                @if ($task)
-                                    <strong>
-                                        {{ $task->NameTask
-                                            ?? $task->Task_name
-                                            ?? 'Untitled Task' }}
-                                    </strong>
-
-                                    <br>
-
-                                    <small>
-                                        {{ $task->idTask }}
-                                    </small>
-                                @else
-                                    Task not found
-                                @endif
-                            </td>
-
-                            <!-- Description -->
                             <td class="text-muted">
-                                {{ $description ?: 'No description provided.' }}
+                                {{ \Carbon\Carbon::parse($leq->start_date)->format('d') }}
+                                -
+                                {{ \Carbon\Carbon::parse($leq->end_date)->format('d M') }}
                             </td>
-
-                            <!-- Submitted Date -->
                             <td class="text-muted">
-                                @if ($submission->submitted_at)
-                                    {{ \Carbon\Carbon::parse($submission->submitted_at)->format('d/m/Y') }}
-                                @else
-                                    -
-                                @endif
+                                {{$leq->typeLeave->Type_Leave_Name }}
                             </td>
+                            <td class="text-muted">{{ $leq->reason }}</td>
 
-                            <!-- Status -->
-                            <td>
-                                <span class="task-card-badge">
-                                    {{ $submission->status ?? 'Submitted' }}
-                                </span>
-                            </td>
+                            <td>{{ $leq->Status }}</td>
+                            @if ($leq->Status === 'Pending')
 
-                            <!-- Open File and URL -->
-                            <td class="management-buttons">
+                                <td class="management-buttons">
+                                    <form action="{{ route('TLleave.approved', $leq->idLeaveRequest)}}" method="POST"
+                                        style="display:inline;" onsubmit="return confirm('ยืนยันการอนุมัติใบลานี้หรือไม่?')">
 
-                                <!-- Open File -->
-                                @if ($filePath)
+                                        @csrf
+                                        <button type="submit" class="btn-approved">Approved</button>
+                                    </form>
 
-                                    <a
-                                        href="{{ asset('storage/' . ltrim($filePath, '/')) }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="btn-approved"
-                                        style="display:inline-block; text-decoration:none; margin:3px;"
-                                    >
-                                        <i class="fa-solid fa-file-arrow-up"></i>
-                                        Open File
-                                    </a>
-
-                                @else
-
-                                    <button
-                                        type="button"
-                                        disabled
-                                        style="margin:3px; opacity:0.5; cursor:not-allowed;"
-                                    >
-                                        <i class="fa-solid fa-file"></i>
-                                        No File
+                                    <button type="button" class="btn-reject"
+                                        onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
+                                        Reject
                                     </button>
 
-                                @endif
+                                    <dialog id="rejectModal{{ $leq->idLeaveRequest }}"
+                                        style="border-radius:8px; border:none; padding:20px; width:320px;">
+                                        <form action="{{ route('TLleave.reject', $leq) }}" method="POST">
+                                            @csrf
+                                            <p style="margin-top:0;"><strong>เหตุผลในการปฏิเสธ</strong></p>
+                                            <textarea name="reject_reason" rows="4" required
+                                                style="width:100%; box-sizing:border-box;"
+                                                placeholder="ระบุเหตุผล..."></textarea>
 
-                                <!-- Open URL -->
-                                @if ($fileUrl)
+                                            <div style="margin-top:12px; text-align:right;">
+                                                <button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button>
+                                                <button type="submit" class="btn-reject">ยืนยันปฏิเสธ</button>
+                                            </div>
+                                        </form>
+                                    </dialog>
+                                </td>
 
-                                    <a
-                                        href="{{ $fileUrl }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="btn-reject"
-                                        style="display:inline-block; text-decoration:none; margin:3px;"
-                                    >
-                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                        Open Link
-                                    </a>
+                            @elseif($leq->Status === 'Rejected')
+                                <td>{{ $leq->reject_reason }}</td>
+                            @else
+                                <td>-</td>
 
-                                @else
-
-                                    <button
-                                        type="button"
-                                        disabled
-                                        style="margin:3px; opacity:0.5; cursor:not-allowed;"
-                                    >
-                                        <i class="fa-solid fa-link"></i>
-                                        No Link
-                                    </button>
-
-                                @endif
-
-                            </td>
-
+                            @endif
                         </tr>
-
                     @empty
-
                         <tr>
-                            <td colspan="6" class="text-muted" style="text-align:center;">
-                                No task submissions found.
-                            </td>
+                            <td colspan="5" class="text-muted">Not Found</td>
                         </tr>
-
                     @endforelse
-
                 </tbody>
 
             </table>

@@ -200,6 +200,7 @@ public function MDProjectStore(Request $request)
             'Description' => $data['Description'] ?? null,
             'Deadline' => $data['Deadline'] ?? null,
             'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee_idEmployee'],
+            'AssignedByidEmployee' => $user->idEmployee ?? null,
         ]);
 
         ProjectTeam::create([

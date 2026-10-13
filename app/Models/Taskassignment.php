@@ -20,6 +20,7 @@ class TaskAssignment extends Model
         'idTaskAssignmentcol',
         'idTask',
         'idMember',
+        'AssignedByidEmployee',
     ];
 
     protected static function boot()
