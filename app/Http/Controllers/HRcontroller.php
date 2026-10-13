@@ -205,7 +205,7 @@ class HRcontroller
 
             $onTimeToday = 0;
             $totalLate = 0;
-            $onLeaveOrAbsent = 0;
+            $onLeaveOrAbsent = 0; 
 
             $allRows = []; // every employee, turned into a display-ready row
 
