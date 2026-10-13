@@ -258,7 +258,7 @@ class TLcontroller
                         'Deadline' => $taskData['deadline'],
                         'Description' => $taskData['description'],
                     ]);
-                }
+                    }
             });
 
             return redirect()->route('TLmyProject')->with('success', 'Tasks created successfully.');
@@ -278,38 +278,21 @@ class TLcontroller
             'team_id' => 'nullable|exists:Team,idTeam',
             'employees' => 'required|array|min:1',
             'employees.*' => 'required|distinct|exists:Employee,idEmployee',
+            
         ]);
 
         try {
             $user = Auth::user();
-
             DB::transaction(function () use ($validated, $user) {
+                $task = Task::where('idTask', $validated['task_id'])->firstOrFail();
+                $project = Project::where('idProject', $task->idProject)->where('ProjectleaderByEmployee_idEmployee',$user->idEmployee)->firstOrFail();
 
-                // 1. ค้นหา Task
-                $task = Task::where('idTask', $validated['task_id'])
-                    ->firstOrFail();
-
-                // 2. ตรวจสอบ Project
-                $project = Project::where('idProject', $task->idProject)
-                    ->where(
-                        'ProjectleaderByEmployee_idEmployee',
-                        $user->idEmployee
-                    )
-                    ->firstOrFail();
-
-                // 3. ค้นหาทีมที่เป็นของหัวหน้าคนปัจจุบัน
-                // และเชื่อมโยงกับ Project นี้
-                $teamQuery = Team::where(
-                    'Employee_idLeader',
-                    $user->idEmployee
-                )->whereHas('projects', function ($query) use ($project) {
+                $teamQuery = Team::where('Employee_idLeader',$user->idEmployee)->whereHas('projects', function ($query) use ($project) {
                     $query->where('Project.idProject', $project->idProject);
                 });
 
-                // รองรับทั้งชื่อ input Team และ team_id
-                $selectedTeam = $validated['Team']
-                    ?? $validated['team_id']
-                    ?? null;
+
+                $selectedTeam = $validated['Team'] ?? $validated['team_id'] ?? null;
 
                 if ($selectedTeam) {
                     $teamQuery->where('idTeam', $selectedTeam);
@@ -323,17 +306,10 @@ class TLcontroller
                     );
                 }
 
-                // 4. ค้นหาสมาชิกที่เลือกและยังอยู่ในทีม
-                $employeeIds = collect($validated['employees'])
-                    ->unique()
-                    ->values();
+                $employeeIds = collect($validated['employees'])->unique()->values();
 
-                $members = Member::where('Team_idTeam', $team->idTeam)
-                    ->whereNull('Left_at')
-                    ->whereIn('Employee_idEmployee', $employeeIds)
-                    ->get();
+                $members = Member::where('Team_idTeam', $team->idTeam)->whereNull('Left_at')->whereIn('Employee_idEmployee', $employeeIds)->get();
 
-                // ตรวจสอบว่าสมาชิกที่เลือกอยู่ในทีมจริงทุกคน
                 if (
                     $members->pluck('Employee_idEmployee')
                         ->unique()
@@ -345,35 +321,23 @@ class TLcontroller
                 }
 
                 $memberIds = $members->pluck('idMember');
+                TaskAssignment::where('idTask', $task->idTask)->whereNotIn('idMember', $memberIds)->delete();
 
-                // 5. ลบการมอบหมายเดิมที่ไม่ได้เลือกไว้
-                TaskAssignment::where('idTask', $task->idTask)
-                    ->whereNotIn('idMember', $memberIds)
-                    ->delete();
-
-                // 6. มอบหมายงานให้สมาชิกที่เลือก
                 foreach ($memberIds as $memberId) {
                     TaskAssignment::firstOrCreate([
                         'idTask' => $task->idTask,
                         'idMember' => $memberId,
+                        'AssignedByidEmployee' => $user->idEmployee,
                     ]);
                 }
 
-                // 7. เปลี่ยนสถานะ Task
-                $task->update([
-                    'Status' => 'In Progress',
-                ]);
+                $task->update(['Status' => 'In Progress',]);
             });
 
-            return redirect()
-                ->route('TLassignTask')
-                ->with('success', 'AssignTask Success');
+            return redirect()->route('TLassignTask')->with('success', 'AssignTask Success');
 
         } catch (\Throwable $e) {
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', 'Something Error: ' . $e->getMessage());
+            return redirect()->back()->withInput()->with('error', 'Something Error: ' . $e->getMessage());
         }
     }
 
@@ -385,7 +349,7 @@ class TLcontroller
             'Status' => 'Approved',
             'hr_received_by' => $user->idEmployee,
         ]);
-        return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
+        return back()->with('success', "success");
     }
 
     public function reject(Request $request, LeaveRequest $leaveRequest)
@@ -401,7 +365,7 @@ class TLcontroller
             'hr_received_by' => $user->idEmployee,
             'reject_reason' => $request->reject_reason,
         ]);
-        return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
+        return back()->with('success', "success");
     }
 
 

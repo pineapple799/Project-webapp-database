@@ -22,7 +22,7 @@ class Project extends Model
         'Description',
         'ProjectleaderByEmployee_idEmployee',
         'Deadline',
-        'ProjectleaderByEmployee_idEmployee',
+        'AssignedByidEmployee',
     ];
 
     protected $casts = [
