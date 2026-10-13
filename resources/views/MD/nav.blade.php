@@ -15,6 +15,24 @@
             <span>Dashboard</span>
         </a>
 
+        <a href="{{ route('MDAttendance') }}"
+        class="{{ request()->routeIs('MDAttendance') ? 'active' : '' }}">
+            <i class="fa-solid fa-clock"></i>
+            <span>Attendance</span>
+        </a>
+
+        <a href="{{ route('MDLeave') }}"
+        class="{{ request()->routeIs('MDLeave') ? 'active' : '' }}">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Leave</span>
+        </a>
+
+        <a href="{{ route('MDLeaveApprovals') }}"
+        class="{{ request()->routeIs('MDLeaveApprovals') ? 'active' : '' }}">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Leave Approvals</span>
+        </a>
+
         <a href="{{ route('MDEmployee') }}"
         class="{{ request()->routeIs('MDEmployee') ? 'active' : '' }}">
             <i class="fa-solid fa-users"></i>
@@ -33,23 +51,6 @@
             <span>Project</span>
         </a>
 
-        <a href="{{ route('MDAttendance') }}"
-        class="{{ request()->routeIs('MDAttendance') ? 'active' : '' }}">
-            <i class="fa-solid fa-clock"></i>
-            <span>Attendance</span>
-        </a>
-
-        <a href="{{ route('MDLeave') }}"
-        class="{{ request()->routeIs('MDLeave') ? 'active' : '' }}">
-            <i class="fa-solid fa-calendar-days"></i>
-            <span>Leave</span>
-        </a>
-
-        <a href="{{ route('MDLeaveApprovals') }}"
-        class="{{ request()->routeIs('MDLeaveApprovals') ? 'active' : '' }}">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>Leave Approvals</span>
-        </a>
     </div>
 
     <div class="logout-box">

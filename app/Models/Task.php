@@ -23,6 +23,7 @@ class Task extends Model
         'Weight',
         'idProject',
         'Deadline',
+        'Description',
     ];
 
     protected $casts = [

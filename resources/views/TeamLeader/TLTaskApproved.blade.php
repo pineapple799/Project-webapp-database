@@ -85,17 +85,14 @@
                             </td>
                             <td>
                                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                    @if ($submission->file)
+                                    @if ($submission->file_path)
                                         <a href="{{ asset('storage/' . ltrim($submission->file, '/')) }}" class="view-more-btn"
                                             target="_blank" rel="noopener noreferrer">View File</a>
                                     @endif
-                                    @if ($submission->file_url)
-                                        <a href="{{ $submission->file_url }}" class="view-more-btn" target="_blank"
+                                    
+                                    @if ($submission->URL)
+                                        <a href="{{ $submission->URL }}" class="view-more-btn" target="_blank"
                                             rel="noopener noreferrer">Open URL</a>
-                                    @endif
-                                    @if (!$submission->file && !$submission->file_url)
-                                        <a href="{{ route('TLTaskSubmissionDetail', ['id' => $submission->getKey()]) }}"
-                                            class="view-more-btn">View More</a>
                                     @endif
                                 </div>
                             </td>

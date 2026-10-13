@@ -76,6 +76,8 @@
                 </thead>
 
 
+                
+
                 <tbody>
                     @forelse ($leaveRequests as $leq)
                         <tr>

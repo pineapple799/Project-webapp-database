@@ -98,7 +98,7 @@ class HRcontroller
                 'Status' => 'Approved',
                 'hr_received_by' => $user->idEmployee,
             ]);
-            return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
+            return back()->with('success', "Leave Request have been approved");
         }
 
     public function reject(Request $request , LeaveRequest $leaveRequest){
@@ -113,7 +113,7 @@ class HRcontroller
                 'hr_received_by' => $user->idEmployee,
                 'reject_reason' => $request->reject_reason,
             ]);
-            return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
+            return back()->with('success', "Leave quest have been rejected");
         }
 
     public function update(Request $request, $Employee){    
@@ -223,7 +223,7 @@ class HRcontroller
 
             $onTimeToday = 0;
             $totalLate = 0;
-            $onLeaveOrAbsent = 0;
+            $onLeaveOrAbsent = 0; 
 
             $allRows = []; // every employee, turned into a display-ready row
 

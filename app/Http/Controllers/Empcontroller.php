@@ -499,4 +499,3 @@ public function submitTask(Request $request, $id)
             ->with('success', 'Submission deleted successfully.');
     }
 }
-
