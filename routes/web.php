@@ -80,6 +80,8 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
         
         Route::post('/tl/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('TLleave.approved');
         Route::post('/tl/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('TLleave.reject');
+
+        // Route::get('/tl/tasksubmissions/{id}',[TLcontroller::class, 'taskSubmissionDetail'])->name('TLTaskSubmissionDetail');
         });
 
 // -------------------- MD (R003) --------------------
