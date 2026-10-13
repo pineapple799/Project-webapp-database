@@ -11,42 +11,76 @@
 <body>
     @include('HR.nav')
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+    @if (session("success"))    
+            <div class="flash-success">
+                {{session("success")}}
+            </div>
+        @elseif (session("error"))
+            <div class="flash-error">
+                {{session("error")}}
+            </div>
+        @endif
 
     <main class="main-content">
         <header class="header-section">
             <h1>HR Dashboard</h1>
             <p>Overview and detailed employee attendence history.</p>
         </header>
-
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
         <section class="stats-container">
+
+            {{-- Total Employees --}}
             <div class="stat-card">
+                <div class="icon-bg bg-blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Employees</span>
-                    <h2 class="stat-value">{{ $totalEmployee ?? '1,245' }}</h2>
+                    <h2 class="stat-value">{{ $totalEmployee }}</h2>
                 </div>
             </div>
+
+            {{-- On Time Today --}}
             <div class="stat-card">
+                <div class="icon-bg bg-light-blue">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
                 <div class="stat-info">
                     <span class="stat-title">On Time Today</span>
-                    <h2 class="stat-value">{{ $onTimeToday ?? '1,180' }}</h2>
+                    <h2 class="stat-value">{{ $onTimeToday }}</h2>
                 </div>
             </div>
+
+            {{-- Total Late --}}
             <div class="stat-card">
+                <div class="icon-bg bg-red">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
                 <div class="stat-info">
                     <span class="stat-title">Total Late</span>
-                    <h2 class="stat-value">{{ $totalLate ?? '42' }}</h2>
+                    <h2 class="stat-value">{{ $totalLate }}</h2>
                 </div>
             </div>
+
+            {{-- Absent / Leave --}}
             <div class="stat-card">
+                <div class="icon-bg bg-orange">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
                 <div class="stat-info">
                     <span class="stat-title">Absent/Leave</span>
-                    <h2 class="stat-value">{{ $leave ?? '23' }}</h2>
+                    <h2 class="stat-value">{{ $leave }}</h2>
                 </div>
             </div>
+
         </section>
+
 
         {{-- Filter Bar --}}
         <form method="GET" class="filter-card">

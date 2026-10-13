@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
 </head>
+
 <body>
     @include('TeamLeader.nav')
     <main class="main-content">
@@ -19,7 +20,7 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · Team Leader</span>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
             </div>
         </div>
 
@@ -72,10 +73,12 @@
                                 <small class="text-muted">{{ $submission->user_id }}</small>
                             </td>
                             <td>
-                                <div class="submission-description">{{ \Illuminate\Support\Str::limit($submission->submission ?? '-', 80) }}</div>
+                                <div class="submission-description">
+                                    {{ \Illuminate\Support\Str::limit($submission->submission ?? '-', 80) }}</div>
                             </td>
                             <td>
-                                <span class="submission-status {{ $status }}">{{ ucfirst(str_replace('_', ' ', $status)) }}</span>
+                                <span
+                                    class="submission-status {{ $status }}">{{ ucfirst(str_replace('_', ' ', $status)) }}</span>
                             </td>
                             <td>
                                 {{ $submission->submitted_at ? \Carbon\Carbon::parse($submission->submitted_at)->format('d/m/Y H:i') : '-' }}
@@ -83,37 +86,46 @@
                             <td>
                                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                     @if ($submission->file)
-                                        <a href="{{ asset('storage/' . ltrim($submission->file, '/')) }}" class="view-more-btn" target="_blank" rel="noopener noreferrer">View File</a>
+                                        <a href="{{ asset('storage/' . ltrim($submission->file, '/')) }}" class="view-more-btn"
+                                            target="_blank" rel="noopener noreferrer">View File</a>
                                     @endif
                                     @if ($submission->file_url)
-                                        <a href="{{ $submission->file_url }}" class="view-more-btn" target="_blank" rel="noopener noreferrer">Open URL</a>
+                                        <a href="{{ $submission->file_url }}" class="view-more-btn" target="_blank"
+                                            rel="noopener noreferrer">Open URL</a>
                                     @endif
                                     @if (!$submission->file && !$submission->file_url)
-                                        <a href="{{ route('TLTaskSubmissionDetail', ['id' => $submission->getKey()]) }}" class="view-more-btn">View More</a>
+                                        <a href="{{ route('TLTaskSubmissionDetail', ['id' => $submission->getKey()]) }}"
+                                            class="view-more-btn">View More</a>
                                     @endif
                                 </div>
                             </td>
                             <td>
                                 @if (strtolower($submission->status ?? '') === 'submitted')
                                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                        <form action="{{ route('TLTaskSubmissionApproved', ['id' => $submission->getKey()]) }}" method="POST" onsubmit="return confirm('Are you sure you want to approve this task submission?')">
+                                        <form action="{{ route('TLTaskSubmissionApproved', ['id' => $submission->getKey()]) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Are you sure you want to approve this task submission?')">
                                             @csrf
                                             <button type="submit" class="btn-approved">Approved</button>
                                         </form>
-                                        <button type="button" class="btn-reject" onclick="document.getElementById('{{ $rejectModalId }}').showModal()">Reject</button>
+                                        <button type="button" class="btn-reject"
+                                            onclick="document.getElementById('{{ $rejectModalId }}').showModal()">Reject</button>
                                     </div>
 
                                     <dialog id="{{ $rejectModalId }}">
-                                        <form action="{{ route('TLTaskSubmissionReject', ['id' => $submission->getKey()]) }}" method="POST">
+                                        <form action="{{ route('TLTaskSubmissionReject', ['id' => $submission->getKey()]) }}"
+                                            method="POST">
                                             @csrf
                                             <h3>Reject Task Submission</h3>
                                             <p>Please provide a reason for rejecting this submission.</p>
-                                            <textarea name="reject_reason" rows="4" maxlength="500" required placeholder="Enter rejection reason...">{{ old('reject_reason') }}</textarea>
+                                            <textarea name="reject_reason" rows="4" maxlength="500" required
+                                                placeholder="Enter rejection reason...">{{ old('reject_reason') }}</textarea>
                                             @error('reject_reason')
                                                 <p class="flash-message flash-error">{{ $message }}</p>
                                             @enderror
                                             <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
-                                                <button type="button" onclick="document.getElementById('{{ $rejectModalId }}').close()">Cancel</button>
+                                                <button type="button"
+                                                    onclick="document.getElementById('{{ $rejectModalId }}').close()">Cancel</button>
                                                 <button type="submit" class="btn-reject">Confirm Reject</button>
                                             </div>
                                         </form>
@@ -133,4 +145,5 @@
         </div>
     </main>
 </body>
+
 </html>

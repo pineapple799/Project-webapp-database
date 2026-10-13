@@ -19,48 +19,13 @@
         </header>
         @php $user = Auth::user() @endphp
         <div class="user-box">
-        <div class="user-info">
-            <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-            <span>{{ $user->idEmployee }} · Employee</span>
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
+            </div>
         </div>
-    </div>
         <form method="GET" action="{{ route('EmployeeEmployeeLeaveHistory') }}">
             <div class="filter-card">
-
-    <!-- Department -->
-    <div class="filter-group">
-        <label for="department">Department</label>
-
-        <select name="department" id="department" class="filter-select">
-            <option value="">All</option>
-
-            <option value="DM0001"
-                {{ request('department') == 'DM0001' ? 'selected' : '' }}>
-                ฝ่ายทรัพยากรบุคคล
-            </option>
-
-            <option value="DM0002"
-                {{ request('department') == 'DM0002' ? 'selected' : '' }}>
-                ฝ่ายเทคโนโลยีสารสนเทศ
-            </option>
-
-            <option value="DM0003"
-                {{ request('department') == 'DM0003' ? 'selected' : '' }}>
-                ฝ่ายการตลาด
-            </option>
-
-            <option value="DM0004"
-                {{ request('department') == 'DM0004' ? 'selected' : '' }}>
-                ฝ่ายการเงิน
-            </option>
-
-            <option value="DM0005"
-                {{ request('department') == 'DM0005' ? 'selected' : '' }}>
-                ฝ่ายปฏิบัติการ
-            </option>
-        </select>
-    </div>
-
 
     <!-- Status -->
     <div class="filter-group">

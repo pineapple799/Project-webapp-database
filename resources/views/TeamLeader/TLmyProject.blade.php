@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +20,10 @@
         <div class="user-box">
             <div class="user-info">
                 <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
-                <span>{{ $user->idEmployee }} · Employee</span>
+                <span>{{ $user->idEmployee }}  {{ $user->role->Role_name }}</span>
             </div>
         </div>
-        
+
         <section class="stats-container">
             <div class="stat-card">
                 <div class="stat-info">
@@ -50,25 +51,16 @@
 
         <section class="stat-container">
             @forelse($Projects as $project)
-                @if ($project->Status == 'In Progress' || $project->Status == 'Pending')
-                    <div class="stat-card">
-                        <a href="{{ route('TLaddTask', ['idProject' => $project['idProject']]) }}">
-                            <h2>{{ $project['Project_name'] }}</h2>
-                            <h4>Project ID: {{ $project['idProject'] }}</h4>
-                            <p>Description : {{ $project['Description'] }}</p>
-                            <h5 class="
-                                @if ($project->Status == "Pending")
-                                    Pending
-                                @elseif($project->Status == "In Progress")
-                                    In-progress
-                                @else
-                                    Completed
-                                @endif
-                            
-                                ">{{ $project['Status'] }}</h5>
-                        </a>
-                    </div>
-                @endif
+                <div class="stat-card">
+                    <a href="{{ route('TLaddTask', ['idProject' => $project->idProject]) }}">
+                        <h2>{{ $project->Project_name }}</h2>
+                        <h4>Project ID: {{ $project->idProject }}</h4>
+                        <p>Description : {{ $project->Description }}</p>
+                        <h5 class="{{ $project->Status == 'Pending' ? 'Pending' : 'In-progress' }}">
+                            {{ $project->Status }}
+                        </h5>
+                    </a>
+                </div>
             @empty
                 <h2>No Projects Found</h2>
             @endforelse

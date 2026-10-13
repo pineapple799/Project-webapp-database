@@ -4,17 +4,17 @@
     <p class="nav-subtitle">Employee Services</p>
     <ul>
         <li>
-            <a href="{{ route('EmpDashboard') }}" class="{{ request()->is('EmpDashboard') ? 'active' : '' }}">
+            <a href="{{ route('EmpDashboard') }}" class="{{ request()->routeIs('EmpDashboard') ? 'active' : '' }}">
                 <i class="fa-solid fa-clock"></i> Dashboard
             </a>
         </li>
         <li>
-            <a href="{{ route('EmpAttendance') }}" class="{{ request()->is('EmpAttendance') ? 'active' : '' }}">
+            <a href="{{ route('EmpAttendance') }}" class="{{ request()->routeIs('EmpAttendance') ? 'active' : '' }}">
                 <i class="fa-solid fa-chart-line"></i> Attendance
             </a>
         </li>
         <li>
-            <a href="{{ route('EmpTask') }}" class="{{ request()->is('EmpTask') ? 'active' : '' }}">
+            <a href="{{ route('EmpTask') }}" class="{{ request()->routeIs('EmpTask') ? 'active' : '' }}">
                 <i class="fa-solid fa-clipboard-list"></i> Tasks
             </a>
         </li>
@@ -33,3 +33,7 @@
         </form>
     </div>
 </nav>
+
+
+
+

@@ -11,9 +11,20 @@
 <body>
     @include('HR.nav')
     <main class="main-content">
-        <h1>Profile Overview</h1>
+        
+        <div class="header-section">
+            <h1 style="color: #153594;">Profile Overview</h1>
         <p>Manage your organizational information and personal details.</p>
 
+        </div>
+
+        @php $user = Auth::user(); @endphp
+        <div class="user-box">
+            <div class="user-info">
+                <strong>{{ $user->Employee_Fname }} {{ $user->Employee_Lname }}</strong>
+                <span>{{ $user->idEmployee }} {{ $user->role->Role_name }}</span>
+            </div>
+        </div>
         {{-- Profile Header --}}
         <div class="card-box profile-header">
             <div class="profile-header-left">
@@ -40,7 +51,7 @@
                     </div>
                     <div>
                         <span class="info-label">GENDER</span>
-                        <p class="info-value">{{ $employee->gender }}</p>
+                        <p class="info-value">{{ $employee->Gender }}</p>
                     </div>
                     <div>
                         <span class="info-label">NATIONAL ID NUMBER</span>
@@ -61,21 +72,35 @@
                 </div>
             </div>
 
+            
             <div class="profile-right-col">
-                <div class="card-box profile-right-col">
-                    <h3><span class="icon-badge icon-badge-purple"> <i class="fa-solid fa-building"></i></span>Employment Details</h3>
+                <div class="card-box profile-card employment-card">
+                    <h3>
+                        <span class="icon-badge icon-badge-purple">
+                            <i class="fa-solid fa-building"></i>
+                        </span>
+                        Employment Details
+                    </h3>
                     <hr>
+
                     <div class="info-grid">
                         <div>
                             <span class="info-label">DEPARTMENT</span>
-                            <p class="info-value">{{ $employee->department?->DepartmentName ?? 'No Department' }}</p>
+                            <p class="info-value">
+                                {{ $employee->department?->DepartmentName ?? 'No Department' }}
+                            </p>
                         </div>
+
                         <div>
                             <span class="info-label">POSITION</span>
-                            <p class="info-value">{{ $employee->role?->Role_name ?? 'No Position' }}</p>
+                            <p class="info-value">
+                                {{ $employee->role?->Role_name ?? 'No Position' }}
+                            </p>
                         </div>
                     </div>
                 </div>
+            </div>
+
         </div>
     </main>
 </body>

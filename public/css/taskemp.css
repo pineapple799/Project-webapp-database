@@ -3,7 +3,9 @@
    Reuses from emp.css: .dashboard-header, .dashboard-card,
    .card-header, .card-icon, .balance-number
    ========================================================= */
-
+body {
+    background-color: #f8f8ff ;
+}
 .dashboard-header p {
     max-width: 560px;
     line-height: 1.5;
@@ -244,10 +246,7 @@
     color: #475569;
 }
 
-/* Thai text support: Inter first, Thai glyphs fall back to Noto Sans Thai */
-* {
-    font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-}
+
 
 a.task-card-full {
     display: block;

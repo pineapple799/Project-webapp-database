@@ -3,7 +3,13 @@
     <head>
         @include('partials.head')
     </head>
-    <body style="background: linear-gradient(135deg, #153594 0%, #334eac 100%) !important; min-height: 100vh;">
+    <body style="
+    background:
+        radial-gradient(circle at 15% 20%, rgba(147, 170, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(99, 130, 240, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(191, 208, 255, 0.7) 0%, transparent 50%),
+        linear-gradient(135deg, #ffffff 0%, #e8eeff 100%) !important;
+    min-height: 100vh;">
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
             <div class="login-box">
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
