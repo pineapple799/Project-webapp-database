@@ -6,6 +6,7 @@
     <title>Employee Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
 </head>
 <body>
 @include('MD.nav')
@@ -101,7 +102,7 @@
                         <td>{{ $attendance->date_display }}</td>
                         <td>{{ $attendance->check_in ?? '-' }}</td>
                         <td>{{ $attendance->check_out ?? '-' }}</td>
-                        <td><span class="Status {{ $attendance->display_status_class }}">{{ $attendance->display_status }}</span></td>
+                        <td><x-attendance-status :status="$attendance->display_status" /></td>
                     </tr>
                 @empty
                     <tr>

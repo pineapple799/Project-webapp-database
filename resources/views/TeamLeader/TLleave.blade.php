@@ -100,6 +100,7 @@
                         <tr>
                             <th>Leave Date</th>
                             <th>Reason</th>
+                            <th>Document</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -114,6 +115,15 @@
                             </td>
                             <td>{{ $LeaveRequest->reason }}</td>
                             <td>
+                                @forelse ($LeaveRequest->documents as $document)
+                                    <a href="{{ route('leave.document', ['id' => $LeaveRequest->idLeaveRequest, 'documentId' => $document->idLeaveDocument]) }}" target="_blank" rel="noopener">
+                                        {{ $document->file_name }}
+                                    </a>
+                                @empty
+                                    —
+                                @endforelse
+                            </td>
+                            <td>
                                 @if ($LeaveRequest->Status === 'Approved')
                                     <span class="leave-Status leave-Status-approved"><i class="fa-solid fa-circle-check"></i> Approved</span>
                                 @elseif ($LeaveRequest->Status === 'Rejected')
@@ -125,7 +135,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="3" class="text-muted">No leave requests yet.</td>
+                            <td colspan="4" class="text-muted">No leave requests yet.</td>
                         </tr>
                         @endforelse
                     </tbody>

@@ -128,6 +128,7 @@
                                 <th>Leave Type</th>
                                 <th>Leave Dates</th>
                                 <th>Reason</th>
+                                <th>Document</th>
                                 <th>Status</th>
                                 <th>Notes</th>
                             </tr>
@@ -146,6 +147,15 @@
                                     <td>{{ $leaveRequest->dates_display }}</td>
                                     <td>{{ $leaveRequest->reason ?? '—' }}</td>
                                     <td>
+                                        @forelse ($leaveRequest->documents as $document)
+                                            <a href="{{ route('leave.document', ['id' => $leaveRequest->idLeaveRequest, 'documentId' => $document->idLeaveDocument]) }}" target="_blank" rel="noopener">
+                                                {{ $document->file_name }}
+                                            </a>
+                                        @empty
+                                            —
+                                        @endforelse
+                                    </td>
+                                    <td>
                                         <span class="Status {{
                                             $leaveRequest->Status === 'Approved'
                                                 ? 'green'
@@ -162,16 +172,13 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="empty">
+                                    <td colspan="6" class="empty">
                                         No leave requests yet.
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
-                </div>
-                <div class="pagination">
-                    {{ $leaveRequests->links() }}
                 </div>
             </section>
         </div>

@@ -36,19 +36,24 @@ class MDAttendanceController
     public function MDAttendanceClockIn()
     {
         $employeeId = Auth::user()->idEmployee;
-        $recorded = DB::transaction(function () use ($employeeId): bool {
+        $clockInTime = now()->format('H:i:s');
+        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+            return redirect()->route('MDAttendance')->with('error', 'Clock-in is available from 06:00 to 09:00.');
+        }
+
+        $recorded = DB::transaction(function () use ($employeeId, $clockInTime): bool {
             Employee::where('idEmployee', $employeeId)->lockForUpdate()->firstOrFail();
             $attendance = Attendance::where('idEmployee', $employeeId)->whereDate('Date', today())->lockForUpdate()->first();
             if ($attendance && $attendance->check_in) {
                 return false;
             }
             if ($attendance) {
-                $attendance->update(['check_in' => now()->format('H:i:s')]);
+                $attendance->update(['check_in' => $clockInTime]);
             } else {
                 Attendance::create([
                     'idEmployee' => $employeeId,
                     'Date' => today(),
-                    'check_in' => now()->format('H:i:s'),
+                    'check_in' => $clockInTime,
                 ]);
             }
             return true;

@@ -109,9 +109,9 @@ class MDEmployeeController
             }
         );
     }
-    $employees = $query->orderBy('Employee_Fname')->paginate(10)->withQueryString();
+    $employees = $query->orderBy('Employee_Fname')->get();
     $today = Carbon::today();
-    $employees->getCollection()->transform(function (Employee $employee) use ($today) {
+    $employees->transform(function (Employee $employee) use ($today) {
         $todayAttendance = $employee->attendances->first(function ($attendance) use ($today) {
             return Carbon::parse($attendance->Date)->isSameDay($today)&& $attendance->check_in !== null;
         });

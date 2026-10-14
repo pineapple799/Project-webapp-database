@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
     <title>Team Leader Dashboard</title>
 </head>
 
@@ -90,12 +92,12 @@
                                     {{ $attendance?->check_out ?? '-' }}
                                 </td>
                                 <td>
-                                    @if (!$attendance)
-                                        <span class="Status-badge Status-leave">No Data</span>
-                                    @elseif ($attendance->check_in >= '09:00:00')
-                                        <span class="Status-badge Status-late">Late</span>
+                                    @if (!$attendance || !$attendance->check_in)
+                                        <x-attendance-status status="Absent" />
+                                    @elseif ($attendance->check_in > '09:00:00')
+                                        <x-attendance-status status="Late" />
                                     @else
-                                        <span class="Status-badge Status-ontime">On-Time</span>
+                                        <x-attendance-status status="On Time" />
                                     @endif
                                 </td>
                             </tr>
@@ -126,19 +128,7 @@
                 <div class="stat-card project-card">
                     <div class="project-header">
                         <h2>{{ $project['Project_name'] }}</h2>
-                        @if ($project['Status'] === 'Completed')
-                            <span class="project-Status Status-completed">
-                                {{ $project['Status'] }}
-                            </span>
-                        @elseif ($project['Status'] === 'In Progress')
-                            <span class="project-Status Status-progress">
-                                {{ $project['Status'] }}
-                            </span>
-                        @else
-                            <span class="project-Status Status-pending">
-                                {{ $project['Status'] }}
-                            </span>
-                        @endif
+                        <x-resource-status :status="$project['Status'] ?? 'In Progress'" />
                     </div>
                     <div class="project-details">
                         <p><strong>Project ID:</strong>{{ $project['idProject'] }}</p>

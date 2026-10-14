@@ -70,7 +70,6 @@
                 </tbody>
             </table>
         </section>
-        <div class="pagination">{{ $leaveRequests->links() }}</div>
     </main>
     <script>
         document.querySelectorAll('[data-reject-toggle]').forEach((button) => {

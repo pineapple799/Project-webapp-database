@@ -6,6 +6,7 @@
     <title>Team</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
 </head>
 <body>
 @include('MD.nav')
@@ -39,7 +40,7 @@
                     <td>{{ $team->leader->Employee_Fname ?? '-' }} {{ $team->leader->Employee_Lname ?? '' }}</td>
                     <td>{{ $team->members_count }} members</td>
                     <td>{{ $team->project_teams_count }} projects</td>
-                    <td><span class="status green">Active</span></td>
+                    <td><x-resource-status status="Active" /></td>
                     <td>
                         <div class="team-actions">
                             <a class="team-action team-action-edit" href="{{ route('MDTeamEdit', $team->idTeam) }}">Edit</a>
