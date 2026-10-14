@@ -53,7 +53,7 @@
                         @csrf
 
                         <button class="clock-in"
-                            @disabled($todayAttendance?->check_in || now()->format('H:i:s') < '06:00:00' || now()->format('H:i:s') > '09:00:00')>
+                            @disabled($todayAttendance?->check_in)>
 
                             ⇥
                             <span>Clock in</span>

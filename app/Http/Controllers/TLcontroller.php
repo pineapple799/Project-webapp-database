@@ -30,7 +30,9 @@ class TLcontroller
         if ($Teams->isEmpty()) {
             abort(403, 'Not Found');
         }
+
         $Team = $request->Team;
+
         if (!$Team || !$Teams->contains('idTeam', $Team)) {
             $Team = $Teams->first()->idTeam;
         }
@@ -177,7 +179,7 @@ class TLcontroller
                 'LeaveRequest.end_date',
                 'LeaveRequest.Status'
             )
-            // กรองเฉพาะของตัวเอง
+            
             ->where('LeaveRequest.idEmployee', '=', $user->idEmployee);
 
         if ($request->filled('status')) {
@@ -562,7 +564,7 @@ class TLcontroller
         $employeeId = Auth::user()->idEmployee;
         $clockInTime = Carbon::now()->format('H:i:s');
 
-        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+        if ($clockInTime < '06:00:00') {
             return back()->with('error', 'Clock-in is available from 06:00 to 09:00.');
         }
 

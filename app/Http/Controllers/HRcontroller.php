@@ -512,7 +512,7 @@ class HRcontroller
         $employeeId = Auth::user()->idEmployee;
         $clockInTime = Carbon::now()->format('H:i:s');
 
-        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+        if ($clockInTime < '06:00:00' ) {
             return back()->with('error', 'Clock-in is available from 06:00 to 09:00.');
         }
 
