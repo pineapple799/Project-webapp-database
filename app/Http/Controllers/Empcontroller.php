@@ -364,7 +364,6 @@ class EMPcontroller
             LeaveDocument::create([
                 'file_name' => $file->getClientOriginalName(),
                 'file_path' => $path,
-                'uploaded_at' => now(),
                 'LeaveRequest_idLeaveRequest' => $leaveRequest->idLeaveRequest,
             ]);
         }

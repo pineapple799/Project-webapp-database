@@ -25,6 +25,13 @@
         </div>
         <div class="leave-grid">
 
+            @if ($errors->any())
+                <div style="color:#dc2626; margin-bottom:12px;">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
             {{-- Leave Request Form --}}
             <div class="leave-card">
                 <h2>Leave Request Form</h2>
@@ -42,7 +49,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Start Date</label>
-                            <input type="date" name="end_date" required>
+                            <input type="date" name="start_date" required>
                         </div>
                         <div class="form-group">
                             <label>To Date</label>
