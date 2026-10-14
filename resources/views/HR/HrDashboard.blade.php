@@ -158,7 +158,6 @@
             </div>
             <div class="pagination-buttons">
 
-                {{-- Previous button --}}
                 @if ($employeesPage->onFirstPage())
                     <button class="page-btn" disabled><i class="fa-solid fa-angle-left"></i></button>
                 @else

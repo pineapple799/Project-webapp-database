@@ -397,14 +397,12 @@ public function employeeLeaveHistory(Request $request)
             ->whereDate('Date', $today)
             ->first();
 
-        // Attendance ย้อนหลัง
         $recentAttendance = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->orderBy('Date', 'desc')
             ->limit(4)
             ->get();
 
-        // Attendance สัปดาห์นี้
         $weekAttendance = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->whereBetween('Date', [
@@ -428,13 +426,11 @@ public function employeeLeaveHistory(Request $request)
 
                 $totalMinutes += $minutes;
 
-                // ทำงานเกิน 8 ชั่วโมง = Overtime
                 if ($minutes > 480) {
                     $overtimeMinutes += $minutes - 480;
                 }
             }
 
-            // เข้างานหลัง 09:00 = Late
             if ($attendance->check_in) {
 
                 $checkIn = Carbon::parse($attendance->check_in);
@@ -463,7 +459,6 @@ public function employeeLeaveHistory(Request $request)
 
         $today = Carbon::today();
 
-        // เช็กว่าเข้างานวันนี้ไปแล้วหรือยัง
         $existing = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->whereDate('Date', $today)
@@ -473,7 +468,6 @@ public function employeeLeaveHistory(Request $request)
             return back()->with('error', 'You have already clocked in.');
         }
 
-        // หา ID ล่าสุด เช่น AD0072
         $lastAttendance = DB::table('Attendance')
             ->where('idAttendance', 'like', 'AD%')
             ->orderByDesc('idAttendance')
@@ -486,7 +480,6 @@ public function employeeLeaveHistory(Request $request)
             $newNumber = 1;
         }
 
-        // สร้าง ID เช่น AD0073
         $newAttendanceId = 'AD' . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
 
         DB::table('Attendance')->insert([

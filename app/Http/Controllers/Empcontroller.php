@@ -254,7 +254,6 @@ class EMPcontroller
                 'LeaveRequest.end_date',
                 'LeaveRequest.Status'
             )
-            // กรองเฉพาะของตัวเอง
             ->where('LeaveRequest.idEmployee', '=', $user->idEmployee);
 
         if ($request->filled('status')) {
@@ -386,24 +385,20 @@ public function taskShow($id)
 {
     $user = Auth::user();
 
-    // ตรวจสอบว่าพนักงานได้รับมอบหมายงานนี้
     $assignment = TaskAssignment::where('idTask', $id)
         ->whereHas('member', function ($query) use ($user) {
             $query->where('Employee_idEmployee', $user->idEmployee);
         })
         ->firstOrFail();
 
-    // ดึงข้อมูล Task และ Project จากตาราง Task
     $task = Task::with('project')
         ->where('idTask', $assignment->idTask)
         ->firstOrFail();
 
-    // ดึงข้อมูลการส่งงานของพนักงานคนปัจจุบัน
     $submission = TaskSubmittion::where('task_id', $task->idTask)
         ->where('idEmployee', $user->idEmployee)
         ->first();
 
-    // Status อ่านจากตาราง Task
     $status = $task->Status;
 
     return view('Emp.emp_task_detail', compact(
@@ -433,7 +428,6 @@ public function submitTask(Request $request, $id)
 
     $user = Auth::user();
 
-    // ตรวจสอบสิทธิ์พนักงานใน TaskAssignment
     $assignment = TaskAssignment::with('task')
         ->where('idTask', $id)
         ->whereHas('member', function ($query) use ($user) {
@@ -443,19 +437,16 @@ public function submitTask(Request $request, $id)
 
     $task = $assignment->task;
 
-    // ตรวจสอบว่า Task มีอยู่จริงในตาราง Task
     $taskId = $task->idTask;
 
     $taskCheck = Task::where('idTask', $taskId)->firstOrFail();
 
-    // ค้นหาข้อมูลการส่งงานเดิมของพนักงาน
     $existing = TaskSubmittion::where('task_id', $taskId)
         ->where('idEmployee', $user->idEmployee)
         ->first();
 
     $filePath = $existing?->file_path;
 
-    // อัปโหลดไฟล์ใหม่
     if ($request->hasFile('file')) {
         if ($filePath) {
             Storage::disk('public')->delete($filePath);
@@ -465,7 +456,6 @@ public function submitTask(Request $request, $id)
             ->store('task_submissions', 'public');
     }
 
-    // บันทึกข้อมูลการส่งงาน
     TaskSubmittion::updateOrCreate(
         [
             'task_id' => $taskId,
@@ -480,13 +470,11 @@ public function submitTask(Request $request, $id)
         ]
     );
 
-    // เปลี่ยน Status ในตาราง Task โดยตรง
     Task::where('idTask', $taskId)
         ->update([
             'Status' => 'Submitted',
         ]);
 
-    // ตรวจสอบค่าที่บันทึกจริงจากฐานข้อมูล
     $statusAfterUpdate = Task::where('idTask', $taskId)
         ->value('Status');
 
