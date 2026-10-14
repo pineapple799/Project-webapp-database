@@ -81,8 +81,8 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
         Route::get('/tl/leave', [TLcontroller::class, 'leave'])->name('TLLeaveSystem');
         Route::post('/tl/leave', [TLcontroller::class, 'leaveStore'])->name('TLleave.store');
         
-        Route::post('/tl/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('TLleave.approved');
-        Route::post('/tl/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('TLleave.reject');
+        Route::post('tl/leave/{leaveRequest}/approved', [TLcontroller::class, 'approved'])->name('TLleave.approved');
+        Route::post('tl/leave/{leaveRequest}/reject', [TLcontroller::class, 'reject'])->name('TLleave.reject');
 
         });
 

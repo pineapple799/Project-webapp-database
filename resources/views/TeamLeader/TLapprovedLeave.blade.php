@@ -122,7 +122,7 @@
 
                                     <dialog id="rejectModal{{ $leq->idLeaveRequest }}"
                                         style="border-radius:8px; border:none; padding:20px; width:320px;">
-                                        <form action="{{ route('TLleave.reject', $leq) }}" method="POST">
+                                        <form action="{{ route('TLleave.reject', $leq->idLeaveRequest) }}" method="POST">
                                             @csrf
                                             <p style="margin-top:0;"><strong>Reason for rejection</strong></p>
                                             <textarea name="reject_reason" rows="4" required

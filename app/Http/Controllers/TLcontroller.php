@@ -408,23 +408,29 @@ class TLcontroller
 
 
     public function rejectTask(Request $request, $id)
-    {
-        $request->validate(
-            ['reject_reason' => 'required|string|max:500',],
-            [
-                'reject_reason.required' => 'Please provide a reason for rejection.',
-                'reject_reason.max' => 'The rejection reason must not exceed 500 characters.',
-            ]
-        );
+{
+    $request->validate(
+        ['reject_reason' => 'required|string|max:500'],
+        [
+            'reject_reason.required' => 'Please provide a reason for rejection.',
+            'reject_reason.max' => 'The rejection reason must not exceed 500 characters.',
+        ]
+    );
 
-        $user = Auth::user();
-        $memberIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
+    $user = Auth::user();
+    $employeeIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
 
-        $submission = TaskSubmittion::whereKey($id)->whereIn('user_id', $memberIds)->firstOrFail();
-        $submission->update(['status' => 'Reject', 'reject_reason' => $request->reject_reason,]);
+    $submission = TaskSubmittion::whereKey($id)
+        ->whereIn('idEmployee', $employeeIds)   
+        ->firstOrFail();
 
-        return back()->with('success', 'Task submission rejected successfully.');
-    }
+    $submission->update([
+        'status' => 'Rejected',                 
+        'reject_reason' => $request->reject_reason,
+    ]);
+
+    return back()->with('success', 'Task submission rejected successfully.');
+}
 
 
 
@@ -433,14 +439,12 @@ class TLcontroller
 
     public function updateStatusIfAllSubmissionsApproved($taskId): bool
     {
-        // ค้นหา Task จากตาราง Task
-        $task = Task::where('idTask', $taskId)->first();
 
+        $task = Task::where('idTask', $taskId)->first();
         if (!$task) {
             return false;
         }
 
-        // ดึงรายชื่อพนักงานทั้งหมดที่ได้รับมอบหมายงานนี้
         $assignedEmployeeIds = TaskAssignment::with('member')
             ->where('idTask', $task->idTask)
             ->get()
@@ -451,12 +455,9 @@ class TLcontroller
             ->unique()
             ->values();
 
-        // ถ้าไม่มีผู้ได้รับมอบหมาย ไม่เปลี่ยนสถานะ
         if ($assignedEmployeeIds->isEmpty()) {
             return false;
         }
-
-        // ดึงรายชื่อพนักงานที่ได้รับอนุมัติแล้วจาก TaskSubmittion
         $approvedEmployeeIds = TaskSubmittion::where(
             'task_id',
             $task->idTask
@@ -466,12 +467,7 @@ class TLcontroller
             ->pluck('idEmployee')
             ->unique();
 
-        // เมื่อพนักงานทุกคนผ่านการอนุมัติ
-        if (
-            $approvedEmployeeIds->count()
-            === $assignedEmployeeIds->count()
-        ) {
-            // เปลี่ยนสถานะส่วนกลางของงานในตาราง Task
+        if ($approvedEmployeeIds->count()=== $assignedEmployeeIds->count()) {
             $task->update([
                 'Status' => 'Completed',
             ]);

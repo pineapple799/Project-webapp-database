@@ -100,15 +100,9 @@
                                 </td>
                                 <td>
                                     @if (!$attendance || !$attendance->check_in)
-<<<<<<< HEAD
-                                        <span class="Status-badge Status-leave">No Data</span>
-                                    @elseif ($attendance->check_in > '09:00:00')
-                                        <span class="Status-badge Status-late">Late</span>
-=======
                                         <x-attendance-status status="Absent" />
                                     @elseif ($attendance->check_in > '09:00:00')
                                         <x-attendance-status status="Late" />
->>>>>>> 70acf09f3bb1f6d5a17a4792e52bc3bf5a209fb6
                                     @else
                                         <x-attendance-status status="On Time" />
                                     @endif

@@ -86,10 +86,10 @@
                             <td>
                                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                     @if ($submission->file_path)
-                                        <a href="{{ asset('storage/' . ltrim($submission->file, '/')) }}" class="view-more-btn"
+                                        <a href="{{ asset('storage/' . ltrim($submission->file_path, '/')) }}" class="view-more-btn"
                                             target="_blank" rel="noopener noreferrer">View File</a>
                                     @endif
-                                    
+
                                     @if ($submission->URL)
                                         <a href="{{ $submission->URL }}" class="view-more-btn" target="_blank"
                                             rel="noopener noreferrer">Open URL</a>
