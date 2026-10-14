@@ -432,7 +432,6 @@ public function submitTask(Request $request, $id)
     $task = $assignment->task;
 
     $taskId = $task->idTask;
-
     $taskCheck = Task::where('idTask', $taskId)->firstOrFail();
 
     $existing = TaskSubmittion::where('task_id', $taskId)

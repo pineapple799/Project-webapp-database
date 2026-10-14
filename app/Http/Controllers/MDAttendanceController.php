@@ -31,7 +31,6 @@ class MDAttendanceController
                 ? Carbon::parse($attendance->check_out)->format('H:i')
                 : '—';
         });
-
         return view('MD.MDAttendance', compact('todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'));
     }
     public function MDAttendanceClockIn()

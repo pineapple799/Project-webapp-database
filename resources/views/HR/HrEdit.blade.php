@@ -202,113 +202,131 @@
         </div>
 
         <section class="form">
-            <form action="{{ route('HrUpdate', ['Employee' => $emp->idEmployee]) }}" method="POST">
-                @csrf
-                @method('PUT')
+    <form action="{{ route('HrUpdate', ['Employee' => $emp->idEmployee]) }}" method="POST">
+        @csrf
+        @method('PUT')
 
-                <h2>Personal Information</h2>
+        <h2>Personal Information</h2>
 
-                <div>
-                    <label for="employee_Fname">Employee ID</label>
-                    <input id="EmployeeId" type="text" name="EmployeeId"
-                        value="{{  $emp->idEmployee }}" disabled>
-                </div>
+        <div>
+            <label for="EmployeeId">Employee ID</label>
+            <input id="EmployeeId" type="text" name="EmployeeId"
+                value="{{ $emp->idEmployee }}" disabled>
+        </div>
 
-                <div>
-                    <label for="employee_Fname">First Name</label>
-                    <input id="employee_Fname" type="text" name="employee_Fname"
-                        value="{{ old('employee_Fname', $emp->Employee_Fname) }}">
-                </div>
+        <div>
+            <label for="card_id">Card ID</label>
+            <input id="card_id" type="text" name="card_id"
+                value="{{ old('card_id', $emp->card_id) }}">
+        </div>
 
-                <div>
-                    <label for="employee_Lname">Last Name</label>
-                    <input id="employee_Lname" type="text" name="employee_Lname"
-                        value="{{ old('employee_Lname', $emp->Employee_Lname) }}">
-                </div>
+        <div>
+            <label for="employee_Fname">First Name</label>
+            <input id="employee_Fname" type="text" name="employee_Fname"
+                value="{{ old('employee_Fname', $emp->Employee_Fname) }}">
+        </div>
 
-                <div>
-                    <label for="phone">Phone</label>
-                    <input id="phone" type="text" name="phone"
-                        value="{{ old('phone', $emp->phone) }}">
-                </div>
+        <div>
+            <label for="employee_Lname">Last Name</label>
+            <input id="employee_Lname" type="text" name="employee_Lname"
+                value="{{ old('employee_Lname', $emp->Employee_Lname) }}">
+        </div>
 
-                <div>
-                    <label for="email">Email</label>
-                    <input id="email" type="email" name="email"
-                        value="{{ old('email', $emp->email) }}">
-                </div>
+        <div>
+            <label for="phone">Phone</label>
+            <input id="phone" type="text" name="phone"
+                value="{{ old('phone', $emp->phone) }}">
+        </div>
 
-                <div>
-                    <label>Gender</label>
-                    <div class="gender-options">
-                        <label>
-                            <input type="radio" name="gender" value="Male"
-                                {{ old('gender', $emp->Gender) == 'Male' ? 'checked' : '' }}>
-                            Male
-                        </label>
+        <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email"
+                value="{{ old('email', $emp->email) }}">
+        </div>
 
-                        <label>
-                            <input type="radio" name="gender" value="Female"
-                                {{ old('gender', $emp->Gender) == 'Female' ? 'checked' : '' }}>
-                            Female
-                        </label>
+        <div>
+            <label>Gender</label>
+            <div class="gender-options">
+                <label>
+                    <input type="radio" name="gender" value="Male"
+                        {{ old('gender', $emp->Gender) == 'Male' ? 'checked' : '' }}>
+                    Male
+                </label>
 
-                        <label>
-                            <input type="radio" name="gender" value="Other"
-                                {{ old('gender', $emp->Gender) == 'Other' ? 'checked' : '' }}>
-                            Other
-                        </label>
-                    </div>
-                </div>
+                <label>
+                    <input type="radio" name="gender" value="Female"
+                        {{ old('gender', $emp->Gender) == 'Female' ? 'checked' : '' }}>
+                    Female
+                </label>
 
-                <div>
-                    <label for="role">Role</label>
-                    <select id="role" name="role">
-                        <option value="">-- Select --</option>
-                        <option value="R001" {{ old('role', $emp->idRole) == 'R001' ? 'selected' : '' }}>HR</option>
-                        <option value="R002" {{ old('role', $emp->idRole) == 'R002' ? 'selected' : '' }}>TL</option>
-                        <option value="R003" {{ old('role', $emp->idRole) == 'R003' ? 'selected' : '' }}>MD</option>
-                        <option value="R004" {{ old('role', $emp->idRole) == 'R004' ? 'selected' : '' }}>EMP</option>
-                    </select>
-                </div>
+                <label>
+                    <input type="radio" name="gender" value="Other"
+                        {{ old('gender', $emp->Gender) == 'Other' ? 'checked' : '' }}>
+                    Other
+                </label>
+            </div>
+        </div>
 
-                <div class="full-width">
-                    <label for="address">Address</label>
-                    <textarea id="address" name="address">{{ old('address', $emp->address) }}</textarea>
-                </div>
+        <div>
+            <label for="role">Role</label>
+            <select id="role" name="role">
+                <option value="">-- Select --</option>
+                <option value="R001" {{ old('role', $emp->idRole) == 'R001' ? 'selected' : '' }}>HR</option>
+                <option value="R002" {{ old('role', $emp->idRole) == 'R002' ? 'selected' : '' }}>TL</option>
+                <option value="R003" {{ old('role', $emp->idRole) == 'R003' ? 'selected' : '' }}>MD</option>
+                <option value="R004" {{ old('role', $emp->idRole) == 'R004' ? 'selected' : '' }}>EMP</option>
+            </select>
+        </div>
 
-                <div>
-                    <label for="department">Department</label>
-                    <select id="department" name="department">
-                        <option value="">-- Select --</option>
-                        <option value="DM0001" {{ old('department', $emp->Primary_Department_id) == 'DM0001' ? 'selected' : '' }}>Human Resources</option>
-                        <option value="DM0002" {{ old('department', $emp->Primary_Department_id) == 'DM0002' ? 'selected' : '' }}>IT</option>
-                        <option value="DM0003" {{ old('department', $emp->Primary_Department_id) == 'DM0003' ? 'selected' : '' }}>Marketing</option>
-                        <option value="DM0004" {{ old('department', $emp->Primary_Department_id) == 'DM0004' ? 'selected' : '' }}>Finance</option>
-                        <option value="DM0005" {{ old('department', $emp->Primary_Department_id) == 'DM0005' ? 'selected' : '' }}>Operations</option>
-                    </select>
-                </div>
+        <div class="full-width">
+            <label for="address">Address</label>
+            <textarea id="address" name="address">{{ old('address', $emp->address) }}</textarea>
+        </div>
 
-                <div>
-                    <label for="manager">Manager</label>
-                    <select id="manager" name="manager">
-                        <option value="">-- Select --</option>
-                        @foreach ($managers as $manager)
-                            <option value="{{ $manager->idEmployee }}"
-                                {{ old('manager', $emp->manager_id) == $manager->idEmployee ? 'selected' : '' }}>
-                                {{ $manager->Employee_Fname }} {{ $manager->Employee_Lname }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+        <div>
+            <label for="department">Department</label>
+            <select id="department" name="department">
+                <option value="">-- Select --</option>
+                <option value="DM0001" {{ old('department', $emp->Primary_Department_id) == 'DM0001' ? 'selected' : '' }}>Human Resources</option>
+                <option value="DM0002" {{ old('department', $emp->Primary_Department_id) == 'DM0002' ? 'selected' : '' }}>IT</option>
+                <option value="DM0003" {{ old('department', $emp->Primary_Department_id) == 'DM0003' ? 'selected' : '' }}>Marketing</option>
+                <option value="DM0004" {{ old('department', $emp->Primary_Department_id) == 'DM0004' ? 'selected' : '' }}>Finance</option>
+                <option value="DM0005" {{ old('department', $emp->Primary_Department_id) == 'DM0005' ? 'selected' : '' }}>Operations</option>
+            </select>
+        </div>
 
-                <div class="form-actions">
-                    <button type="submit" class="submit-btn">
-                        <i class="fa-solid fa-check"></i> Apply Changes
-                    </button>
-                </div>
-            </form>
-        </section>
+        <div>
+            <label for="manager">Manager</label>
+            <select id="manager" name="manager">
+                <option value="">-- Select --</option>
+                @foreach ($managers as $manager)
+                    <option value="{{ $manager->idEmployee }}"
+                        {{ old('manager', $emp->manager_id) == $manager->idEmployee ? 'selected' : '' }}>
+                        {{ $manager->Employee_Fname }} {{ $manager->Employee_Lname }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" form="delete-form"
+                style="padding:12px 24px; margin:0 12px; border:none; border-radius:9px; background:#dc2626; color:white; font-weight:700; cursor:pointer;">
+                Delete Employee
+            </button>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-check"></i> Apply Changes
+            </button>
+        </div>
+    </form>
+
+    <form id="delete-form"
+        action="{{ route('HrDelete', ['Employee' => $emp->idEmployee]) }}" method="POST"
+        onsubmit="return confirm('Are you sure you want to delete this employee?');" style="display:none;">
+        @csrf
+        @method('DELETE')
+    </form>
+</section>
 
     </main>
 </body>

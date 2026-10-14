@@ -1517,3 +1517,183 @@
 .project-delete-button { background: #c54a4a; border-color: #c54a4a; }
 .validation-list { margin: 8px 0 0; padding-left: 20px; }
 .team-members-title { margin-top: 20px; }
+.leave-document-list { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.leave-document-link { display: inline-flex; align-items: center; gap: 6px; color: #2878dc; font-size: 11px; overflow-wrap: anywhere; }
+.leave-document-link:hover { color: #1e64bd; text-decoration: underline; }
+
+/* Employee information page layout */
+.employee-page { width: 100%; }
+.employee-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    background: #fff;
+}
+.employee-header-left { display: flex; align-items: center; gap: 18px; }
+.employee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    background: #eaf3ff;
+    color: #2878dc;
+    font-size: 25px;
+    font-weight: 700;
+}
+.employee-header h2 { margin: 0 0 5px; color: #19385f; font-size: 24px; }
+.employee-header p { margin: 0; color: #8995a6; font-size: 13px; }
+.employee-id { padding: 8px 13px; border-radius: 7px; background: #f4f7fb; color: #536175; font-size: 12px; }
+.employee-content { padding: 26px 28px; border: 1px solid #e5eaf0; border-radius: 14px; background: #fff; }
+.info-title { margin: 0 0 20px; color: #31445f; font-size: 16px; font-weight: 700; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.info-item { min-width: 0; padding: 15px 16px; border: 1px solid #e7ebf1; border-radius: 10px; background: #fafbfd; }
+.info-item.full { grid-column: 1 / -1; }
+.info-label { display: block; margin-bottom: 7px; color: #8995a6; font-size: 11px; }
+.info-item .info-value { width: 100%; min-height: 20px; padding: 0; border: 0; background: transparent; color: #31445f; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.address-box { min-height: 48px; line-height: 1.6; white-space: pre-wrap; }
+.employee-actions { display: flex; justify-content: flex-end; margin-top: 22px; padding-top: 18px; border-top: 1px solid #edf0f4; }
+.back-button { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #eef1f5; color: #586579; font-size: 12px; }
+.back-button:hover { background: #e3e7ed; }
+
+@media (max-width: 700px) {
+    .employee-header { align-items: flex-start; flex-direction: column; padding: 20px; }
+    .employee-content { padding: 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-item.full { grid-column: auto; }
+}
+
+/* MD employee detail layout */
+.md-employee-profile,
+.md-attendance-summary,
+.md-attendance-history {
+    background: #fff;
+    border: 1px solid #e7ebf1;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(34, 55, 80, .03);
+}
+
+.md-employee-profile {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.2fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.md-employee-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.md-employee-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #eaf3ff;
+    color: #2878dc;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.md-employee-eyebrow {
+    margin: 0 0 5px;
+    color: #8995a6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.md-employee-identity h2 {
+    margin: 0 0 7px;
+    color: #19385f;
+    font-size: 20px;
+}
+
+.md-employee-id {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #f3f6fa;
+    color: #65748a;
+    font-size: 11px;
+}
+
+.md-employee-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.md-employee-contact div { min-width: 0; }
+.md-employee-contact span,
+.md-employee-contact strong { display: block; }
+.md-employee-contact span { margin-bottom: 5px; color: #8995a6; font-size: 11px; }
+.md-employee-contact strong { overflow-wrap: anywhere; color: #445166; font-size: 12px; font-weight: 600; }
+.md-detail-actions { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+
+.md-attendance-summary,
+.md-attendance-history { padding: 22px; margin-bottom: 22px; }
+
+.md-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.md-section-heading h3 { margin: 0 0 5px; color: #19385f; font-size: 16px; }
+.md-section-heading p { margin: 0; color: #8995a6; font-size: 12px; }
+.md-employee-stats { margin-bottom: 0; }
+
+.md-period-tabs {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #e7ebf1;
+    border-radius: 9px;
+    background: #f7f9fc;
+}
+
+.md-period-tabs a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #68768a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.md-period-tabs a:hover { color: #2878dc; }
+.md-period-tabs a.active { background: #2878dc; color: #fff; box-shadow: 0 2px 5px rgba(40, 120, 220, .2); }
+.md-attendance-history .table-box { overflow-x: auto; }
+
+@media (max-width: 1000px) {
+    .md-employee-profile { grid-template-columns: 1fr auto; }
+    .md-employee-contact { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 700px) {
+    .md-employee-profile,
+    .md-attendance-summary,
+    .md-attendance-history { padding: 17px; }
+    .md-employee-profile { grid-template-columns: 1fr; gap: 18px; }
+    .md-employee-contact { grid-column: auto; grid-row: auto; }
+    .md-section-heading { align-items: flex-start; flex-direction: column; }
+    .md-period-tabs { width: 100%; }
+    .md-period-tabs a { flex: 1; padding-inline: 6px; text-align: center; }
+}

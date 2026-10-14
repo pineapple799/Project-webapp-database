@@ -19,46 +19,42 @@
             {{ auth()->user()->Employee_Lname ?? '' }}
         </div>
     </div>
-    <div class="page-title">
-        <h2>Employee Details</h2>
-        <p>Attendance information and work history of this employee.</p>
-    </div>
-    <div class="form-box">
-        <p class="section-title">Employee Information</p>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>EMPLOYEE</label>
-                <div class="info-value">{{ $employee->Employee_Fname }}{{ $employee->Employee_Lname }}</div>
+    <section class="md-employee-profile">
+        <div class="md-employee-identity">
+            <div class="md-employee-avatar">
+                {{ strtoupper(substr($employee->Employee_Fname ?? '?', 0, 1)) }}
             </div>
-            <div class="form-group">
-                <label>EMPLOYEE ID</label>
-                <div class="info-value">{{ $employee->idEmployee }}</div>
-            </div>
-            <div class="form-group">
-                <label>EMAIL</label>
-                <div class="info-value">{{ $employee->email }}</div>
-            </div>
-            <div class="form-group">
-                <label>PHONE</label>
-                <div class="info-value">{{ $employee->phone ?? '-' }}</div>
+            <div>
+                <p class="md-employee-eyebrow">EMPLOYEE DETAILS</p>
+                <h2>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</h2>
+                <span class="md-employee-id">{{ $employee->idEmployee }}</span>
             </div>
         </div>
-    </div>
-    <div class="table-box attendance-period">
-        <div class="period-content">
-            <div class="period-info">
-                <strong class="period-title">Attendance Summary</strong>
-                <p class="period-description">Select the period you want to view.</p>
+        <div class="md-employee-contact">
+            <div>
+                <span>Email</span>
+                <strong>{{ $employee->email ?? '-' }}</strong>
             </div>
-            <div class="period-buttons">
-                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee,'period' => 'week']) }}"class="btn">Week</a>
-                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee,'period' => 'month']) }}"class="btn">Month</a>
-                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee,'period' => '6months']) }}"class="btn">6 Months</a>
+            <div>
+                <span>Phone</span>
+                <strong>{{ $employee->phone ?? '-' }}</strong>
             </div>
         </div>
-    </div>
-    <div class="cards">
+    </section>
 
+    <section class="md-attendance-summary">
+        <div class="md-section-heading">
+            <div>
+                <h3>Attendance Summary</h3>
+                <p>Review attendance totals and choose a reporting period.</p>
+            </div>
+            <nav class="md-period-tabs" aria-label="Attendance period">
+                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'week']) }}" class="{{ ($period ?? '') === 'week' ? 'active' : '' }}">Week</a>
+                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => 'month']) }}" class="{{ ($period ?? 'month') === 'month' ? 'active' : '' }}">Month</a>
+                <a href="{{ route('MDEmployeeDetail', ['id' => $employee->idEmployee, 'period' => '6months']) }}" class="{{ ($period ?? '') === '6months' ? 'active' : '' }}">6 Months</a>
+            </nav>
+        </div>
+        <div class="cards md-employee-stats">
         <div class="card">
             <div class="label">PRESENT</div>
             <div class="value">{{ $totalPresent }}</div>
@@ -79,8 +75,17 @@
             <div class="value">{{ $totalAbsent }}</div>
             <div class="small">Absent days</div>
         </div>
-    </div>
-    <div class="table-box">
+        </div>
+    </section>
+
+    <section class="md-attendance-history">
+        <div class="md-section-heading">
+            <div>
+                <h3>Attendance History</h3>
+                <p>Daily check-in and check-out records for the selected period.</p>
+            </div>
+        </div>
+        <div class="table-box">
         <table>
             <thead>
                 <tr>
@@ -92,24 +97,11 @@
             </thead>
             <tbody>
                 @forelse($attendances as $attendance)
-                    @php
-                        if (!$attendance->check_in) {
-                            $Status = 'Absent';
-                            $StatusClass = 'red';
-                        } elseif ($attendance->check_in <= '09:00:00') {
-                            $Status = 'On Time';
-                            $StatusClass = 'green';
-                        } else {
-                            $Status = 'Late';
-                            $StatusClass = 'yellow';
-                        }
-                    @endphp
                     <tr>
                         <td>{{ $attendance->date_display }}</td>
                         <td>{{ $attendance->check_in ?? '-' }}</td>
                         <td>{{ $attendance->check_out ?? '-' }}</td>
-                        <td><span class="Status {{ $StatusClass }}">{{ $Status }}</span>
-                        </td>
+                        <td><span class="Status {{ $attendance->display_status_class }}">{{ $attendance->display_status }}</span></td>
                     </tr>
                 @empty
                     <tr>
@@ -118,9 +110,10 @@
                 @endforelse
             </tbody>
         </table>
-    </div>
-    <div class="form-actions">
-        <a class="btn gray" href="{{ route('MDashboard') }}">Back to Employee</a>
+        </div>
+    </section>
+    <div class="md-detail-actions">
+        <a class="btn gray" href="{{ route('MDashboard') }}">Back to Employees</a>
     </div>
 </main>
 </body>

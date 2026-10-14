@@ -26,7 +26,7 @@
                 <div class="employee-header-left">
                     <div class="employee-avatar">{{ strtoupper(substr($employee->Employee_Fname, 0, 1)) }}</div>
                     <div>
-                        <h2>{{ $employee->Employee_Fname }}{{ $employee->Employee_Lname }}</h2>
+                        <h2>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</h2>
                         <p>Employee Information</p>
                     </div>
                 </div>

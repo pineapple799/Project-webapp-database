@@ -157,7 +157,6 @@
                                     </dialog>
                                 </td>
                                 @elseif ($leq->Status === 'Pending')
-                                {{ dd($leq->idRole) }}
                                 <td>-</td>
                             @elseif ($leq->Status === 'Rejected')
                                 <td>{{ $leq->reject_reason }}</td>

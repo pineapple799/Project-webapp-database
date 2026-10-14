@@ -190,117 +190,86 @@ class MDEmployeeController
                 $departmentId
             )->firstOrFail();
 
-        $period = $request->period ?? 'month';
-        if ($period == 'week') {
-            $startDate = Carbon::now()->startOfWeek();
-            $endDate = Carbon::now()->endOfWeek();
-        } elseif ($period == '6months') {
-            $startDate = Carbon::now()->subMonths(6)->startOfDay();
-            $endDate = Carbon::now()->endOfDay();
+        $period = in_array($request->period, ['week', 'month', '6months'], true)
+            ? $request->period
+            : 'month';
+        $today = Carbon::today();
+        $endDate = $today->copy()->endOfDay();
+
+        if ($period === 'week') {
+            $startDate = $today->copy()->startOfWeek();
+        } elseif ($period === '6months') {
+            $startDate = $today->copy()->subMonths(6)->startOfDay();
         } else {
-            $startDate = Carbon::now()->startOfMonth();
-            $endDate = Carbon::now()->endOfMonth();
+            $startDate = $today->copy()->startOfMonth();
         }
-        $attendances = Attendance::where(
-            'idEmployee',
-            $id
-        )->whereBetween(
-            'Date',
-            [$startDate, $endDate]
-            )->orderByDesc('Date')->get();
 
-        $attendances->each(function (Attendance $attendance): void {
-            $attendance->date_display = $attendance->Date
-                ? Carbon::parse($attendance->Date)->format('d/m/Y'): '-';
-        });
+        // Scope both attendance and leave data to the employee on this page.
+        $attendances = Attendance::where('idEmployee', $employee->idEmployee)
+            ->whereBetween('Date', [$startDate, $endDate])
+            ->orderByDesc('Date')
+            ->get();
 
-        $totalPresent = $attendances->whereNotNull('check_in')->count();
-
-        $totalLate = $attendances->whereNotNull('check_in')->filter(function ($attendance) {
-
-        return $attendance->check_in > '09:00:00';
-
-            })->count();
-
-        $leaveRequests = LeaveRequest::where(
-            'idEmployee',
-            $id
-        )->where(function ($query) use (
-                $startDate,
-                $endDate
-            ) {
-                $query
-                    ->whereDate(
-                        'start_date',
-                        '<=',
-                        $endDate
-                    )
-                    ->whereDate(
-                        'end_date',
-                        '>=',
-                        $startDate
-                    );
-
-            })->get();
+        $leaveRequests = LeaveRequest::where('idEmployee', $employee->idEmployee)
+            ->where('Status', 'Approved')
+            ->whereDate('start_date', '<=', $endDate)
+            ->whereDate('end_date', '>=', $startDate)
+            ->get();
 
         $leaveDates = collect();
         foreach ($leaveRequests as $leave) {
-            $leaveStart = Carbon::parse(
-                $leave->start_date
-            );
-            $leaveEnd = Carbon::parse(
-                $leave->end_date
-            );
-            if ($leaveStart < $startDate) {
-                $leaveStart = $startDate->copy();
-            }
-            if ($leaveEnd > $endDate) {
-                $leaveEnd = $endDate->copy();
-            }
-            for (
-                $date = $leaveStart->copy();
-                $date->lte($leaveEnd);
-                $date->addDay()
-            ) {
-                $leaveDates->push(
-                    $date->format('Y-m-d')
-                );
+            $leaveStart = Carbon::parse($leave->start_date)->startOfDay()->max($startDate);
+            $leaveEnd = Carbon::parse($leave->end_date)->startOfDay()->min($today);
+
+            for ($date = $leaveStart->copy(); $date->lte($leaveEnd); $date->addDay()) {
+                $leaveDates->push($date->format('Y-m-d'));
             }
         }
+        $leaveDates = $leaveDates->unique()->values();
+        $leaveDateLookup = $leaveDates->flip();
 
-        $leaveDates = $leaveDates->unique();
-        $totalLeave = $leaveDates->count();
+        $attendances->each(function (Attendance $attendance) use ($leaveDateLookup): void {
+            $attendance->date_display = $attendance->Date
+                ? Carbon::parse($attendance->Date)->format('d/m/Y')
+                : '-';
+
+            $attendanceDate = Carbon::parse($attendance->Date)->format('Y-m-d');
+            $attendance->display_status = isset($leaveDateLookup[$attendanceDate])
+                ? 'Leave'
+                : (!$attendance->check_in
+                    ? 'Absent'
+                    : ($attendance->check_in <= '09:00:00' ? 'On Time' : 'Late'));
+            $attendance->display_status_class = match ($attendance->display_status) {
+                'Leave' => 'blue',
+                'Absent' => 'red',
+                'On Time' => 'green',
+                default => 'yellow',
+            };
+        });
 
         $presentDates = $attendances->whereNotNull('check_in')
-            ->map(function ($attendance) {
+            ->map(fn ($attendance) => Carbon::parse($attendance->Date)->format('Y-m-d'))
+            ->unique();
+        $lateDates = $attendances->whereNotNull('check_in')
+            ->filter(fn ($attendance) => $attendance->check_in > '09:00:00')
+            ->map(fn ($attendance) => Carbon::parse($attendance->Date)->format('Y-m-d'))
+            ->unique();
 
-                return Carbon::parse(
-                    $attendance->Date
-                )->format('Y-m-d');
-
-            })->unique();
+        $totalPresent = $presentDates->count();
+        $totalLate = $lateDates->count();
+        $totalLeave = $leaveDates->count();
 
         $workingDays = 0;
-
-        for (
-            $date = $startDate->copy();
-            $date->lte($endDate);
-            $date->addDay()
-        ) {
-
+        for ($date = $startDate->copy()->startOfDay(); $date->lte($today); $date->addDay()) {
             if ($date->isWeekday()) {
                 $workingDays++;
             }
         }
 
-        $totalAbsent =
-            $workingDays
-            - $presentDates->count()
-            - $leaveDates->count();
-
-        if ($totalAbsent < 0) {
-            $totalAbsent = 0;
-        }
+        $excusedOrAttendedDates = $presentDates->merge($leaveDates)->unique();
+        $totalAbsent = max(0, $workingDays - $excusedOrAttendedDates->filter(
+            fn ($date) => Carbon::parse($date)->isWeekday()
+        )->count());
         return view('MD.MDEmployeeDetail',compact('employee','attendances','totalPresent','totalLate','totalLeave','totalAbsent','period'));
     }
 

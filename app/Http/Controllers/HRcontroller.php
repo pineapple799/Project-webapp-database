@@ -21,20 +21,22 @@ use Illuminate\Support\Facades\Log;
 class HRcontroller
 {
 
-    public function addEmp(){
-            $managers = Employee::where('idRole', 'R002')->get();
-            $roles = Role::all() ;
-            $departments = Department::all();
-            $teams = Team::all();
+    public function addEmp()
+    {
+        $managers = Employee::where('idRole', 'R002')->get();
+        $roles = Role::all();
+        $departments = Department::all();
+        $teams = Team::all();
 
-            return view('HR.addEmp', compact('managers' , 'roles' , 'departments' ,'teams'));
-        }
+        return view('HR.addEmp', compact('managers', 'roles', 'departments', 'teams'));
+    }
 
-    public function dashboard(){
-            return view('HR.HrDashboard');
-        }
+    public function dashboard()
+    {
+        return view('HR.HrDashboard');
+    }
 
-    
+
     public function editdashboard(Request $request)
     {
         $query = Employee::leftJoin(
@@ -66,15 +68,17 @@ class HRcontroller
     }
 
 
-    public function edit($idEmployee){
-            $emp = Employee::findOrFail($idEmployee) ;
-            $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003' , 'R004'])->where('idEmployee', '!=', $emp->idEmployee)->get();
-                $roles = Role::whereIn('idRole', ['R001', 'R002', 'R003', 'R004'])->get();
+    public function edit($idEmployee)
+    {
+        $emp = Employee::findOrFail($idEmployee);
+        $managers = Employee::whereIn('idRole', ['R001', 'R002', 'R003', 'R004'])->where('idEmployee', '!=', $emp->idEmployee)->get();
+        $roles = Role::whereIn('idRole', ['R001', 'R002', 'R003', 'R004'])->get();
 
-            return view('HR.HrEdit' , compact('emp' , 'managers' , 'roles'));
-        }
+        return view('HR.HrEdit', compact('emp', 'managers', 'roles'));
+    }
 
-    public function management(Request $request){
+    public function management(Request $request)
+    {
         $query = LeaveRequest::with(['employee', 'typeLeave']);
         if ($request->filled('Status')) {
             $query->where('Status', $request->Status);
@@ -86,300 +90,325 @@ class HRcontroller
 
         $leaveRequests = $query->orderBy('start_date', 'desc')->get();
         $leaveType = Typeleave::orderBy('idtype_Leave', 'ASC')->get();
-        $LEQ_count    = LeaveRequest::whereNotIn('Status', ['Approved', 'Rejected'])->count();
+        $LEQ_count = LeaveRequest::whereNotIn('Status', ['Approved', 'Rejected'])->count();
         $LEQ_approved = LeaveRequest::where('Status', 'Approved')->count();
-        $LEQ_reject   = LeaveRequest::where('Status', 'Rejected')->count();
+        $LEQ_reject = LeaveRequest::where('Status', 'Rejected')->count();
 
-        return view('HR.HrManagement', compact('leaveRequests','leaveType','LEQ_count','LEQ_approved','LEQ_reject'));
-}
-    public function approved(LeaveRequest $leaveRequest){
-            $user = Auth::user();
-            $leaveRequest->update([
-                'Status' => 'Approved',
-                'hr_received_by' => $user->idEmployee,
-            ]);
+        return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
+    }
+    public function approved(LeaveRequest $leaveRequest)
+    {
+        $user = Auth::user();
+        $leaveRequest->update([
+            'Status' => 'Approved',
+            'hr_received_by' => $user->idEmployee,
 
-            return back()->with('success', "Leave Request have been approved");
-        }
+        ]);
 
-    public function reject(Request $request , LeaveRequest $leaveRequest){
-            $request->validate([
-                'reject_reason' => 'required|string|max:500',
-            ]);
+        return back()->with('success', "Leave Request have been approved");
+    }
 
-            $user = Auth::user();
-            $leaveRequest->update([
-                'Status' => 'Rejected',
-                'hr_received_at' => now(),
-                'hr_received_by' => $user->idEmployee,
-                'reject_reason' => $request->reject_reason,
-            ]);
-            return back()->with('success', "Leave quest have been rejected");
-        }
+    public function reject(Request $request, LeaveRequest $leaveRequest)
+    {
+        $request->validate([
+            'reject_reason' => 'required|string|max:500',
+        ]);
 
-    public function update(Request $request, $Employee){    
-        
-            $emp = Employee::findOrFail($Employee);
-            $request -> validate([
-                'employee_Fname' => 'required|string|max:45',
-                'employee_Lname' => 'required|string|max:45',
-                'phone' => 'required|string|max:13',
-                'email' => 'required|email',
-                'gender' => 'nullable|string|max:10',
-                'address' => 'nullable|string',
-            ]);
-            
-            $emp->Employee_Fname = $request->employee_Fname;
-            $emp->Employee_Lname = $request->employee_Lname;
-            $emp->phone = $request->phone;
-            $emp->email = $request->email;
-            $emp->gender = $request->gender;
-            $emp->address = $request->address;
-            $emp->save();
+        $user = Auth::user();
+        $leaveRequest->update([
+            'Status' => 'Rejected',
+            'hr_received_at' => now(),
+            'hr_received_by' => $user->idEmployee,
+            'reject_reason' => $request->reject_reason,
+        ]);
+        return back()->with('success', "Leave quest have been rejected");
+    }
 
-            return redirect()->route('HrEditDashboard')->with('success', 'successfully');
-        }
+    public function update(Request $request, $Employee)
+    {
+
+        $user = Auth::user();
+        $emp = Employee::findOrFail($Employee);
+        $request->validate([
+            'employee_Fname' => 'required|string|max:45',
+            'employee_Lname' => 'required|string|max:45',
+            'phone' => 'required|string|max:13',
+            'email' => 'required|email',
+            'gender' => 'nullable|string|max:10',
+            'address' => 'nullable|string',
+            'card_id' => 'nullable|string',
+            'edit_by' => 'nullable|string',
+
+        ]);
+
+        $emp->Employee_Fname = $request->employee_Fname;
+        $emp->Employee_Lname = $request->employee_Lname;
+        $emp->phone = $request->phone;
+        $emp->email = $request->email;
+        $emp->gender = $request->gender;
+        $emp->address = $request->address;
+        $emp->card_id = $request->card_id;
+        $emp->edit_by = $user->idEmployee;
+
+        $emp->save();
+
+        return redirect()->route('HrEditDashboard')->with('success', 'successfully');
+    }
+
+    public function HrDelete($Employee){
+    $emp = Employee::where('idEmployee', $Employee)->firstOrFail();
+    if ($emp->idEmployee === Auth::user()->idEmployee)
+        return back()->with('error', 'You cannot delete your own account.');
+    
+    $emp->forceDelete();
+
+    return redirect()->route('HrDashboard')->with('success', 'Employee deleted successfully.');
+    }
 
     public function Emp_store(Request $request)
-        {
-            try {
-                $validated = $request->validate([
-                    'employee_Fname' => 'required|string|max:45',
-                    'employee_Lname' => 'required|string|max:45',
-                    'phone' => 'required|string|max:15',
-                    'email' => 'required|email|unique:Employee,email',
-                    'password' => 'required|min:8|confirmed',
-                    'gender' => 'required|string',
-                    'address' => 'required|string',
-                    'manager_id' => 'required|string',
-                    'Primary_Department_id' => 'required|string',
-                    'idRole' => 'required|string',
-                ]);
+    {
+        try {
+            $validated = $request->validate([
+                'employee_Fname' => 'required|string|max:45',
+                'employee_Lname' => 'required|string|max:45',
+                'phone' => 'required|string|max:15',
+                'email' => 'required|email|unique:Employee,email',
+                'password' => 'required|min:8|confirmed',
+                'gender' => 'required|string',
+                'address' => 'required|string',
+                'manager_id' => 'required|string',
+                'Primary_Department_id' => 'required|string',
+                'idRole' => 'required|string',
+                'card_id' => 'required|string',
+            ]);
 
-                DB::beginTransaction();
-                $employee = new Employee();
+            DB::beginTransaction();
+            $employee = new Employee();
 
-                $lastNumber = Employee::selectRaw("MAX(CAST(SUBSTR(idEmployee, 4) AS INTEGER)) as max_number")->value('max_number');
-                $number = ($lastNumber ?? 0) + 1;
-                $employee->idEmployee ='EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
+            $lastNumber = Employee::selectRaw("MAX(CAST(SUBSTR(idEmployee, 4) AS INTEGER)) as max_number")->value('max_number');
+            $number = ($lastNumber ?? 0) + 1;
+            $employee->idEmployee = 'EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
 
-                $employee->Employee_Fname = $validated['employee_Fname'];
-                $employee->Employee_Lname = $validated['employee_Lname'];
-                $employee->phone = $validated['phone'];
-                $employee->email = $validated['email'];
-                $employee->gender = $validated['gender'];
-                $employee->manager_id = $validated['manager_id'];
-                $employee->password_hash =Hash::make($validated['password']);
-                $employee->Primary_Department_id =$validated['Primary_Department_id'];
-                $employee->address = $validated['address'];
-                $employee->idRole = $validated['idRole'];
-                $employee->save();
+            $employee->Employee_Fname = $validated['employee_Fname'];
+            $employee->Employee_Lname = $validated['employee_Lname'];
+            $employee->phone = $validated['phone'];
+            $employee->email = $validated['email'];
+            $employee->gender = $validated['gender'];
+            $employee->manager_id = $validated['manager_id'];
+            $employee->password_hash = Hash::make($validated['password']);
+            $employee->Primary_Department_id = $validated['Primary_Department_id'];
+            $employee->address = $validated['address'];
+            $employee->idRole = $validated['idRole'];
+            $employee->card_id = $validated['card_id'];
+            $employee->save();
 
-                DB::commit();
-                return redirect()
-                    ->route('HrDashboard')
-                    ->with('success', 'success');
-            
-                    } catch (\Throwable $e) {
-                DB::rollBack();
-                return redirect()
-                    ->back()->withInput()->with('error','Something Error' . $e->getMessage());
-            }
+            DB::commit();
+            return redirect()
+                ->route('HrDashboard')
+                ->with('success', 'success');
+
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return redirect()
+                ->back()->withInput()->with('error', 'Something Error' . $e->getMessage());
         }
+    }
 
     public function hrDashboard(Request $request)
-        {
+    {
 
-            $dateFilter = $request->query('date_filter', 'today');
+        $dateFilter = $request->query('date_filter', 'today');
 
-            if ($dateFilter === 'yesterday') {
-                $today = Carbon::yesterday();
-            } elseif ($dateFilter === 'this_week') {
-                $today = Carbon::now()->startOfWeek(); 
-            } elseif ($dateFilter === 'this_month') {
-                $today = Carbon::now()->startOfMonth(); 
-            } elseif ($dateFilter === 'this_year') {
-                $today = Carbon::now()->startOfYear();
+        if ($dateFilter === 'yesterday') {
+            $today = Carbon::yesterday();
+        } elseif ($dateFilter === 'this_week') {
+            $today = Carbon::now()->startOfWeek();
+        } elseif ($dateFilter === 'this_month') {
+            $today = Carbon::now()->startOfMonth();
+        } elseif ($dateFilter === 'this_year') {
+            $today = Carbon::now()->startOfYear();
+        } else {
+            $today = Carbon::today();
+        }
+
+        $lateCutoff = '09:00:00';
+        $leaveApprovedStatus = 'Approved';
+
+
+        $todayAttendance = Attendance::whereDate('Date', $today)->get()->keyBy('idEmployee');
+        $todayLeave = LeaveRequest::where('Status', $leaveApprovedStatus)
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
+            ->get()
+            ->keyBy('idEmployee');
+
+
+        $allEmployees = Employee::with('department')->get();
+
+        $onTimeToday = 0;
+        $totalLate = 0;
+        $onLeaveOrAbsent = 0;
+
+        $allRows = [];
+
+        foreach ($allEmployees as $employee) {
+            $attendance = $todayAttendance->get($employee->idEmployee);
+            $onLeave = $todayLeave->has($employee->idEmployee);
+
+            if ($onLeave) {
+                $Status = 'Leave';
+                $StatusClass = 'Status-leave';
+                $onLeaveOrAbsent++;
+            } elseif ($attendance && $attendance->check_in > $lateCutoff) {
+                $Status = 'Late';
+                $StatusClass = 'Status-late';
+                $totalLate++;
+            } elseif ($attendance) {
+                $Status = 'On-time';
+                $StatusClass = 'Status-ontime';
+                $onTimeToday++;
             } else {
-                $today = Carbon::today();
+                $Status = 'Absent';
+                $StatusClass = 'Status-leave';
+                $onLeaveOrAbsent++;
             }
 
-            $lateCutoff = '09:00:00';
-            $leaveApprovedStatus = 'Approved';
+            $fullName = trim($employee->Employee_Fname . ' ' . $employee->Employee_Lname);
 
-
-            $todayAttendance = Attendance::whereDate('Date', $today)->get()->keyBy('idEmployee');
-            $todayLeave = LeaveRequest::where('Status', $leaveApprovedStatus)
-                ->whereDate('start_date', '<=', $today)
-                ->whereDate('end_date', '>=', $today)
-                ->get()
-                ->keyBy('idEmployee');
-
-
-            $allEmployees = Employee::with('department')->get();
-
-            $onTimeToday = 0;
-            $totalLate = 0;
-            $onLeaveOrAbsent = 0; 
-
-            $allRows = []; 
-
-            foreach ($allEmployees as $employee) {
-                $attendance = $todayAttendance->get($employee->idEmployee);
-                $onLeave = $todayLeave->has($employee->idEmployee);
-
-                if ($onLeave) {
-                    $Status = 'Leave';
-                    $StatusClass = 'Status-leave';
-                    $onLeaveOrAbsent++;
-                } elseif ($attendance && $attendance->check_in > $lateCutoff) {
-                    $Status = 'Late';
-                    $StatusClass = 'Status-late';
-                    $totalLate++;
-                } elseif ($attendance) {
-                    $Status = 'On-time';
-                    $StatusClass = 'Status-ontime';
-                    $onTimeToday++;
-                } else {
-                    $Status = 'Absent';
-                    $StatusClass = 'Status-leave';
-                    $onLeaveOrAbsent++;
-                }
-
-                $fullName = trim($employee->Employee_Fname.' '.$employee->Employee_Lname);
-
-                $clockIn = '-';
-                if ($attendance && $attendance->check_in) {
-                    $clockIn = Carbon::parse($attendance->check_in)->format('h:i A');
-                }
-
-                $clockOut = '-';
-                if ($attendance && $attendance->check_out) {
-                    $clockOut = Carbon::parse($attendance->check_out)->format('h:i A');
-                }
-
-                $allRows[] = [
-                    'initials' => $this->initials($fullName),
-                    'name' => $fullName,
-                    'emp_id' => $employee->idEmployee,
-                    'department_id' => $employee->Primary_Department_id,
-                    'department' => $employee->department->DepartmentName ?? null,
-                    'date' => $today->format('M d, Y'),
-                    'clock_in' => $clockIn,
-                    'clock_out' => $clockOut,
-                    'Status' => $Status,
-                    'Status_class' => $StatusClass,
-                ];
+            $clockIn = '-';
+            if ($attendance && $attendance->check_in) {
+                $clockIn = Carbon::parse($attendance->check_in)->format('h:i A');
             }
 
-            $search = $request->query('search');
-            $departmentFilter = $request->query('department');
-            $StatusFilter = $request->query('Status');
-
-            $filteredRows = [];
-
-            foreach ($allRows as $row) {
-                if ($search && ! str_contains(strtolower($row['name']), strtolower($search))
-                    && ! str_contains(strtolower($row['emp_id']), strtolower($search))) {
-                    continue; 
-                }
-
-                if ($departmentFilter && $row['department_id'] !== $departmentFilter) {
-                    continue;
-                }
-
-                if ($StatusFilter && $row['Status'] !== $StatusFilter) {
-                    continue;
-                }
-
-                $filteredRows[] = $row;
+            $clockOut = '-';
+            if ($attendance && $attendance->check_out) {
+                $clockOut = Carbon::parse($attendance->check_out)->format('h:i A');
             }
 
-            $perPage = 10;
-            $currentPage = LengthAwarePaginator::resolveCurrentPage();
-            $pageItems = array_slice($filteredRows, ($currentPage - 1) * $perPage, $perPage);
-
-            $employeesPage = new LengthAwarePaginator(
-                $pageItems,
-                count($filteredRows),
-                $perPage,
-                $currentPage,
-                ['path' => $request->url()]
-            );
-
-
-            $employeesPage->appends($request->query());
-
-            return view('HR.HrDashboard', [
-                'attendances' => $pageItems, 
-                'employeesPage' => $employeesPage, 
-                'departments' => Department::orderBy('DepartmentName')->get(),
-                'totalEmployee' => number_format($allEmployees->count()),
-                'onTimeToday' => number_format($onTimeToday),
-                'totalLate' => number_format($totalLate),
-                'leave' => number_format($onLeaveOrAbsent),
-            ]);
+            $allRows[] = [
+                'initials' => $this->initials($fullName),
+                'name' => $fullName,
+                'emp_id' => $employee->idEmployee,
+                'department_id' => $employee->Primary_Department_id,
+                'department' => $employee->department->DepartmentName ?? null,
+                'date' => $today->format('M d, Y'),
+                'clock_in' => $clockIn,
+                'clock_out' => $clockOut,
+                'Status' => $Status,
+                'Status_class' => $StatusClass,
+            ];
         }
 
-    private function initials(?string $name): string
-        {
-            if (! $name) {
-                return '?';
+        $search = $request->query('search');
+        $departmentFilter = $request->query('department');
+        $StatusFilter = $request->query('Status');
+
+        $filteredRows = [];
+
+        foreach ($allRows as $row) {
+            if (
+                $search && !str_contains(strtolower($row['name']), strtolower($search))
+                && !str_contains(strtolower($row['emp_id']), strtolower($search))
+            ) {
+                continue;
             }
 
-            $parts = explode(' ', trim($name));
+            if ($departmentFilter && $row['department_id'] !== $departmentFilter) {
+                continue;
+            }
 
-            return strtoupper(substr($parts[0], 0, 1).substr($parts[1] ?? '', 0, 1));
+            if ($StatusFilter && $row['Status'] !== $StatusFilter) {
+                continue;
+            }
+
+            $filteredRows[] = $row;
         }
 
-public function employeeLeaveHistory(Request $request)
-{
-    $query = DB::table('LeaveRequest')
-        ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
-        ->join('Role', 'Employee.idRole', '=', 'Role.idRole')
-        ->join('type_Leave', 'LeaveRequest.type_Leave_idtype_Leave', '=', 'type_Leave.idtype_Leave')
-        ->select(
-            'Employee.idEmployee',
-            'Employee.Employee_Fname',
-            'Employee.Employee_Lname',
-            'Employee.idRole',
-            'Role.Role_name',
-            'type_Leave.Type_Leave_Name',
-            'LeaveRequest.start_date',
-            'LeaveRequest.end_date',
-            'LeaveRequest.Status'
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $pageItems = array_slice($filteredRows, ($currentPage - 1) * $perPage, $perPage);
+
+        $employeesPage = new LengthAwarePaginator(
+            $pageItems,
+            count($filteredRows),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url()]
         );
 
-    if ($request->filled('department')) {
-        $query->where('Employee.Primary_Department_id', $request->department);
+
+        $employeesPage->appends($request->query());
+
+        return view('HR.HrDashboard', [
+            'attendances' => $pageItems,
+            'employeesPage' => $employeesPage,
+            'departments' => Department::orderBy('DepartmentName')->get(),
+            'totalEmployee' => number_format($allEmployees->count()),
+            'onTimeToday' => number_format($onTimeToday),
+            'totalLate' => number_format($totalLate),
+            'leave' => number_format($onLeaveOrAbsent),
+        ]);
     }
 
-    if ($request->filled('Status')) {
-        $query->where('LeaveRequest.Status', $request->Status);
-    }
-
-    if ($request->filled('start_date')) {
-        $query->whereDate('LeaveRequest.start_date', '>=', $request->start_date);
-    }
-
-    if ($request->filled('end_date')) {
-        $query->whereDate('LeaveRequest.start_date', '<=', $request->end_date);
-    }
-
-    $attendances = $query
-        ->orderBy('LeaveRequest.start_date', 'desc')
-        ->paginate(10)
-        ->withQueryString();
-
-    return view('HR.HrEmployeeLeaveHistory', compact('attendances'));
-}
-    public function profileOverviewEmployee($id)
-        {
-            $employee = Employee::with(['department', 'role'])->findOrFail($id);
-            $fullname = trim($employee->Employee_Fname.' '.$employee->Employee_Lname);
-            $initials = $this->initials($fullname);
-            return view('HR.HrProfileOverviewEmployee', compact('employee', 'initials'));
+    private function initials(?string $name): string
+    {
+        if (!$name) {
+            return '?';
         }
+
+        $parts = explode(' ', trim($name));
+
+        return strtoupper(substr($parts[0], 0, 1) . substr($parts[1] ?? '', 0, 1));
+    }
+
+    public function employeeLeaveHistory(Request $request)
+    {
+        $query = DB::table('LeaveRequest')
+            ->join('Employee', 'LeaveRequest.idEmployee', '=', 'Employee.idEmployee')
+            ->join('Role', 'Employee.idRole', '=', 'Role.idRole')
+            ->join('type_Leave', 'LeaveRequest.type_Leave_idtype_Leave', '=', 'type_Leave.idtype_Leave')
+            ->select(
+                'Employee.idEmployee',
+                'Employee.Employee_Fname',
+                'Employee.Employee_Lname',
+                'Employee.idRole',
+                'Role.Role_name',
+                'type_Leave.Type_Leave_Name',
+                'LeaveRequest.start_date',
+                'LeaveRequest.end_date',
+                'LeaveRequest.Status'
+            );
+
+        if ($request->filled('department')) {
+            $query->where('Employee.Primary_Department_id', $request->department);
+        }
+
+        if ($request->filled('Status')) {
+            $query->where('LeaveRequest.Status', $request->Status);
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('LeaveRequest.start_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('LeaveRequest.start_date', '<=', $request->end_date);
+        }
+
+        $attendances = $query
+            ->orderBy('LeaveRequest.start_date', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('HR.HrEmployeeLeaveHistory', compact('attendances'));
+    }
+    public function profileOverviewEmployee($id)
+    {
+        $employee = Employee::with(['department', 'role'])->findOrFail($id);
+        $fullname = trim($employee->Employee_Fname . ' ' . $employee->Employee_Lname);
+        $initials = $this->initials($fullname);
+        return view('HR.HrProfileOverviewEmployee', compact('employee', 'initials'));
+    }
 
 
     public function hrAttendance()
