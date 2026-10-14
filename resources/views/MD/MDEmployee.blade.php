@@ -7,6 +7,7 @@
     <title>Employees</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
 </head>
 <body>
     @include('MD.nav')
@@ -52,18 +53,10 @@
                             <td>{{ $employee->email ?? '-' }}</td>
                             <td>{{ $employee->phone ?? '-' }}</td>
                             <td>
-                                @if ($employeeStatus == 'On Time')
-                                    <span class="Status green">On Time</span>
-                                @elseif ($employeeStatus == 'Late')
-                                    <span class="Status yellow">Late</span>
-                                @elseif ($employeeStatus == 'Leave')
-                                    <span class="Status blue">Leave</span>
-                                @else
-                                    <span class="Status red">Absent</span>
-                                @endif
+                                <x-attendance-status :status="$employeeStatus" />
                             </td>
                             <td>
-                                <a class="link" href="{{ route('MDEmployeeInfo', $employee->idEmployee) }}">
+                                <a class="team-action team-action-details" href="{{ route('MDEmployeeInfo', $employee->idEmployee) }}">
                                     View Details
                                 </a>
                             </td>
@@ -80,11 +73,6 @@
                 </tbody>
             </table>
         </div>
-        @if ($employees->hasPages())
-            <div class="pagination">
-                {{ $employees->withQueryString()->links() }}
-            </div>
-        @endif
     </main>
 </body>
 </html>

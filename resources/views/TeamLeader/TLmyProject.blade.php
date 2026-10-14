@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
     <title>My Projects</title>
 
 </head>
@@ -56,9 +57,7 @@
                         <h2>{{ $project->Project_name }}</h2>
                         <h4>Project ID: {{ $project->idProject }}</h4>
                         <p>Description : {{ $project->Description }}</p>
-                        <h5 class="{{ $project->Status == 'Pending' ? 'Pending' : 'In-progress' }}">
-                            {{ $project->Status }}
-                        </h5>
+                        <x-resource-status :status="$project->Status ?? 'In Progress'" />
                     </a>
                 </div>
             @empty

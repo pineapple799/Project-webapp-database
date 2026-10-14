@@ -6,6 +6,7 @@
     <title>Project</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
 </head>
 <body>
 @include('MD.nav')
@@ -47,14 +48,14 @@
                     <td>{{ $project->responsible->Employee_Fname ?? '-' }} {{ $project->responsible->Employee_Lname ?? '' }}</td>
                     <td>{{ $project->projectTeams->pluck('team.TeamName')->filter()->join(', ') ?: '-' }}</td>
                     <td>{{ $project->deadline_display }}</td>
-                    <td><span class="status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
+                    <td><x-resource-status :status="$project->Status ?? 'In Progress'" /></td>
                     <td>
                         <div class="project-row-actions">
-                            <a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a>
+                            <a class="team-action team-action-details" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a>
                             <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="link project-delete-link">Delete</button>
+                                <button type="submit" class="team-action team-action-delete">Delete</button>
                             </form>
                         </div>
                     </td>
@@ -64,9 +65,6 @@
             @endforelse
             </tbody>
         </table>
-        @if($projects instanceof \Illuminate\Pagination\LengthAwarePaginator)
-            <div class="pagination">{{ $projects->withQueryString()->links() }}</div>
-        @endif
     </div>
 </main>
 </body>

@@ -63,6 +63,14 @@ body {
     margin-top: 16px;
 }
 
+.clock-in-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #68768a;
+    font-size: 12px;
+    text-align: center;
+}
+
 .buttons button {
     width: 100%;
     height: 100px;

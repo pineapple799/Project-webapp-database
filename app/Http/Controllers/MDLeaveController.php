@@ -18,12 +18,11 @@ class MDLeaveController
     public function MDLeave()
     {
         $employeeId = Auth::user()->idEmployee;
-        $leaveRequests = LeaveRequest::with('typeLeave')
+        $leaveRequests = LeaveRequest::with(['typeLeave', 'documents'])
             ->where('idEmployee', $employeeId)
             ->orderByDesc('start_date')
-            ->paginate(10)
-            ->withQueryString();
-        $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
+            ->get();
+        $leaveRequests->each(function (LeaveRequest $leaveRequest): void {
             $leaveRequest->dates_display = sprintf('%s – %s',Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),Carbon::parse($leaveRequest->end_date)->format('d/m/Y')
             );
         });
@@ -38,15 +37,19 @@ class MDLeaveController
             'start_date' => 'required|date|after_or_equal:today',
             'end_date' => 'required|date|after_or_equal:start_date',
             'reason' => 'required|string|max:500',
+            'attachment' => 'nullable|file|mimes:pdf|max:20480',
         ]);
         $employeeId = Auth::user()->idEmployee;
-        $created = DB::transaction(function () use ($employeeId, $data): bool {
+        $file = $request->file('attachment');
+        $path = $file?->store('leave-documents', 'local');
+        try {
+        $created = DB::transaction(function () use ($employeeId, $data, $file, $path): bool {
             Employee::where('idEmployee', $employeeId)->lockForUpdate()->firstOrFail();
             $overlappingRequest = LeaveRequest::where('idEmployee', $employeeId)->whereIn('Status', ['Pending', 'Approved'])->whereDate('start_date', '<=', $data['end_date'])->whereDate('end_date', '>=', $data['start_date'])->exists();
             if ($overlappingRequest) {
                 return false;
             }
-            LeaveRequest::create([
+            $leaveRequest = LeaveRequest::create([
                 'idEmployee' => $employeeId,
                 'type_Leave_idtype_Leave' => $data['type_Leave_idtype_Leave'],
                 'start_date' => $data['start_date'],
@@ -54,9 +57,24 @@ class MDLeaveController
                 'reason' => $data['reason'],
                 'Status' => 'Pending',
             ]);
+            if ($file && $path) {
+                $leaveRequest->documents()->create([
+                    'file_name' => $file->getClientOriginalName(),
+                    'file_path' => $path,
+                ]);
+            }
             return true;
         });
+        } catch (\Throwable $exception) {
+            if ($path) {
+                Storage::disk('local')->delete($path);
+            }
+            throw $exception;
+        }
         if (! $created) {
+            if ($path) {
+                Storage::disk('local')->delete($path);
+            }
             return back()->withInput()->withErrors(['start_date' => 'These dates overlap with a pending or approved leave request.']);
         }
         return redirect()->route('MDLeave')->with('success', 'Leave request submitted successfully.');
@@ -73,9 +91,8 @@ class MDLeaveController
                 $employee->Primary_Department_id
             ))
             ->orderBy('start_date')
-            ->paginate(15)
-            ->withQueryString();
-        $leaveRequests->getCollection()->each(function (LeaveRequest $leaveRequest): void {
+            ->get();
+        $leaveRequests->each(function (LeaveRequest $leaveRequest): void {
             $leaveRequest->dates_display = sprintf('%s – %s',Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),Carbon::parse($leaveRequest->end_date)->format('d/m/Y'));
         });
         return view('MD.MDLeaveApprovals', compact('leaveRequests'));
@@ -99,6 +116,21 @@ class MDLeaveController
                 'X-Content-Type-Options' => 'nosniff',
             ]
         );
+    }
+
+    public function myLeaveDocument(string $id, string $documentId)
+    {
+        $document = LeaveDocument::where('idLeaveDocument', $documentId)
+            ->where('LeaveRequest_idLeaveRequest', $id)
+            ->whereHas('leaveRequest', fn ($query) => $query->where('idEmployee', Auth::user()->idEmployee))
+            ->firstOrFail();
+        $disk = Storage::disk('local');
+        abort_unless($disk->exists($document->file_path), 404);
+
+        return $disk->response($document->file_path, basename($document->file_name), [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function MDLeaveApprove(string $id)

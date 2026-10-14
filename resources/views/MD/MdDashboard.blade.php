@@ -7,6 +7,7 @@
     <title>Department Head Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
 </head>
 <body>
     @include('MD.nav')
@@ -93,11 +94,11 @@
                                 {{ $attendance->check_out ?? '-' }}
                             </td>
                             <td>
-                                <span class="Status {{ $attendance->display_status_class }}">{{ $attendance->display_status }}</span>
+                                <x-attendance-status :status="$attendance->display_status" />
                             </td>
                             <td>
                                 @if($attendance->employee)
-                                    <a class="link" href="{{ route('MDEmployeeDetail',['id' => $attendance->employee->idEmployee])}}">
+                                    <a class="team-action team-action-details" href="{{ route('MDEmployeeDetail',['id' => $attendance->employee->idEmployee])}}">
                                         View Details
                                     </a>
                                 @else

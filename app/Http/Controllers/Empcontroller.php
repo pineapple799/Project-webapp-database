@@ -56,12 +56,18 @@ class EMPcontroller
 
             if ($onLeave) {
                 $atten->display_status = 'Leave';
+
             } elseif (empty($atten->check_in)) {
                 $atten->display_status = 'Absent';
-            } elseif (\Carbon\Carbon::parse($atten->check_in)->format('H:i:s') <= '09:00:00') {
-                $atten->display_status = 'On Time';
+
             } else {
-                $atten->display_status = 'Late';
+                $checkIn = \Carbon\Carbon::parse($atten->check_in)->format('H:i:s');
+
+                if ($checkIn >= '06:00:00' && $checkIn <= '09:00:00') {
+                    $atten->display_status = 'On Time';
+                } else {
+                    $atten->display_status = 'Late';
+                }
             }
         }
 
@@ -132,9 +138,9 @@ class EMPcontroller
 
             if ($attendance->check_in) {
 
-                $checkIn = Carbon::parse($attendance->check_in);
+                $checkIn = Carbon::parse($attendance->check_in)->format('H:i:s');
 
-                if ($checkIn->format('H:i') > '09:00') {
+                if ($checkIn < '06:00:00' || $checkIn > '09:00:00') {
                     $lateCount++;
                 }
             }
@@ -156,6 +162,11 @@ class EMPcontroller
     public function clockIn(Request $request)
     {
         $employeeId = Auth::user()->idEmployee;
+        $clockInTime = Carbon::now()->format('H:i:s');
+
+        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+            return back()->with('error', 'Clock-in is available from 06:00 to 09:00.');
+        }
 
         $today = Carbon::today();
 
@@ -187,7 +198,7 @@ class EMPcontroller
             'idAttendance' => $newAttendanceId,
             'idEmployee' => $employeeId,
             'Date' => $today,
-            'check_in' => Carbon::now()->format('H:i:s'),
+            'check_in' => $clockInTime,
         ]);
 
         return back()->with('success', 'Clock in successful.');

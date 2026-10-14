@@ -8,6 +8,7 @@
     <title>Time Attendance System</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/EmployeeTimeAttendanceSystem.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
 </head>
 
@@ -52,13 +53,15 @@
                         @csrf
 
                         <button class="clock-in"
-                            {{ $todayAttendance?->check_in ? 'disabled' : '' }}>
+                            @disabled($todayAttendance?->check_in || now()->format('H:i:s') < '06:00:00' || now()->format('H:i:s') > '09:00:00')>
 
                             ⇥
                             <span>Clock in</span>
 
                         </button>
                     </form>
+
+                    <small class="clock-in-note">Clock-in available from 06:00 to 09:00.</small>
 
 
                     <form action="{{ route('HRattendance.clockOut') }}" method="POST">
@@ -147,24 +150,18 @@
                                 <td>
 
                                     @if(!$attendance->check_in)
-                                        <span class="status absent">
-                                            Absent
-                                        </span>
+                                        <x-attendance-status status="Absent" />
 
                                     @elseif(
                                         \Carbon\Carbon::parse($attendance->check_in)
                                         ->format('H:i') > '09:00'
                                     )
 
-                                        <span class="status late">
-                                            Late
-                                        </span>
+                                        <x-attendance-status status="Late" />
 
                                     @else
 
-                                        <span class="status ontime">
-                                            On Time
-                                        </span>
+                                        <x-attendance-status status="On Time" />
 
                                     @endif
 

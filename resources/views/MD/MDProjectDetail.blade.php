@@ -6,6 +6,7 @@
     <title>Project Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
 </head>
 <body>
     @include('MD.nav')
@@ -40,7 +41,7 @@
             </div>
             <div class="card">
                 <div class="label">STATUS</div>
-                <div class="value">{{ $project->Status ?? 'In Progress' }}</div>
+                <div class="value"><x-resource-status :status="$project->Status ?? 'In Progress'" /></div>
             </div>
             <div class="card">
                 <div class="label">RESPONSIBLE</div>
@@ -63,7 +64,7 @@
         </div>
         <div class="form-group">
             <label>STATUS</label>
-            <div class="info-value">{{ $project->Status ?? '-' }}</div>
+            <div class="info-value"><x-resource-status :status="$project->Status ?? 'In Progress'" /></div>
         </div>
         <div class="form-group">
             <label>DEADLINE</label>
@@ -203,7 +204,7 @@
             <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn project-delete-button">Delete Project</button>
+                <button type="submit" class="team-action team-action-delete">Delete Project</button>
             </form>
             <a href="{{ route('MDProject') }}" class="btn gray">Back to Projects</a>
         </div>

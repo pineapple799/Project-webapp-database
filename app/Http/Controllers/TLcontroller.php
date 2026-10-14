@@ -564,6 +564,11 @@ class TLcontroller
     public function clockIn(Request $request)
     {
         $employeeId = Auth::user()->idEmployee;
+        $clockInTime = Carbon::now()->format('H:i:s');
+
+        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+            return back()->with('error', 'Clock-in is available from 06:00 to 09:00.');
+        }
 
         $today = Carbon::today();
 
@@ -599,7 +604,7 @@ class TLcontroller
             'idAttendance' => $newAttendanceId,
             'idEmployee' => $employeeId,
             'Date' => $today,
-            'check_in' => Carbon::now()->format('H:i:s'),
+            'check_in' => $clockInTime,
         ]);
 
         return back()->with('success', 'Clock in successful.');
@@ -647,7 +652,7 @@ class TLcontroller
     public function leave()
     {
         $user = Auth::user();
-        $LeaveRequests = LeaveRequest::where('idEmployee', Auth::user()->idEmployee)->get();
+        $LeaveRequests = LeaveRequest::with('documents')->where('idEmployee', Auth::user()->idEmployee)->get();
         $leaveTypes = TypeLeave::all();
         return view('TeamLeader.TLleave', compact('LeaveRequests', 'leaveTypes', 'user'));
     }
@@ -661,16 +666,34 @@ class TLcontroller
                 'start_date' => 'required|date',
                 'end_date' => 'required|date|after_or_equal:start_date',
                 'reason' => 'required|string|max:500',
+                'leave_document' => 'nullable|file|mimes:pdf|max:20480',
             ]);
 
-            LeaveRequest::create([
-                'idEmployee' => Auth::user()->idEmployee,
-                'start_date' => $validated['start_date'],
-                'end_date' => $validated['end_date'],
-                'reason' => $validated['reason'],
-                'Status' => 'Pending',
-                'type_Leave_idtype_Leave' => $validated['type_Leave_idtype_Leave'],
-            ]);
+            $file = $request->file('leave_document');
+            $path = $file?->store('leave-documents', 'local');
+            try {
+                DB::transaction(function () use ($validated, $file, $path): void {
+                    $leaveRequest = LeaveRequest::create([
+                        'idEmployee' => Auth::user()->idEmployee,
+                        'start_date' => $validated['start_date'],
+                        'end_date' => $validated['end_date'],
+                        'reason' => $validated['reason'],
+                        'Status' => 'Pending',
+                        'type_Leave_idtype_Leave' => $validated['type_Leave_idtype_Leave'],
+                    ]);
+                    if ($file && $path) {
+                        $leaveRequest->documents()->create([
+                            'file_name' => $file->getClientOriginalName(),
+                            'file_path' => $path,
+                        ]);
+                    }
+                });
+            } catch (\Throwable $exception) {
+                if ($path) {
+                    Storage::disk('local')->delete($path);
+                }
+                throw $exception;
+            }
 
             return redirect()->route('TLLeaveSystem')->with('success', 'Leave request submitted.');
 
@@ -678,6 +701,21 @@ class TLcontroller
             //throw $th;
             return redirect()->back()->with('error', $th->getMessage());
         }
+    }
+
+    public function leaveDocument(string $id, string $documentId)
+    {
+        $document = LeaveDocument::where('idLeaveDocument', $documentId)
+            ->where('LeaveRequest_idLeaveRequest', $id)
+            ->whereHas('leaveRequest', fn ($query) => $query->where('idEmployee', Auth::user()->idEmployee))
+            ->firstOrFail();
+        $disk = Storage::disk('local');
+        abort_unless($disk->exists($document->file_path), 404);
+
+        return $disk->response($document->file_path, basename($document->file_name), [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 }
 
