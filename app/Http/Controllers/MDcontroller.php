@@ -22,16 +22,10 @@ class MDcontroller
         $currentEmployeeId = Auth::user()->idEmployee;
         $search = trim($request->input('search', ''));
         $Status = $request->input('Status', 'all');
-
-        // Total Employees in Department (excluding current MD)
         $totalEmployee = Employee::where(
             'Primary_Department_id',
             $departmentId
-        )
-            ->where('idEmployee', '!=', $currentEmployeeId)
-            ->count();
-
-        // Attendance List
+        )->where('idEmployee', '!=', $currentEmployeeId)->count();
         $query = Attendance::with('employee')
             ->whereHas('employee', function ($q) use (
                 $departmentId,
@@ -41,7 +35,6 @@ class MDcontroller
                     ->where('idEmployee', '!=', $currentEmployeeId);
             });
 
-        // Search Employee
         if ($search !== '') {
             $query->whereHas('employee', function ($q) use ($search) {
                 $q->where(function ($employee) use ($search) {
@@ -49,18 +42,15 @@ class MDcontroller
                         'Employee_Fname',
                         'like',
                         "%{$search}%"
-                    )
-                    ->orWhere(
+                    )->orWhere(
                         'Employee_Lname',
                         'like',
                         "%{$search}%"
-                    )
-                    ->orWhere(
+                    )->orWhere(
                         'idEmployee',
                         'like',
                         "%{$search}%"
-                    )
-                    ->orWhere(
+                    )->orWhere(
                         'email',
                         'like',
                         "%{$search}%"
@@ -69,7 +59,6 @@ class MDcontroller
             });
         }
 
-        // Attendance Status Filter
         if ($Status === 'on_time') {
             $query->whereNotNull('check_in')
                 ->whereTime('check_in', '<=', '09:00:00');
@@ -79,7 +68,6 @@ class MDcontroller
         } elseif ($Status === 'absent') {
             $query->whereNull('check_in');
         }
-
         $attendances = $query
             ->orderByDesc('Date')
             ->orderByDesc('idAttendance')
@@ -92,7 +80,6 @@ class MDcontroller
                 : '-';
         });
 
-        // On-Time Today
         $onTimeToday = Attendance::whereDate('Date', today())
             ->whereHas('employee', function ($q) use (
                 $departmentId,
@@ -105,7 +92,6 @@ class MDcontroller
             ->whereTime('check_in', '<=', '09:00:00')
             ->count();
 
-        // Late Today
         $totalLate = Attendance::whereDate('Date', today())
             ->whereHas('employee', function ($q) use (
                 $departmentId,
@@ -118,7 +104,6 @@ class MDcontroller
             ->whereTime('check_in', '>', '09:00:00')
             ->count();
 
-        // Leave Requests in Department
         $leave = LeaveRequest::whereHas(
             'employee',
             function ($q) use ($departmentId, $currentEmployeeId) {
@@ -127,15 +112,6 @@ class MDcontroller
             }
         )->count();
 
-        // Return Dashboard
-        return view('MD.MdDashboard', compact(
-            'totalEmployee',
-            'onTimeToday',
-            'totalLate',
-            'leave',
-            'attendances',
-            'search',
-            'Status'
-        ));
+        return view('MD.MdDashboard', compact('totalEmployee','onTimeToday','totalLate','leave','attendances','search','Status'));
     }
 }

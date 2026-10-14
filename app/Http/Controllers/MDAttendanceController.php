@@ -13,12 +13,8 @@ class MDAttendanceController
     public function MDAttendance()
     {
         $employeeId = Auth::user()->idEmployee;
-        $todayAttendance = Attendance::where('idEmployee', $employeeId)
-            ->whereDate('Date', today())
-            ->first();
-        $attendances = Attendance::where('idEmployee', $employeeId)
-            ->orderByDesc('Date')
-            ->get();
+        $todayAttendance = Attendance::where('idEmployee', $employeeId)->whereDate('Date', today())->first();
+        $attendances = Attendance::where('idEmployee', $employeeId)->orderByDesc('Date') ->get();
         $todayDate = Carbon::today()->format('d/m/Y');
         $clockInDisplay = $todayAttendance?->check_in
             ? Carbon::parse($todayAttendance->check_in)->format('H:i')
@@ -26,7 +22,6 @@ class MDAttendanceController
         $clockOutDisplay = $todayAttendance?->check_out
             ? Carbon::parse($todayAttendance->check_out)->format('H:i')
             : 'Not recorded';
-
         $attendances->each(function (Attendance $attendance): void {
             $attendance->date_display = $attendance->Date?->format('d/m/Y');
             $attendance->check_in_display = $attendance->check_in
@@ -37,27 +32,17 @@ class MDAttendanceController
                 : '—';
         });
 
-        return view('MD.MDAttendance', compact(
-            'todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'
-        ));
+        return view('MD.MDAttendance', compact('todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'));
     }
-
     public function MDAttendanceClockIn()
     {
         $employeeId = Auth::user()->idEmployee;
-
         $recorded = DB::transaction(function () use ($employeeId): bool {
             Employee::where('idEmployee', $employeeId)->lockForUpdate()->firstOrFail();
-
-            $attendance = Attendance::where('idEmployee', $employeeId)
-                ->whereDate('Date', today())
-                ->lockForUpdate()
-                ->first();
-
+            $attendance = Attendance::where('idEmployee', $employeeId)->whereDate('Date', today())->lockForUpdate()->first();
             if ($attendance && $attendance->check_in) {
                 return false;
             }
-
             if ($attendance) {
                 $attendance->update(['check_in' => now()->format('H:i:s')]);
             } else {
@@ -67,10 +52,8 @@ class MDAttendanceController
                     'check_in' => now()->format('H:i:s'),
                 ]);
             }
-
             return true;
         });
-
         return redirect()->route('MDAttendance')->with(
             $recorded ? 'success' : 'error',
             $recorded ? 'Clock-in recorded successfully.' : 'You have already clocked in today.'
@@ -81,24 +64,16 @@ class MDAttendanceController
     {
         $employeeId = Auth::user()->idEmployee;
         $recorded = DB::transaction(function () use ($employeeId): bool {
-            $attendance = Attendance::where('idEmployee', $employeeId)
-                ->whereDate('Date', today())
-                ->lockForUpdate()
-                ->first();
-
+            $attendance = Attendance::where('idEmployee', $employeeId)->whereDate('Date', today())->lockForUpdate()->first();
             if (! $attendance || ! $attendance->check_in || $attendance->check_out) {
                 return false;
             }
-
             $attendance->update(['check_out' => now()->format('H:i:s')]);
-
             return true;
         });
-
         return redirect()->route('MDAttendance')->with(
             $recorded ? 'success' : 'error',
             $recorded ? 'Clock-out recorded successfully.' : 'Clock in first, and make sure you have not already clocked out.'
         );
     }
-
 }

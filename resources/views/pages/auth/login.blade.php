@@ -1,6 +1,6 @@
 <x-layouts::auth :title="__('Log in')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('EIEI Company')" :description="__('Enter your email and password below to log in')" />
+        <x-auth-header :title="__('TeamFlow')" :description="__('Enter your email and password below to log in')" />
 
         <!-- Session Status -->
 

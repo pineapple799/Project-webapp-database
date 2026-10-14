@@ -194,7 +194,7 @@
         let debounceTimer;
 
         searchInput.addEventListener('input', function () {
-            clearTimeout(debounceTimer);
+            clearTimeout(debounceTimer); 
             debounceTimer = setTimeout(function () {
                 searchInput.form.submit();
             }, 500);

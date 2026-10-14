@@ -18,71 +18,24 @@
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>
     @endif
-
     <div class="cards">
         <div class="card"><div class="label">Total Projects</div><div class="value">{{ $totalProject }}</div></div>
         <div class="card"><div class="label">In Progress</div><div class="value">{{ $inProgress }}</div></div>
         <div class="card"><div class="label">Under Review / Due</div><div class="value">{{ $underReview }}</div></div>
         <div class="card"><div class="label">Completed</div><div class="value">{{ $completed }}</div></div>
     </div>
+    <form action="{{ route('MDProject') }}" method="GET" class="toolbar">
 
-    <form
-    action="{{ route('MDProject') }}"
-    method="GET"
-    class="toolbar"
->
-
-    <input
-        type="text"
-        name="search"
-        value="{{ $search }}"
-        placeholder="Search Project Name, Code or Lead..."
-    >
-
+    <input type="text" name="search" value="{{ $search }}"placeholder="Search Project Name, Code or Lead...">
     <select name="Status">
-        
-        <option value="">
-            All Status
-        </option>
-
-        <option
-            value="In Progress"
-            {{ $status == 'In Progress' ? 'selected' : '' }}
-        >
-            In Progress
-        </option>
-
-        <option
-            value="Review"
-            {{ $status == 'Review' ? 'selected' : '' }}
-        >
-            Review
-        </option>
-
-        <option
-            value="Completed"
-            {{ $status == 'Completed' ? 'selected' : '' }}
-        >
-            Completed
-        </option>
-
+        <option value="">All Status</option>
+        <option value="In Progress"{{ $status == 'In Progress' ? 'selected' : '' }}>In Progress</option>
+        <option value="Review" {{ $status == 'Review' ? 'selected' : '' }}>Review</option>
+        <option value="Completed" {{ $status == 'Completed' ? 'selected' : '' }}>Completed</option>
     </select>
-    <button
-    type="submit"
-    class="btn"
-    >
-    Search
-</button>
-
-    <a
-        href="{{ route('MDCreateProject') }}"
-        class="btn"
-    >
-        + Add Project
-    </a>
-
+    <button type="submit" class="btn">Search</button>
+    <a href="{{ route('MDCreateProject') }}" class="btn">+ Add Project</a>
 </form>
-
     <div class="table-box">
         <table>
             <thead><tr><th>PROJECT</th><th>CODE</th><th>RESPONSIBLE</th><th>TEAM</th><th>DEADLINE</th><th>STATUS</th><th>ACTION</th></tr></thead>
@@ -96,12 +49,12 @@
                     <td>{{ $project->deadline_display }}</td>
                     <td><span class="status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
                     <td>
-                        <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="project-row-actions">
                             <a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a>
                             <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="link" style="border:0;background:none;color:#c54a4a;cursor:pointer;padding:0;">Delete</button>
+                                <button type="submit" class="link project-delete-link">Delete</button>
                             </form>
                         </div>
                     </td>

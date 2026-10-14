@@ -31,35 +31,30 @@
             $user = Auth::user();
             $currentStatus = strtolower(trim(request('status', '')));
 
-            // รายการ TaskAssignment ทั้งหมด
             $allTasks = $allTasks ?? collect();
 
-            // อ่านสถานะจากตาราง Task เท่านั้น
             $statusOf = function ($assignment) {
                 return strtolower(trim((string) ($assignment->task->Status ?? '')));
             };
 
-            // นับจำนวนงาน In Progress
+
             $InProgressCount = $allTasks->filter(function ($assignment) use ($statusOf) {
                 return $statusOf($assignment) === 'in progress';
             })->count();
 
-            // นับจำนวนงาน Submitted
+
             $submittedCount = $allTasks->filter(function ($assignment) use ($statusOf) {
                 return $statusOf($assignment) === 'submitted';
             })->count();
 
-            // นับจำนวนงาน Complete โดยรองรับ Complete และ Completed
             $completeCount = $allTasks->filter(function ($assignment) use ($statusOf) {
                 return in_array($statusOf($assignment), ['complete', 'completed'], true);
             })->count();
 
-            // นับจำนวนงาน Reject
             $rejectCount = $allTasks->filter(function ($assignment) use ($statusOf) {
                 return in_array($statusOf($assignment), ['reject', 'rejected'], true);
             })->count();
 
-            // กรองรายการงานจาก Task.Status
             $Tasks = $allTasks->filter(function ($assignment) use ($currentStatus, $statusOf) {
                 $status = $statusOf($assignment);
 
@@ -148,27 +143,23 @@
             <div class="task-filter-tabs">
 
                 <a href="{{ request()->url() }}"
-                   class="task-filter-tab {{ $currentStatus === '' ? 'active' : '' }}">
+                    class="task-filter-tab {{ $currentStatus === '' ? 'active' : '' }}">
                     All ({{ $allTasks->count() }})
                 </a>
 
-                <a href="{{ request()->url() }}?status=In%20Progress"
-                   class="task-filter-tab {{ $currentStatus === 'in progress' ? 'active' : '' }}">
+                <a href="{{ request()->url() }}?status=In%20Progress" class="task-filter-tab {{ $currentStatus === 'in progress' ? 'active' : '' }}">
                     In Progress ({{ $InProgressCount }})
                 </a>
 
-                <a href="{{ request()->url() }}?status=Reject"
-                   class="task-filter-tab {{ in_array($currentStatus, ['reject', 'rejected'], true) ? 'active' : '' }}">
+                <a href="{{ request()->url() }}?status=Reject" class="task-filter-tab {{ in_array($currentStatus, ['reject', 'rejected'], true) ? 'active' : '' }}">
                     Reject ({{ $rejectCount }})
                 </a>
 
-                <a href="{{ request()->url() }}?status=Submitted"
-                   class="task-filter-tab {{ $currentStatus === 'submitted' ? 'active' : '' }}">
+                <a href="{{ request()->url() }}?status=Submitted" class="task-filter-tab {{ $currentStatus === 'submitted' ? 'active' : '' }}">
                     Submitted ({{ $submittedCount }})
                 </a>
 
-                <a href="{{ request()->url() }}?status=Complete"
-                   class="task-filter-tab {{ in_array($currentStatus, ['complete', 'completed'], true) ? 'active' : '' }}">
+                <a href="{{ request()->url() }}?status=Complete" class="task-filter-tab {{ in_array($currentStatus, ['complete', 'completed'], true) ? 'active' : '' }}">
                     Complete ({{ $completeCount }})
                 </a>
 
@@ -216,8 +207,7 @@
                         $normalizedStatus = strtolower($taskStatus);
                     @endphp
 
-                    <a href="{{ route('EmpTaskShow', $TaskAssign->task->idTask) }}"
-                       class="task-card-full">
+                    <a href="{{ route('EmpTaskShow', $TaskAssign->task->idTask) }}" class="task-card-full">
 
                         <!-- Status from Task table -->
                         <span class="task-card-badge">

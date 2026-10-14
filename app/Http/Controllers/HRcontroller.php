@@ -98,7 +98,8 @@ class HRcontroller
                 'Status' => 'Approved',
                 'hr_received_by' => $user->idEmployee,
             ]);
-            return back()->with('success', "Your leave request has been approved successfully.");
+
+            return back()->with('success', "Leave Request have been approved");
         }
 
     public function reject(Request $request , LeaveRequest $leaveRequest){
@@ -113,7 +114,7 @@ class HRcontroller
                 'hr_received_by' => $user->idEmployee,
                 'reject_reason' => $request->reject_reason,
             ]);
-            return back()->with('success', "Your leave request has been rejected successfully.");
+            return back()->with('success', "Leave quest have been rejected");
         }
 
     public function update(Request $request, $Employee){    
@@ -188,26 +189,25 @@ class HRcontroller
 
     public function hrDashboard(Request $request)
         {
-            // Work out which single date to check attendance/leave Status for,
-            // based on the dropdown selection (defaults to today).
+
             $dateFilter = $request->query('date_filter', 'today');
 
             if ($dateFilter === 'yesterday') {
                 $today = Carbon::yesterday();
             } elseif ($dateFilter === 'this_week') {
-                $today = Carbon::now()->startOfWeek(); // Monday of this week
+                $today = Carbon::now()->startOfWeek(); 
             } elseif ($dateFilter === 'this_month') {
-                $today = Carbon::now()->startOfMonth(); // 1st of this month
+                $today = Carbon::now()->startOfMonth(); 
             } elseif ($dateFilter === 'this_year') {
-                $today = Carbon::now()->startOfYear(); // Jan 1st of this year
+                $today = Carbon::now()->startOfYear();
             } else {
                 $today = Carbon::today();
             }
 
-            $lateCutoff = '09:00:00'; // after this time = "Late"
-            $leaveApprovedStatus = 'Approved'; // must match your LeaveRequest.Status value
+            $lateCutoff = '09:00:00';
+            $leaveApprovedStatus = 'Approved';
 
-            // Get today's attendance and leave records, keyed by employee ID
+
             $todayAttendance = Attendance::whereDate('Date', $today)->get()->keyBy('idEmployee');
             $todayLeave = LeaveRequest::where('Status', $leaveApprovedStatus)
                 ->whereDate('start_date', '<=', $today)
@@ -215,17 +215,14 @@ class HRcontroller
                 ->get()
                 ->keyBy('idEmployee');
 
-            // --------------------------------------------------
-            // STEP 1: Work out EVERY employee's Status today (needed for both
-            // the stat cards AND the Status filter dropdown)
-            // --------------------------------------------------
+
             $allEmployees = Employee::with('department')->get();
 
             $onTimeToday = 0;
             $totalLate = 0;
-            $onLeaveOrAbsent = 0;
+            $onLeaveOrAbsent = 0; 
 
-            $allRows = []; // every employee, turned into a display-ready row
+            $allRows = []; 
 
             foreach ($allEmployees as $employee) {
                 $attendance = $todayAttendance->get($employee->idEmployee);
@@ -275,9 +272,6 @@ class HRcontroller
                 ];
             }
 
-            // --------------------------------------------------
-            // STEP 2: Apply filters from the request (search box, department, Status)
-            // --------------------------------------------------
             $search = $request->query('search');
             $departmentFilter = $request->query('department');
             $StatusFilter = $request->query('Status');
@@ -287,7 +281,7 @@ class HRcontroller
             foreach ($allRows as $row) {
                 if ($search && ! str_contains(strtolower($row['name']), strtolower($search))
                     && ! str_contains(strtolower($row['emp_id']), strtolower($search))) {
-                    continue; // skip this row, doesn't match the search text
+                    continue; 
                 }
 
                 if ($departmentFilter && $row['department_id'] !== $departmentFilter) {
@@ -301,9 +295,6 @@ class HRcontroller
                 $filteredRows[] = $row;
             }
 
-            // --------------------------------------------------
-            // STEP 3: Paginate the FILTERED results manually (10 per page)
-            // --------------------------------------------------
             $perPage = 10;
             $currentPage = LengthAwarePaginator::resolveCurrentPage();
             $pageItems = array_slice($filteredRows, ($currentPage - 1) * $perPage, $perPage);
@@ -316,12 +307,12 @@ class HRcontroller
                 ['path' => $request->url()]
             );
 
-            // Keep the filters in the pagination links (?page=2&search=...) when you click Next/2/3 etc.
+
             $employeesPage->appends($request->query());
 
             return view('HR.HrDashboard', [
-                'attendances' => $pageItems, // just this page's rows for the table
-                'employeesPage' => $employeesPage, // paginator object, for the buttons
+                'attendances' => $pageItems, 
+                'employeesPage' => $employeesPage, 
                 'departments' => Department::orderBy('DepartmentName')->get(),
                 'totalEmployee' => number_format($allEmployees->count()),
                 'onTimeToday' => number_format($onTimeToday),

@@ -59,11 +59,7 @@
                             <td>{{ $atten->Date }}</td>
                             <td>{{ $atten->check_in ?? '-' }}</td>
                             <td>{{ $atten->check_out ?? '-' }}</td>
-                            <td>
-                                <span class="attendance-status normal">
-                                    Normal
-                                </span>
-                            </td>
+                            <td>{{ $atten->display_status }}</td>
                         </tr>
                     @endforeach
                 </tbody>

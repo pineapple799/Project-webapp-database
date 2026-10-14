@@ -15,24 +15,20 @@
         <div class="user">{{ auth()->user()->Employee_Fname ?? '' }}  {{ auth()->user()->Employee_Lname ?? '' }}</div>
     </div>
     <div class="page-title"><h2>Team</h2><p>Overview and structure of teams under your department.</p></div>
-
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>
     @endif
-
     <div class="cards">
         <div class="card"><div class="label">Total Teams</div><div class="value">{{ $totalteam }}</div></div>
         <div class="card"><div class="label">Total Members</div><div class="value">{{ $totalMembers }}</div></div>
         <div class="card"><div class="label">Active Projects</div><div class="value">{{ $totalProject }}</div></div>
         <div class="card"><div class="label">Team Leaders</div><div class="value">{{ $totalLeaders }}</div></div>
     </div>
-
     <form class="toolbar" method="GET">
         <input type="text" name="search" value="{{ $search }}" placeholder="Search Team ID, Name, or Lead...">
         <button class="btn" type="submit">Search</button>
         <a class="btn" href="{{ route('MDCreateTeam') }}">+ Add Team</a>
     </form>
-
     <div class="table-box">
         <table class="team-table">
             <thead><tr><th>TEAM NAME</th><th>LEAD</th><th>MEMBERS</th><th>ACTIVE PROJECTS</th><th>STATUS</th><th>ACTION</th></tr></thead>

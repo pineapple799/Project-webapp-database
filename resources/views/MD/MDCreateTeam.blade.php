@@ -15,9 +15,8 @@
         <div class="user">{{ auth()->user()->Employee_Fname ?? '' }}  {{ auth()->user()->Employee_Lname ?? '' }}</div>
     </div>
     <div class="page-title"><h2>Create New Team</h2><p>Add a new team and assign members under your department.</p></div>
-
     @if(session('success'))<div class="alert">{{ session('success') }}</div>@endif
-    @if($errors->any())<div class="alert" style="background:#ffeded;color:#c54a4a;">Please check the form and try again.</div>@endif
+    @if($errors->any())<div class="alert leave-error">Please check the form and try again.</div>@endif
 
     <form class="form-box form" method="POST" action="{{ route('MDTeamStore') }}">
         @csrf
@@ -26,27 +25,20 @@
             <div class="form-group full"><label for="team-name">TEAM NAME</label><input id="team-name" data-team-name type="text" name="TeamName" value="{{ old('TeamName') }}" maxlength="45" placeholder="e.g. AI & Data Platform" required><small>Use letters, numbers, spaces, and &amp; only.</small>@error('TeamName')<span class="error">{{ $message }}</span>@enderror</div>
             <div class="form-group"><label for="team-leader">TEAM LEADER (TL ROLE ONLY)</label><select id="team-leader" data-team-leader name="Employee_idLeader" required><option value="">Select Team Leader</option>@foreach($teamLeaders as $employee)<option value="{{ $employee->idEmployee }}" @selected(old('Employee_idLeader') == $employee->idEmployee)>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</option>@endforeach</select>@error('Employee_idLeader')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
-
-        <p class="section-title" style="margin-top:24px;">Assign Initial Members</p>
+        <p class="section-title assign-members-title">Assign Initial Members</p>
         <div class="check-list">
             @foreach($employees as $employee)
                 <label class="check-item"><input data-team-member type="checkbox" name="members[]" value="{{ $employee->idEmployee }}" @checked(in_array($employee->idEmployee, old('members', [])))> {{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</label>
             @endforeach
         </div>
         @error('members')<span class="error">{{ $message }}</span>@enderror
-
         <div class="form-actions"><a class="btn gray" href="{{ route('MDTeam') }}">Cancel</a><button class="btn" type="submit">Save & Create Team</button></div>
     </form>
 </main>
 <script>
     const teamNameInput = document.querySelector('[data-team-name]');
     const teamNameAllowed = /^[\p{L}\p{N}\s&]*$/u;
-    teamNameInput.addEventListener('input', () => {
-        teamNameInput.setCustomValidity(teamNameAllowed.test(teamNameInput.value)
-            ? ''
-            : 'Use letters, numbers, spaces, and & only.');
-    });
-
+    teamNameInput.addEventListener('input', () => {teamNameInput.setCustomValidity(teamNameAllowed.test(teamNameInput.value)? '': 'Use letters, numbers, spaces, and & only.');});
     const teamLeaderSelect = document.querySelector('[data-team-leader]');
     const updateMemberOptions = () => {
         document.querySelectorAll('[data-team-member]').forEach((checkbox) => {

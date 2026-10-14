@@ -139,10 +139,11 @@ class TLcontroller
         $member = Employee::where('manager_id', $user->idEmployee)->get();
         $leaveRequests = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
         $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
+        $taskSubmissions = TaskSubmittion::whereIn('idEmployee',$member->pluck('idEmployee'))->get();
         $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
         $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
         $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
-        return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject', 'user'));
+        return view('TeamLeader.TLapprovedLeave', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject', 'user', 'taskSubmissions'));
     }
 
 

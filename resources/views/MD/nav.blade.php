@@ -7,12 +7,28 @@
         <h1>Department<br>Manager</h1>
         <p>Management Suite</p>
     </div>
-
     <div class="menu">
         <a href="{{ route('MDashboard') }}"
         class="{{ request()->routeIs('MDashboard') ? 'active' : '' }}">
             <i class="fa-solid fa-gauge-high"></i>
             <span>Dashboard</span>
+        </a>
+        <a href="{{ route('MDAttendance') }}"
+        class="{{ request()->routeIs('MDAttendance') ? 'active' : '' }}">
+            <i class="fa-solid fa-clock"></i>
+            <span>Attendance</span>
+        </a>
+
+        <a href="{{ route('MDLeave') }}"
+        class="{{ request()->routeIs('MDLeave') ? 'active' : '' }}">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Leave</span>
+        </a>
+
+        <a href="{{ route('MDLeaveApprovals') }}"
+        class="{{ request()->routeIs('MDLeaveApprovals') ? 'active' : '' }}">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Leave Approvals</span>
         </a>
 
         <a href="{{ route('MDEmployee') }}"
@@ -33,23 +49,6 @@
             <span>Project</span>
         </a>
 
-        <a href="{{ route('MDAttendance') }}"
-        class="{{ request()->routeIs('MDAttendance') ? 'active' : '' }}">
-            <i class="fa-solid fa-clock"></i>
-            <span>Attendance</span>
-        </a>
-
-        <a href="{{ route('MDLeave') }}"
-        class="{{ request()->routeIs('MDLeave') ? 'active' : '' }}">
-            <i class="fa-solid fa-calendar-days"></i>
-            <span>Leave</span>
-        </a>
-
-        <a href="{{ route('MDLeaveApprovals') }}"
-        class="{{ request()->routeIs('MDLeaveApprovals') ? 'active' : '' }}">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>Leave Approvals</span>
-        </a>
     </div>
 
     <div class="logout-box">
