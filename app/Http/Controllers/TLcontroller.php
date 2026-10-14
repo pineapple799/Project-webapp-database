@@ -703,19 +703,6 @@ class TLcontroller
         }
     }
 
-    public function leaveDocument(string $id, string $documentId)
-    {
-        $document = LeaveDocument::where('idLeaveDocument', $documentId)
-            ->where('LeaveRequest_idLeaveRequest', $id)
-            ->whereHas('leaveRequest', fn ($query) => $query->where('idEmployee', Auth::user()->idEmployee))
-            ->firstOrFail();
-        $disk = Storage::disk('local');
-        abort_unless($disk->exists($document->file_path), 404);
-
-        return $disk->response($document->file_path, basename($document->file_name), [
-            'Content-Type' => 'application/pdf',
-            'X-Content-Type-Options' => 'nosniff',
-        ]);
-    }
+    
 }
 
