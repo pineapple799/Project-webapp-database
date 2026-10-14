@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
     <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
     <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
@@ -36,6 +35,14 @@
             </div>
         @endif
 
+        <form method="GET" class="filter-card">
+            <input type="hidden" name="status" value="{{ request('status') }}">
+            <select class="filter-select" name="Team" onchange="this.form.submit()">
+                @foreach ($Teams as $t)
+                    <option value="{{ $t->idTeam }}" @selected($Team == $t->idTeam)>{{ $t->idTeam }}</option>
+                @endforeach
+            </select>
+        </form>
 
         <section class="stats-container">
             <div class="stat-card">
@@ -103,7 +110,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center;">No Projects</td>
+                                <td colspan="5" style="text-align: center;">No attendance today</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -116,6 +123,7 @@
         </div>
 
         <form method="GET" class="filter-card">
+            <input type="hidden" name="Team" value="{{ $Team }}">
             <select class="filter-select" name="status" onchange="this.form.submit()">
                 <option value="All">All</option>
                 <option value="In Progress" @selected(request('status') == 'In Progress')>In Progress</option>

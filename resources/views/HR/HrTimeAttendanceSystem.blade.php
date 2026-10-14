@@ -49,7 +49,7 @@
 
                 <div class="buttons">
 
-                    <form action="{{ route('attendance.clockIn') }}" method="POST">
+                    <form action="{{ route('HRattendance.clockIn') }}" method="POST">
                         @csrf
 
                         <button class="clock-in"
@@ -62,7 +62,7 @@
                     </form>
 
 
-                    <form action="{{ route('attendance.clockOut') }}" method="POST">
+                    <form action="{{ route('HRattendance.clockOut') }}" method="POST">
                         @csrf
 
                         <button class="clock-out"

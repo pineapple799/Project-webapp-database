@@ -14,6 +14,16 @@
     @include('Emp.nav')
 
     <main class="emp-main">
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @elseif(session('error'))
+            <div class="alert alert-success">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <h1>Leave Management System</h1>
         <p class="subtitle">Manage your leaves and view history</p>
 

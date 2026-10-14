@@ -101,6 +101,7 @@
                         <th>Type</th>
                         <th>Reason</th>
                         <th>Status</th>
+                        <th>File</th>
                         <th>Management</th>
                     </tr>
                 </thead>
@@ -123,18 +124,24 @@
                             </td>
 
                             <td class="text-muted">{{ $leq->reason }}</td>
-
+                            
                             <td>{{ $leq->Status }}</td>
-                            @if ($leq->Status === 'Pending' && $leq->idRole === 'R003' )
+
+                            <td class="text-muted">
+                                @forelse ($leq->documents as $doc)
+                                    <a href="{{ route('HRleave.file', $doc->idLeaveDocument) }}" target="_blank">Open {{ $loop->iteration }}</a><br>
+                                @empty
+                                    -
+                                @endforelse
+                            </td>
+                                @if ($leq->Status === 'Pending' && $leq->employee->idRole === 'R003')
                             <td class="management-buttons">
-                                {{-- Approve --}}
                                 <form action="{{ route('leave.approved', $leq->idLeaveRequest) }}" method="POST" 
                                         onsubmit="return confirm('Are you sure you want to approve this leave request?')">
                                         @csrf
                                         <button type="submit" class="btn-approved">Approved</button>
                                     </form>
 
-                                    {{-- Reject --}}
                                     <button type="button" class="btn-reject"
                                         onclick="document.getElementById('rejectModal{{ $leq->idLeaveRequest }}').showModal()">
                                         Reject

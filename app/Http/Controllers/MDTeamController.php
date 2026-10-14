@@ -9,6 +9,7 @@ use App\Models\ProjectTeam;
 use App\Models\Team;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -105,6 +106,7 @@ class MDTeamController
     }
     public function MDTeamStore(Request $request)
     {
+        
         $departmentId = $this->departmentId();
         $data = $request->validate([
             'TeamName' => ['required', 'string', 'max:45', 'regex:/^[\pL\pN\s&]+$/u'],
@@ -122,12 +124,14 @@ class MDTeamController
             $data,
             $departmentId,
             $members
-        ) {
+            ) {
+            $user = Auth::user() ;
             $team = Team::create([
                 'TeamName' => $data['TeamName'],
                 'Department_idDepartment' => $departmentId,
                 'Employee_idLeader' => $data['Employee_idLeader'],
-            ]);
+                'CreatedByidEmployee' => $user->idEmployee,
+                ]);
             foreach ($members as $employeeId) {
                 Member::create([
                     'Employee_idEmployee' => $employeeId,
