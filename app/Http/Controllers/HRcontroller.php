@@ -98,7 +98,7 @@ class HRcontroller
                 'Status' => 'Approved',
                 'hr_received_by' => $user->idEmployee,
             ]);
-            return back()->with('success', "อนุมัติคำขอลาเรียบร้อยแล้ว");
+            return back()->with('success', "Your leave request has been approved successfully.");
         }
 
     public function reject(Request $request , LeaveRequest $leaveRequest){
@@ -113,7 +113,7 @@ class HRcontroller
                 'hr_received_by' => $user->idEmployee,
                 'reject_reason' => $request->reject_reason,
             ]);
-            return back()->with('success', "ปฏิเสธคำขอลาเรียบร้อยแล้ว");
+            return back()->with('success', "Your leave request has been rejected successfully.");
         }
 
     public function update(Request $request, $Employee){    
@@ -358,13 +358,12 @@ public function employeeLeaveHistory(Request $request)
             'LeaveRequest.end_date',
             'LeaveRequest.Status'
         );
-        // ไม่มี where idEmployee เพราะ HR ต้องเห็นทุกคน
 
     if ($request->filled('department')) {
         $query->where('Employee.Primary_Department_id', $request->department);
     }
 
-    if ($request->filled('Status')) {   // S ใหญ่ ตรงกับ name="Status" ใน view
+    if ($request->filled('Status')) {
         $query->where('LeaveRequest.Status', $request->Status);
     }
 

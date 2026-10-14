@@ -27,12 +27,12 @@
             </li>
             <li>
                 <a href="{{ route('TLassignTask') }}" class="{{ request()->routeIs('TLassignTask', 'TLassignToEmp', 'TLassign_store') ? 'active' : '' }}">
-                    <i class="fa-solid fa-list-check"></i> Assign Task
+                    <i class="fa-solid fa-list-check"></i> Task Assignment
                 </a>
             </li>
             <li>
                 <a href="{{ route('TLapprovedTask') }}" class="{{ request()->routeIs('TLapprovedTask') ? 'active' : '' }}">
-                    <i class="fa-solid fa-circle-check"></i> Approved Task
+                    <i class="fa-solid fa-circle-check"></i> Task Review
                 </a>
             </li>
             <li>
@@ -42,12 +42,12 @@
             </li>
             <li>
                 <a href="{{ route('TLLeaveSystem') }}" class="{{ request()->routeIs('TLLeaveSystem') ? 'active' : '' }}">
-                    <i class="fa-solid fa-calendar-days"></i> Leave
+                    <i class="fa-solid fa-calendar-days"></i> Leave Requests
                 </a>
             </li>
             <li>
                 <a href="{{ route('TLManagement') }}" class="{{ request()->routeIs('TLManagement') ? 'active' : '' }}">
-                    <i class="fa-solid fa-users-gear"></i> Management
+                    <i class="fa-solid fa-users-gear"></i>Leave Management
                 </a>
             </li>
         </ul>
