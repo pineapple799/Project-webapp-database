@@ -25,9 +25,9 @@
             <div class="alert">{{ session('success') }}</div>
         @endif
         @if ($errors->any())
-            <div class="alert" style="background:#ffeded;color:#c54a4a;">
+            <div class="alert leave-error">
                 <strong>Please review the form and correct these errors:</strong>
-                <ul style="margin:8px 0 0;padding-left:20px;">
+                <ul class="validation-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -58,7 +58,7 @@
                     @error('Employee_idLeader') <span class="error">{{ $message }}</span> @enderror
                 </div>
             </div>
-            <p class="section-title" style="margin-top:20px;">Team members</p>
+            <p class="section-title team-members-title">Team members</p>
             <div class="check-list">
                 @foreach ($employees as $employee)
                     <label class="check-item">

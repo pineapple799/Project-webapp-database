@@ -1500,3 +1500,20 @@
             }
         }
 }
+
+
+
+
+/* Styles extracted from MD view inline attributes */
+.leave-error { background: #ffeded; color: #c54a4a; }
+.attendance-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.attendance-value { font-size: 18px; }
+.attendance-actions { margin-top: 16px; }
+.centered-empty { text-align: center; }
+.assign-members-title { margin-top: 24px; }
+.project-row-actions { display: flex; align-items: center; gap: 12px; }
+.project-delete-link { border: 0; background: none; color: #c54a4a; cursor: pointer; padding: 0; }
+.detail-card-content { padding: 17px; }
+.project-delete-button { background: #c54a4a; border-color: #c54a4a; }
+.validation-list { margin: 8px 0 0; padding-left: 20px; }
+.team-members-title { margin-top: 20px; }

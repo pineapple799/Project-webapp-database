@@ -18,16 +18,16 @@
             <p>Record your attendance and view your attendance history.</p>
         </div>
         @if (session('success')) <div class="alert">{{ session('success') }}</div> @endif
-        @if (session('error')) <div class="alert" style="background:#ffeded;color:#c54a4a">{{ session('error') }}</div> @endif
-        <section class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+        @if (session('error')) <div class="alert leave-error">{{ session('error') }}</div> @endif
+        <section class="cards attendance-cards">
             <div class="card">
                 <div class="label">Today · {{ $todayDate }}</div>
-                <div class="value" style="font-size:18px">
+                <div class="value attendance-value">
                     Clock in: {{ $clockInDisplay }}
                     <br>
                     Clock out: {{ $clockOutDisplay }}
                 </div>
-                <div class="form-actions" style="margin-top:16px">
+                <div class="form-actions attendance-actions">
                     <form method="POST" action="{{ route('MDAttendanceClockIn') }}">
                         @csrf
                         <button class="btn" type="submit" @disabled($todayAttendance?->check_in)>Clock in</button>
@@ -40,7 +40,7 @@
             </div>
             <div class="card">
                 <div class="label">Today's status</div>
-                <div class="value" style="font-size:18px">
+                <div class="value md-inline-2ace62c1">
                     @if ($todayAttendance?->check_out)
                         Clocked in and out
                     @elseif ($todayAttendance?->check_in)
@@ -62,10 +62,18 @@
                             <td>{{ $attendance->date_display }}</td>
                             <td>{{ $attendance->check_in_display }}</td>
                             <td>{{ $attendance->check_out_display }}</td>
-                            <td>{{ $attendance->check_out ? 'Complete' : ($attendance->check_in ? 'Clocked in' : 'No clock-in recorded') }}</td>
-                        </tr>
+                            <td>
+                                    @if(!$attendance->check_in)
+                                        <span class="status absent">Absent</span>
+                                    @elseif(
+                                        \Carbon\Carbon::parse($attendance->check_in)->format('H:i') > '09:00'
+                                    )
+                                        <span class="status late">Late</span>
+                                    @else
+                                        <span class="status ontime">On Time</span>
+                                    @endif
                     @empty
-                        <tr><td colspan="4" style="text-align:center">No attendance history yet.</td></tr>
+                        <tr><td colspan="4" class="md-inline-2ace62c1">No attendance history yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

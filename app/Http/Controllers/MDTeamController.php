@@ -15,7 +15,6 @@ use Illuminate\Validation\ValidationException;
 class MDTeamController
 {
     use ResolvesDepartment;
-
     public function MDTeam(Request $request)
     {
         $departmentId = $this->departmentId();

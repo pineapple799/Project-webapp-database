@@ -16,7 +16,7 @@
     </div>
     <div class="page-title"><h2>Create New Team</h2><p>Add a new team and assign members under your department.</p></div>
     @if(session('success'))<div class="alert">{{ session('success') }}</div>@endif
-    @if($errors->any())<div class="alert" style="background:#ffeded;color:#c54a4a;">Please check the form and try again.</div>@endif
+    @if($errors->any())<div class="alert leave-error">Please check the form and try again.</div>@endif
 
     <form class="form-box form" method="POST" action="{{ route('MDTeamStore') }}">
         @csrf
@@ -25,7 +25,7 @@
             <div class="form-group full"><label for="team-name">TEAM NAME</label><input id="team-name" data-team-name type="text" name="TeamName" value="{{ old('TeamName') }}" maxlength="45" placeholder="e.g. AI & Data Platform" required><small>Use letters, numbers, spaces, and &amp; only.</small>@error('TeamName')<span class="error">{{ $message }}</span>@enderror</div>
             <div class="form-group"><label for="team-leader">TEAM LEADER (TL ROLE ONLY)</label><select id="team-leader" data-team-leader name="Employee_idLeader" required><option value="">Select Team Leader</option>@foreach($teamLeaders as $employee)<option value="{{ $employee->idEmployee }}" @selected(old('Employee_idLeader') == $employee->idEmployee)>{{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</option>@endforeach</select>@error('Employee_idLeader')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
-        <p class="section-title" style="margin-top:24px;">Assign Initial Members</p>
+        <p class="section-title assign-members-title">Assign Initial Members</p>
         <div class="check-list">
             @foreach($employees as $employee)
                 <label class="check-item"><input data-team-member type="checkbox" name="members[]" value="{{ $employee->idEmployee }}" @checked(in_array($employee->idEmployee, old('members', [])))> {{ $employee->Employee_Fname }} {{ $employee->Employee_Lname }}</label>

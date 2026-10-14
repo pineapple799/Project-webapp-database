@@ -35,27 +35,27 @@
 
             <option value="D001"
                 {{ request('department') == 'D001' ? 'selected' : '' }}>
-                ฝ่ายทรัพยากรบุคคล
+                Human Resources Department
             </option>
 
             <option value="D002"
                 {{ request('department') == 'D002' ? 'selected' : '' }}>
-                ฝ่ายเทคโนโลยีสารสนเทศ
+                Information Technology Department
             </option>
 
             <option value="D003"
                 {{ request('department') == 'D003' ? 'selected' : '' }}>
-                ฝ่ายการตลาด
+                Marketing Department
             </option>
 
             <option value="D004"
                 {{ request('department') == 'D004' ? 'selected' : '' }}>
-                ฝ่ายการเงิน
+                Finance Department
             </option>
 
             <option value="D005"
                 {{ request('department') == 'D005' ? 'selected' : '' }}>
-                ฝ่ายปฏิบัติการ
+                Operations Department
             </option>
         </select>
     </div>
