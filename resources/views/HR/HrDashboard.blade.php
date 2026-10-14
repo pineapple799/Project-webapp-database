@@ -186,15 +186,14 @@
     </main>
 
     <script>
-        // Wait until the user stops typing for 500ms, then auto-submit the search
         const searchInput = document.getElementById('search-input');
         let debounceTimer;
 
         searchInput.addEventListener('input', function () {
-            clearTimeout(debounceTimer); // cancel the previous "wait and submit" if still typing
+            clearTimeout(debounceTimer); 
             debounceTimer = setTimeout(function () {
                 searchInput.form.submit();
-            }, 500); // 500ms = half a second pause before submitting
+            }, 500);
         });
     </script>
 </body>
