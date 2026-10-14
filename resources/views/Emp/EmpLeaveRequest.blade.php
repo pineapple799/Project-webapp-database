@@ -47,15 +47,6 @@
                 <h2>Leave Request Form</h2>
                 <form action="{{ route('leave.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    @php
-                        $leaveTypeLabels = [
-                            'L01' => 'Annual Leave',
-                            'L02' => 'Sick Leave',
-                            'L03' => 'Personal Leave',
-                            'L04' => 'Maternity Leave',
-                            'L05' => 'Ordination Leave',
-                        ];
-                    @endphp
                     <div class="form-row">
                         <div class="form-group">
                             <label>Start Date</label>
