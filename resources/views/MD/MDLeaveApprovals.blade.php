@@ -22,7 +22,7 @@
         @if (session('error')) <div class="alert leave-error">{{ session('error') }}</div> @endif
         <section class="table-box">
             <table>
-                <thead><tr><th>Employee</th><th>Type</th><th>Leave dates</th><th>Reason</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Employee</th><th>Type</th><th>Leave dates</th><th>Reason</th><th>Document</th><th>Actions</th></tr></thead>
                 <tbody>
                     @forelse ($leaveRequests as $leaveRequest)
                         <tr>
@@ -30,6 +30,21 @@
                             <td>{{ ['L04' => 'Maternity Leave', 'L05' => 'Ordination Leave'][$leaveRequest->typeLeave?->idtype_Leave] ?? $leaveRequest->typeLeave?->Type_Leave_Name ?? '—' }}</td>
                             <td>{{ $leaveRequest->dates_display }}</td>
                             <td>{{ $leaveRequest->reason ?? '—' }}</td>
+                            <td>
+                                <div class="leave-document-list">
+                                    @forelse ($leaveRequest->documents as $document)
+                                        <a class="leave-document-link"
+                                           href="{{ route('MDLeaveDocument', ['id' => $leaveRequest->idLeaveRequest, 'documentId' => $document->idLeaveDocument]) }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                                            {{ $document->file_name }}
+                                        </a>
+                                    @empty
+                                        <span>—</span>
+                                    @endforelse
+                                </div>
+                            </td>
                             <td>
                                 <div class="approval-actions">
                                     <form method="POST" action="{{ route('MDLeaveApprove', $leaveRequest->idLeaveRequest) }}" onsubmit="return confirm('Approve this leave request?')">
@@ -50,7 +65,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="centered-empty">No leave requests are awaiting review.</td></tr>
+                        <tr><td colspan="6" class="centered-empty">No leave requests are awaiting review.</td></tr>
                     @endforelse
                 </tbody>
             </table>

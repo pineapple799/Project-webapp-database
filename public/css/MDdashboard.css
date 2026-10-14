@@ -1517,6 +1517,9 @@
 .project-delete-button { background: #c54a4a; border-color: #c54a4a; }
 .validation-list { margin: 8px 0 0; padding-left: 20px; }
 .team-members-title { margin-top: 20px; }
+.leave-document-list { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.leave-document-link { display: inline-flex; align-items: center; gap: 6px; color: #2878dc; font-size: 11px; overflow-wrap: anywhere; }
+.leave-document-link:hover { color: #1e64bd; text-decoration: underline; }
 
 /* Employee information page layout */
 .employee-page { width: 100%; }

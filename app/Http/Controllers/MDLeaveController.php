@@ -5,11 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\LeaveDocument;
 use App\Models\TypeLeave;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class MDLeaveController
 {
@@ -63,7 +65,7 @@ class MDLeaveController
     public function MDLeaveApprovals()
     {
         $employee = Auth::user();
-        $leaveRequests = LeaveRequest::with(['employee', 'typeLeave'])
+        $leaveRequests = LeaveRequest::with(['employee', 'typeLeave', 'documents'])
             ->where('Status', 'Pending')
             ->where('idEmployee', '!=', $employee->idEmployee)
             ->whereHas('employee', fn ($query) => $query->where(
@@ -77,6 +79,26 @@ class MDLeaveController
             $leaveRequest->dates_display = sprintf('%s – %s',Carbon::parse($leaveRequest->start_date)->format('d/m/Y'),Carbon::parse($leaveRequest->end_date)->format('d/m/Y'));
         });
         return view('MD.MDLeaveApprovals', compact('leaveRequests'));
+    }
+
+    public function MDLeaveDocument(string $id, string $documentId)
+    {
+        $leaveRequest = $this->pendingDepartmentLeave($id);
+        $document = LeaveDocument::where('idLeaveDocument', $documentId)
+            ->where('LeaveRequest_idLeaveRequest', $leaveRequest->idLeaveRequest)
+            ->firstOrFail();
+
+        $disk = Storage::disk('local');
+        abort_unless($disk->exists($document->file_path), 404);
+
+        return $disk->response(
+            $document->file_path,
+            basename($document->file_name),
+            [
+                'Content-Type' => 'application/pdf',
+                'X-Content-Type-Options' => 'nosniff',
+            ]
+        );
     }
 
     public function MDLeaveApprove(string $id)

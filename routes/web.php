@@ -93,6 +93,7 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
             Route::get('/md/leave', [MDLeaveController::class, 'MDLeave'])->name('MDLeave');
             Route::post('/md/leave', [MDLeaveController::class, 'MDLeaveStore'])->name('MDLeaveStore');
             Route::get('/md/leave/approvals', [MDLeaveController::class, 'MDLeaveApprovals'])->name('MDLeaveApprovals');
+            Route::get('/md/leave/{id}/documents/{documentId}', [MDLeaveController::class, 'MDLeaveDocument'])->name('MDLeaveDocument');
             Route::post('/md/leave/{id}/approve', [MDLeaveController::class, 'MDLeaveApprove'])->name('MDLeaveApprove');
             Route::post('/md/leave/{id}/reject', [MDLeaveController::class, 'MDLeaveReject'])->name('MDLeaveReject');
             Route::get('/md/team', [MDTeamController::class, 'MDTeam'])->name('MDTeam');
@@ -128,4 +129,3 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     });
 
 require __DIR__.'/settings.php';
-    
