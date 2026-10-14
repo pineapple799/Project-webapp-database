@@ -42,7 +42,7 @@
                         {{ now()->format('H:i') }}
                     </div>
 
-                    <p>📍 Headquarters, Bangkok</p>
+                    <small class="clock-in-note">Clock-in available from 06:00 to 09:00.</small>
 
                 </div>
 
@@ -60,8 +60,6 @@
 
                         </button>
                     </form>
-
-                    <small class="clock-in-note">Clock-in available from 06:00 to 09:00.</small>
 
 
                     <form action="{{ route('HRattendance.clockOut') }}" method="POST">
