@@ -56,12 +56,18 @@ class EMPcontroller
 
             if ($onLeave) {
                 $atten->display_status = 'Leave';
+
             } elseif (empty($atten->check_in)) {
                 $atten->display_status = 'Absent';
-            } elseif (\Carbon\Carbon::parse($atten->check_in)->format('H:i:s') <= '09:00:00') {
-                $atten->display_status = 'On Time';
+
             } else {
-                $atten->display_status = 'Late';
+                $checkIn = \Carbon\Carbon::parse($atten->check_in)->format('H:i:s');
+
+                if ($checkIn >= '06:00:00' && $checkIn <= '09:00:00') {
+                    $atten->display_status = 'On Time';
+                } else {
+                    $atten->display_status = 'Late';
+                }
             }
         }
 
@@ -132,9 +138,9 @@ class EMPcontroller
 
             if ($attendance->check_in) {
 
-                $checkIn = Carbon::parse($attendance->check_in);
+                $checkIn = Carbon::parse($attendance->check_in)->format('H:i:s');
 
-                if ($checkIn->format('H:i') > '09:00') {
+                if ($checkIn < '06:00:00' || $checkIn > '09:00:00') {
                     $lateCount++;
                 }
             }

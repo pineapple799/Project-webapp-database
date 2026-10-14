@@ -255,22 +255,28 @@ class HRcontroller
             $attendance = $todayAttendance->get($employee->idEmployee);
             $onLeave = $todayLeave->has($employee->idEmployee);
 
-            if ($onLeave) {
-                $Status = 'Leave';
-                $StatusClass = 'Status-leave';
-                $onLeaveOrAbsent++;
-            } elseif ($attendance && $attendance->check_in > $lateCutoff) {
-                $Status = 'Late';
-                $StatusClass = 'Status-late';
-                $totalLate++;
-            } elseif ($attendance) {
-                $Status = 'On-time';
-                $StatusClass = 'Status-ontime';
-                $onTimeToday++;
-            } else {
-                $Status = 'Absent';
-                $StatusClass = 'Status-leave';
-                $onLeaveOrAbsent++;
+                if ($onLeave) {
+                    $Status = 'Leave';
+                    $StatusClass = 'Status-leave';
+                    $onLeaveOrAbsent++;
+
+                } elseif (!$attendance || empty($attendance->check_in)) {
+                    $Status = 'Absent';
+                    $StatusClass = 'Status-leave';
+                    $onLeaveOrAbsent++;
+
+                } else {
+                    $checkIn = Carbon::parse($attendance->check_in)->format('H:i:s');
+
+                if ($checkIn >= '06:00:00' && $checkIn <= '09:00:00') {
+                    $Status = 'On-time';
+                    $StatusClass = 'Status-ontime';
+                    $onTimeToday++;
+                } else {
+                    $Status = 'Late';
+                    $StatusClass = 'Status-late';
+                    $totalLate++;
+                }
             }
 
             $fullName = trim($employee->Employee_Fname . ' ' . $employee->Employee_Lname);
@@ -462,9 +468,9 @@ class HRcontroller
 
             if ($attendance->check_in) {
 
-                $checkIn = Carbon::parse($attendance->check_in);
+                $checkIn = Carbon::parse($attendance->check_in)->format('H:i:s');
 
-                if ($checkIn->format('H:i') > '09:00') {
+                if ($checkIn < '06:00:00' || $checkIn > '09:00:00') {
                     $lateCount++;
                 }
             }
