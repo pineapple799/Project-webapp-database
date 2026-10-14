@@ -54,7 +54,7 @@
                 <ul class="error-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
-                    @endforeachรด
+                    @endforeach
                 </ul>
             </div>
         @endif

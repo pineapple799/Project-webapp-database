@@ -19,7 +19,7 @@
 
         <header class="header-section">
             <h1>Leave Management</h1>
-            <p>Efficiently review and manage leave requests from your teamto ensure workflow continuity.</p>
+            <p>Review and manage your team's leave requests to ensure smooth operations and maintain productivity.</p>
         </header>
         
         @php $user = Auth::user(); @endphp
@@ -70,37 +70,30 @@
 
         </section>
 
-        {{-- Table --}}
+        
         <div class="table-card">
+            <form method="GET" action="{{ route('HrManagement') }}" class="filter-card">
+                <h2>Request</h2>
+                <select class="filter-select" name="Status" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="Pending"  @selected(request('Status') == 'Pending')>Pending</option>
+                    <option value="Approved" @selected(request('Status') == 'Approved')>Approved</option>
+                    <option value="Rejected" @selected(request('Status') == 'Rejected')>Rejected</option>
+                </select>
 
-                {{-- Filter --}}
-                <form method="GET" action="{{ route('HrManagement') }}" class="filter-card">
-                    <h2>Request</h2>
-                    <select class="filter-select" name="Status" onchange="this.form.submit()">
-                        <option value="">All Status</option>
-                        <option value="Pending"  @selected(request('Status') == 'Pending')>Pending</option>
-                        <option value="Approved" @selected(request('Status') == 'Approved')>Approved</option>
-                        <option value="Rejected" @selected(request('Status') == 'Rejected')>Rejected</option>
-                    </select>
-
-                    <select class="filter-select" name="type_Leave_idtype_Leave" onchange="this.form.submit()">
-                        <option value="">All Types</option>
-                        @foreach ($leaveType as $type)
-                            <option value="{{ $type->idtype_Leave }}"
-                                @selected(request('type_Leave_idtype_Leave') == $type->idtype_Leave)>
-                                {{ $type->Type_Leave_Name }}
-                            </option>
-                        @endforeach
-                    </select>
-
-                    @if (request()->hasAny(['Status', 'type_Leave_idtype_Leave']))
-                        <a href="{{ route('HrManagement') }}" class="filter-reset">Reset</a>
-                    @endif
-                </form>
-            
+                <select class="filter-select" name="type_Leave_idtype_Leave" onchange="this.form.submit()">
+                    <option value="">All Types</option>
+                    @foreach ($leaveType as $type)
+                        <option value="{{ $type->idtype_Leave }}"
+                            @selected(request('type_Leave_idtype_Leave') == $type->idtype_Leave)>
+                            {{ $type->Type_Leave_Name }}
+                        </option>
+                    @endforeach
+                </select>
+            </form>
+        
 
             <table class="attendance-table">
-
                 <thead>
                     <tr>
                         <th>Employee</th>
@@ -132,12 +125,10 @@
                             <td class="text-muted">{{ $leq->reason }}</td>
 
                             <td>{{ $leq->Status }}</td>
-
-                            @if ($leq->Status === 'Pending')
-                                <td class="management-buttons">
-                                    {{-- Approve --}}
-                                    <form action="{{ route('leave.approved', $leq->idLeaveRequest) }}" method="POST"
-                                        style="display:inline;"
+                            @if ($leq->Status === 'Pending' && $leq->idRole === 'R003' )
+                            <td class="management-buttons">
+                                {{-- Approve --}}
+                                <form action="{{ route('leave.approved', $leq->idLeaveRequest) }}" method="POST" 
                                         onsubmit="return confirm('Are you sure you want to approve this leave request?')">
                                         @csrf
                                         <button type="submit" class="btn-approved">Approved</button>
@@ -165,6 +156,9 @@
                                         </form>
                                     </dialog>
                                 </td>
+                                @elseif ($leq->Status === 'Pending')
+                                {{ dd($leq->idRole) }}
+                                <td>-</td>
                             @elseif ($leq->Status === 'Rejected')
                                 <td>{{ $leq->reject_reason }}</td>
                             @else

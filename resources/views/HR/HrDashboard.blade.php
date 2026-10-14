@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,18 +9,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
     @include('HR.nav')
 
-    @if (session("success"))    
-            <div class="flash-success">
-                {{session("success")}}
-            </div>
-        @elseif (session("error"))
-            <div class="flash-error">
-                {{session("error")}}
-            </div>
-        @endif
+    @if (session("success"))
+        <div class="flash-success">
+            {{session("success")}}
+        </div>
+    @elseif (session("error"))
+        <div class="flash-error">
+            {{session("error")}}
+        </div>
+    @endif
 
     <main class="main-content">
         <header class="header-section">
@@ -86,7 +88,8 @@
         <form method="GET" class="filter-card">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" name="search" id="search-input" value="{{ request('search') }}" placeholder="Search Employee ID or Name">
+                <input type="text" name="search" id="search-input" value="{{ request('search') }}"
+                    placeholder="Search Employee ID or Name">
             </div>
             <select class="filter-select" name="department" onchange="this.form.submit()">
                 <option value="">All Departments</option>
@@ -125,22 +128,23 @@
                 </thead>
                 <tbody>
                     @foreach ($attendances as $row)
-                    <tr>
-                        <td class="emp-profile">
-                            <div class="avatar-initials">{{ $row['initials'] }}</div>
-                            <span class="emp-name">{{ $row['name'] }}</span>
-                        </td>
-                        <td class="text-muted">{{ $row['emp_id'] }}</td>
-                        <td class="text-muted">{{ $row['date'] }}</td>
-                        <td><strong class="time-text">{{ $row['clock_in'] }}</strong></td>
-                        <td class="text-muted">{{ $row['clock_out'] }}</td>
-                        <td>
-                            <span class="Status-badge {{ $row['Status_class'] }}">
-                                {{ $row['Status'] }}
-                            </span>
-                        </td>
-                        <td><a href="{{ route('Profile_Overview', ['id' => $row['emp_id']]) }}" class="action-link">View profile</a></td>
-                    </tr>
+                        <tr>
+                            <td class="emp-profile">
+                                <div class="avatar-initials">{{ $row['initials'] }}</div>
+                                <span class="emp-name">{{ $row['name'] }}</span>
+                            </td>
+                            <td class="text-muted">{{ $row['emp_id'] }}</td>
+                            <td class="text-muted">{{ $row['date'] }}</td>
+                            <td><strong class="time-text">{{ $row['clock_in'] }}</strong></td>
+                            <td class="text-muted">{{ $row['clock_out'] }}</td>
+                            <td>
+                                <span class="Status-badge {{ $row['Status_class'] }}">
+                                    {{ $row['Status'] }}
+                                </span>
+                            </td>
+                            <td><a href="{{ route('Profile_Overview', ['id' => $row['emp_id']]) }}" class="action-link">View
+                                    profile</a></td>
+                        </tr>
                     @endforeach
                 </tbody>
             </table>
@@ -197,4 +201,5 @@
         });
     </script>
 </body>
+
 </html>

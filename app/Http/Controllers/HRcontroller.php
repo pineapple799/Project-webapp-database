@@ -98,6 +98,7 @@ class HRcontroller
                 'Status' => 'Approved',
                 'hr_received_by' => $user->idEmployee,
             ]);
+
             return back()->with('success', "Leave Request have been approved");
         }
 
@@ -348,13 +349,12 @@ public function employeeLeaveHistory(Request $request)
             'LeaveRequest.end_date',
             'LeaveRequest.Status'
         );
-        // ไม่มี where idEmployee เพราะ HR ต้องเห็นทุกคน
 
     if ($request->filled('department')) {
         $query->where('Employee.Primary_Department_id', $request->department);
     }
 
-    if ($request->filled('Status')) {   // S ใหญ่ ตรงกับ name="Status" ใน view
+    if ($request->filled('Status')) {
         $query->where('LeaveRequest.Status', $request->Status);
     }
 
