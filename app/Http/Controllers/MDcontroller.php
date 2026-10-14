@@ -81,7 +81,6 @@ class MDcontroller
         $attendances = $query
             ->orderByDesc('Date')
             ->orderByDesc('idAttendance')
-            ->take(10)
             ->get();
 
         $attendances->each(function (Attendance $attendance) {
