@@ -46,13 +46,15 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
     Route::post('/hr/leave/{leaveRequest}/approved', [HRcontroller::class, 'approved'])->name('leave.approved');
     Route::post('/hr/leave/{leaveRequest}/reject', [HRcontroller::class, 'reject'])->name('leave.reject');
     Route::delete('/hr/employee/{Employee}', [HRcontroller::class, 'HrDelete'])->name('HrDelete');
-
+    
     Route::get('/HrEmployeeLeaveHistory', [HRcontroller::class, 'employeeLeaveHistory'])->name('HrEmployeeLeaveHistory');
     Route::get('/{id}/HrProfileOverviewEmployee', [HRcontroller::class, 'profileOverviewEmployee'])->name('Profile_Overview');
     
     Route::get('/hr/Attendance', [HRcontroller::class, 'hrAttendance'])->name('HRattendance');
     Route::post('/hr/attendance/clock-in', [HRcontroller::class, 'clockIn'])->name('HRattendance.clockIn');
     Route::post('/hr/attendance/clock-out', [HRcontroller::class, 'clockOut'])->name('HRattendance.clockOut');
+
+    Route::get('/hr/leave/document/{leaveDocument}', [HRcontroller::class, 'leaveFile'])->name('HRleave.file');
     });
     
     // -------------------- Team Leader (R002) --------------------
@@ -69,7 +71,8 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
         Route::get('/tl/tasksubmissions', [TLcontroller::class, 'TaskManagement'])->name('TLapprovedTask');
         Route::post('/tl/task-submissions/{id}/approved', [TLcontroller::class, 'approvedTask'])->name('TLTaskSubmissionApproved');
         Route::post('/tl/task-submissions/{id}/reject', [TLcontroller::class, 'rejectTask'])->name('TLTaskSubmissionReject');
-        
+        Route::get('/tl/leave/document/{leaveDocument}', [TLcontroller::class, 'leaveFile'])->name('TLleave.file');
+
         Route::get('/tl/Attendance', [TLcontroller::class, 'teamLeaderAttendance'])->name('TLattendance');
         Route::post('/tl/attendance/clock-in', [TLcontroller::class, 'clockIn'])->name('TLattendance.clockIn');
         Route::post('/tl/attendance/clock-out', [TLcontroller::class, 'clockOut'])->name('TLattendance.clockOut');
@@ -93,6 +96,7 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
             Route::get('/md/leave', [MDLeaveController::class, 'MDLeave'])->name('MDLeave');
             Route::post('/md/leave', [MDLeaveController::class, 'MDLeaveStore'])->name('MDLeaveStore');
             Route::get('/md/leave/approvals', [MDLeaveController::class, 'MDLeaveApprovals'])->name('MDLeaveApprovals');
+            Route::get('/md/leave/{id}/documents/{documentId}', [MDLeaveController::class, 'MDLeaveDocument'])->name('MDLeaveDocument');
             Route::post('/md/leave/{id}/approve', [MDLeaveController::class, 'MDLeaveApprove'])->name('MDLeaveApprove');
             Route::post('/md/leave/{id}/reject', [MDLeaveController::class, 'MDLeaveReject'])->name('MDLeaveReject');
             Route::get('/md/team', [MDTeamController::class, 'MDTeam'])->name('MDTeam');
@@ -128,4 +132,3 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     });
 
 require __DIR__.'/settings.php';
-    

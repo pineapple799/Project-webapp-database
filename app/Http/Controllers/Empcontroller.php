@@ -340,7 +340,9 @@ class EMPcontroller
 
     public function leaveStore(Request $request)
     {
-        $validated = $request->validate([
+        try {
+            //code...
+            $validated = $request->validate([
             'type_Leave_idtype_Leave' => 'required|string',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
@@ -370,6 +372,12 @@ class EMPcontroller
 
         return redirect()->route('LeaveSystem')
             ->with('success', 'Leave request submitted.');
+        } catch (\Throwable $th) {
+            //throw $th;
+            return redirect()->back()
+            ->with('error', $th->getMessage());
+        }
+        
     }
 
 

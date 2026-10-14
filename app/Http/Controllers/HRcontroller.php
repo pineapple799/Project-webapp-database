@@ -9,6 +9,7 @@ use App\Models\LeaveRequest;
 use App\Models\Member;
 use App\Models\Role;
 use App\Models\Team;
+use App\Models\LeaveDocument;
 use App\Models\Typeleave;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Facades\Storage;
 class HRcontroller
 {
 
@@ -97,6 +98,23 @@ class HRcontroller
 
         return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' ));
     }
+
+    public function leaveFile(LeaveDocument $leaveDocument)
+    {
+        $leaveRequest = LeaveRequest::where('idLeaveRequest', $leaveDocument->LeaveRequest_idLeaveRequest)->firstOrFail();
+        $owner = Employee::where('idEmployee', $leaveRequest->idEmployee)->firstOrFail();
+
+        if ($owner->idRole !== 'R003') {
+            abort(403);
+        }
+
+        if (!$leaveDocument->file_path || !Storage::disk('local')->exists($leaveDocument->file_path)) {
+            abort(404, 'File not found');
+        }
+
+        return response()->file(Storage::disk('local')->path($leaveDocument->file_path));
+    }
+
     public function approved(LeaveRequest $leaveRequest)
     {
         $user = Auth::user();

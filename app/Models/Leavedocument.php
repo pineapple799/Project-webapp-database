@@ -56,4 +56,8 @@ class LeaveDocument extends Model
     {
         return $this->belongsTo(LeaveRequest::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
     }
+    public function documents()
+    {
+        return $this->hasMany(LeaveDocument::class, 'LeaveRequest_idLeaveRequest', 'idLeaveRequest');
+    }
 }

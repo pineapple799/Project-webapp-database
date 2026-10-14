@@ -71,6 +71,7 @@
                         <th>Type</th>
                         <th>Reason</th>
                         <th>Status</th>
+                        <th>File</th>
                         <th>Management</th>
                     </tr>
                 </thead>
@@ -95,11 +96,20 @@
                             <td class="text-muted">{{ $leq->reason }}</td>
 
                             <td>{{ $leq->Status }}</td>
+                            
+                            <td>
+                                @forelse ($leq->documents as $doc)
+                                    <a href="{{ route('TLleave.file', $doc->idLeaveDocument) }}" target="_blank">Open {{ $loop->iteration }}</a><br>
+                                @empty
+                                    -
+                                @endforelse
+                            </td>
+                        
                             @if ($leq->Status === 'Pending')
 
                                 <td class="management-buttons">
                                     <form action="{{ route('TLleave.approved', $leq->idLeaveRequest)}}" method="POST"
-                                        style="display:inline;" onsubmit="return confirm('ยืนยันการอนุมัติใบลานี้หรือไม่?')">
+                                        style="display:inline;" onsubmit="return confirm('Are you sure you want to approve this leave request??')">
 
                                         @csrf
                                         <button type="submit" class="btn-approved">Approved</button>
@@ -114,14 +124,14 @@
                                         style="border-radius:8px; border:none; padding:20px; width:320px;">
                                         <form action="{{ route('TLleave.reject', $leq) }}" method="POST">
                                             @csrf
-                                            <p style="margin-top:0;"><strong>เหตุผลในการปฏิเสธ</strong></p>
+                                            <p style="margin-top:0;"><strong>Reason for rejection</strong></p>
                                             <textarea name="reject_reason" rows="4" required
                                                 style="width:100%; box-sizing:border-box;"
-                                                placeholder="ระบุเหตุผล..."></textarea>
+                                                placeholder="Enter reason......"></textarea>
 
                                             <div style="margin-top:12px; text-align:right;">
-                                                <button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button>
-                                                <button type="submit" class="btn-reject">ยืนยันปฏิเสธ</button>
+                                                <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+                                                <button type="submit" class="btn-reject">Confirm Reject</button>
                                             </div>
                                         </form>
                                     </dialog>

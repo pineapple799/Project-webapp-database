@@ -12,10 +12,12 @@ use App\Models\Team;
 use App\Models\LeaveRequest;
 use App\Models\TypeLeave;
 use App\Models\TaskSubmittion;
+use App\Models\LeaveDocument;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class TLcontroller
 {
@@ -136,7 +138,7 @@ class TLcontroller
     {
         $user = Auth::user();
         $member = Employee::where('manager_id', $user->idEmployee)->get();
-        $leaveRequests = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
+        $leaveRequests = LeaveRequest::with('documents')->whereIn('idEmployee', $member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
         $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
         $taskSubmissions = TaskSubmittion::whereIn('idEmployee', $member->pluck('idEmployee'))->get();
         $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
@@ -340,6 +342,22 @@ class TLcontroller
         }
     }
 
+    public function leaveFile(LeaveDocument $leaveDocument)
+    {
+        $user = Auth::user();
+        $leaveRequest = LeaveRequest::where('idLeaveRequest', $leaveDocument->LeaveRequest_idLeaveRequest)->firstOrFail();
+        $employeeIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee')->toArray();
+
+        if (!in_array($leaveRequest->idEmployee, $employeeIds)) {
+            abort(403);
+        }
+
+        if (!$leaveDocument->file_path || !Storage::disk('local')->exists($leaveDocument->file_path)) {
+            abort(404, 'File not found');
+        }
+
+        return response()->file(Storage::disk('local')->path($leaveDocument->file_path));
+    }
 
     public function approved(LeaveRequest $leaveRequest)
     {
@@ -373,29 +391,19 @@ class TLcontroller
     {
         $user = Auth::user();
 
-        // ดึงรายชื่อพนักงานที่อยู่ภายใต้การดูแลของหัวหน้าทีม
-        $employeeIds = Employee::where('manager_id', $user->idEmployee)
-            ->pluck('idEmployee');
+        $employeeIds = Employee::where('manager_id', $user->idEmployee)->pluck('idEmployee');
 
-        // ค้นหารายการส่งงานด้วย idEmployee
-        $submission = TaskSubmittion::whereKey($id)
-            ->whereIn('idEmployee', $employeeIds)
-            ->firstOrFail();
+        $submission = TaskSubmittion::whereKey($id)->whereIn('idEmployee', $employeeIds)->firstOrFail();
 
-        // อนุมัติการส่งงานของพนักงาน
         $submission->update([
             'status' => 'Approved',
         ]);
 
-        // ตรวจสอบว่าพนักงานทุกคนส่งงานผ่านแล้วหรือยัง
         $this->updateStatusIfAllSubmissionsApproved(
             $submission->task_id
         );
 
-        return back()->with(
-            'success',
-            'Task submission approved successfully.'
-        );
+        return back()->with('success','Task submission approved successfully.');
     }
 
 
