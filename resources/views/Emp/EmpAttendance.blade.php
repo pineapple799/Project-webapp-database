@@ -150,7 +150,7 @@
 
             </div>
 
-            <a href="{{ route('LeaveSystem') }}" class="see-all">
+            <a href="{{ route('EmployeeEmployeeLeaveHistory') }}" class="see-all">
                 See All <i class="fa-solid fa-arrow-right"></i>
             </a>
 

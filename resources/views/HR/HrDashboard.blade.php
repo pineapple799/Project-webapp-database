@@ -163,7 +163,6 @@
                     </a>
                 @endif
 
-                {{-- One link per page number, simple loop, no dots --}}
                 @for ($page = 1; $page <= $employeesPage->lastPage(); $page++)
                     @if ($page == $employeesPage->currentPage())
                         <button class="page-btn active">{{ $page }}</button>
@@ -172,7 +171,6 @@
                     @endif
                 @endfor
 
-                {{-- Next button --}}
                 @if ($employeesPage->hasMorePages())
                     <a href="{{ $employeesPage->nextPageUrl() }}" class="page-btn">
                         <i class="fa-solid fa-angle-right"></i>
