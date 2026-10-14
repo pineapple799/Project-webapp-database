@@ -20,7 +20,6 @@ class LeaveDocument extends Model
         'idLeaveDocument',
         'file_name',
         'file_path',
-        'uploaded_at',
         'LeaveRequest_idLeaveRequest',
     ];
 

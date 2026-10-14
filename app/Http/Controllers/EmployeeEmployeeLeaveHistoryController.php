@@ -9,10 +9,10 @@ class EmployeeEmployeeLeaveHistoryController extends Controller
 {
     public function index(Request $request)
     {
-        // ดึงรหัสพนักงานจาก Session (ถ้าไม่มีจะได้ null)
+
         $idEmployee = session('idEmployee');
 
-        // ถ้าไม่มี Session ให้กลับไปหน้า Login
+
         if (!$idEmployee) {
             return redirect()->route('login');
         }
@@ -34,15 +34,15 @@ class EmployeeEmployeeLeaveHistoryController extends Controller
                 'LeaveRequest.Status'
             );
 
-        // กรองตามรหัสพนักงานเมื่อมี Session
+
         if ($idEmployee) {
             $query->where('LeaveRequest.idEmployee', $idEmployee);
         } else {
-            // ถ้าไม่มี Session ให้ไม่แสดงข้อมูล
+
             $query->whereRaw('1 = 0');
         }
 
-        // กรองตามสถานะ
+
         if ($request->filled('status')) {
             $query->where(
                 'LeaveRequest.Status',
@@ -50,7 +50,6 @@ class EmployeeEmployeeLeaveHistoryController extends Controller
             );
         }
 
-        // กรองวันที่เริ่มต้น
         if ($request->filled('start_date')) {
             $query->whereDate(
                 'LeaveRequest.start_date',
@@ -59,7 +58,7 @@ class EmployeeEmployeeLeaveHistoryController extends Controller
             );
         }
 
-        // กรองวันที่สิ้นสุด
+
         if ($request->filled('end_date')) {
             $query->whereDate(
                 'LeaveRequest.start_date',
@@ -68,7 +67,6 @@ class EmployeeEmployeeLeaveHistoryController extends Controller
             );
         }
 
-        // เรียงวันที่ล่าสุดก่อน และแบ่งหน้า
         $attendances = $query
             ->orderBy('LeaveRequest.start_date', 'desc')
             ->paginate(10)
