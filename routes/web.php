@@ -128,4 +128,8 @@ Route::middleware(['auth', 'role:R004'])->group(function () {
     Route::delete('/task/show/{idTask}/submit', [Empcontroller::class, 'deleteSubmission'])->name('EmpTaskDelete');
     });
 
+Route::get('/leave/{id}/documents/{documentId}', [MDLeaveController::class, 'myLeaveDocument'])
+    ->middleware('auth')
+    ->name('leave.document');
+
 require __DIR__.'/settings.php';

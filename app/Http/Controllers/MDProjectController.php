@@ -70,8 +70,8 @@ class MDProjectController
         }
         $projects = $query
             ->orderByDesc('idProject')
-            ->paginate(10);
-        $projects->getCollection()->each(function (Project $project): void {
+            ->get();
+        $projects->each(function (Project $project): void {
             $project->deadline_display = $project->Deadline
                 ? Carbon::parse($project->Deadline)->format('d/m/Y')
                 : '-';
@@ -118,10 +118,10 @@ class MDProjectController
             'Department_idDepartment',
             $departmentId
         )->orderBy('TeamName')->get();
-        $employees = Employee::where(
-            'Primary_Department_id',
-            $departmentId
-        )->orderBy('Employee_Fname')->get();
+        $employees = Employee::where('Primary_Department_id', $departmentId)
+            ->whereHas('role', fn ($query) => $query->where('Role_name', 'Team Leader'))
+            ->orderBy('Employee_Fname')
+            ->get();
 
         return view('MD.MDCreateProject',compact('teams','employees'));
     }
@@ -140,6 +140,7 @@ public function MDProjectStore(Request $request)
     ]);
     Employee::where('idEmployee', $data['ProjectleaderByEmployee_idEmployee'])
         ->where('Primary_Department_id', $departmentId)
+        ->whereHas('role', fn ($query) => $query->where('Role_name', 'Team Leader'))
         ->firstOrFail();
     Team::where('idTeam', $data['Team_idTeam'])
         ->where('Department_idDepartment', $departmentId)
@@ -181,10 +182,10 @@ public function MDProjectDetail($id)
     })
     ->firstOrFail();
     $deadlineDisplay = $project->Deadline? Carbon::parse($project->Deadline)->format('d/m/Y'): '-';
-    $employees = Employee::where(
-        'Primary_Department_id',
-        $departmentId
-    )->orderBy('Employee_Fname')->get();
+    $employees = Employee::where('Primary_Department_id', $departmentId)
+        ->whereHas('role', fn ($query) => $query->where('Role_name', 'Team Leader'))
+        ->orderBy('Employee_Fname')
+        ->get();
     $teams = Team::where(
         'Department_idDepartment',
         $departmentId
@@ -219,8 +220,9 @@ public function MDProjectUpdate(Request $request, $id)
             'ProjectleaderByEmployee_idEmployee' => 'required|exists:Employee,idEmployee',
             'Team_idTeam' => 'required|exists:Team,idTeam',
         ]);
-        Employee::where('idEmployee', $data['ProjectleaderByEmployee'])
+        Employee::where('idEmployee', $data['ProjectleaderByEmployee_idEmployee'])
             ->where('Primary_Department_id', $departmentId)
+            ->whereHas('role', fn ($query) => $query->where('Role_name', 'Team Leader'))
             ->firstOrFail();
         Team::where('idTeam', $data['Team_idTeam'])
             ->where('Department_idDepartment', $departmentId)
@@ -232,7 +234,7 @@ public function MDProjectUpdate(Request $request, $id)
                 'Status' => $data['Status'] ?? 'In Progress',
                 'Description' => $data['Description'] ?? null,
                 'Deadline' => $data['Deadline'] ?? null,
-                'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee'],
+                'ProjectleaderByEmployee_idEmployee' => $data['ProjectleaderByEmployee_idEmployee'],
             ]);
             $projectTeam = $project->projectTeams()
                 ->where('Responsibility_type', 'Main Team')

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,6 @@
 </head>
 <body>
     @include('Emp.nav')
-
     <main class="emp-main">
         @if (session('success'))
             <div class="flash-message flash-success">
@@ -27,7 +25,6 @@
             </div>
         @endif
 
-
         <!-- Page Header -->
         <div class="dashboard-header">
             <div>
@@ -38,6 +35,8 @@
                 </p>
             </div>
         </div>
+
+
 
         <!-- User Information -->
         <div class="user-box">
@@ -94,10 +93,11 @@
             </div>
         </div>
 
+
+
         <!-- Filter Tabs -->
         <div class="task-filter-bar">
             <div class="task-filter-tabs">
-
                 <a href="{{ request()->url() }}"
                     class="task-filter-tab {{ $currentStatus === '' ? 'active' : '' }}">
                     All ({{ $allTasks->count() }})
@@ -118,7 +118,6 @@
                 <a href="{{ request()->url() }}?status=Complete" class="task-filter-tab {{ in_array($currentStatus, ['complete', 'completed'], true) ? 'active' : '' }}">
                     Complete ({{ $completeCount }})
                 </a>
-
             </div>
         </div>
 
@@ -127,86 +126,107 @@
             <h3>
                 @switch($currentStatus)
                     @case('in progress')
+
                         In Progress Tasks
                         @break
 
                     @case('reject')
+
                     @case('rejected')
+
                         Rejected Tasks
+
                         @break
 
                     @case('submitted')
+
                         Submitted Tasks
+
                         @break
 
                     @case('complete')
+
                     @case('completed')
+
                         Complete Tasks
+
                         @break
 
                     @default
+
                         All Assigned Tasks
+
                 @endswitch
             </h3>
-
             <span class="task-list-count">
                 {{ $Tasks->count() }} tasks
             </span>
+
         </div>
+
+
 
         <!-- Task Cards -->
         <div class="task-cards-grid">
             @forelse ($Tasks as $TaskAssign)
                 @if ($TaskAssign->task)
-                    @php
-                        $taskStatus = trim((string) ($TaskAssign->task->Status ?? 'Not Submitted'));
-                        $normalizedStatus = strtolower($taskStatus);
-                    @endphp
-
-                    <a href="{{ route('EmpTaskShow', $TaskAssign->task->idTask) }}" class="task-card-full">
-
-                        <!-- Status from Task table -->
+            <a href="{{ route('EmpTaskShow', $TaskAssign->task->idTask) }}" class="task-card-full">
                         <span class="task-card-badge">
-                            @switch($normalizedStatus)
+                            @switch($TaskAssign->submissionStatus)
 
                                 @case('complete')
+
                                 @case('completed')
+
                                     <i class="fa-solid fa-circle-check"></i>
+
                                     Complete
+
                                     @break
 
                                 @case('submitted')
+
                                     <i class="fa-solid fa-hourglass-half"></i>
+
                                     Submitted
+
                                     @break
 
                                 @case('reject')
+
                                 @case('rejected')
+
                                     <i class="fa-solid fa-rotate-left"></i>
-                                    {{ $taskStatus }}
+
+                                    {{ ucfirst($TaskAssign->submissionStatus) }}
+
                                     @break
 
                                 @case('in progress')
+
                                     <i class="fa-solid fa-spinner"></i>
                                     In Progress
                                     @break
 
                                 @default
                                     <i class="fa-solid fa-circle-info"></i>
-                                    {{ $taskStatus }}
+                                    {{ ucfirst($TaskAssign->submissionStatus) }}
 
                             @endswitch
                         </span>
 
                         <h4>
-                            {{ $TaskAssign->task->NameTask
-                                ?? $TaskAssign->task->Task_name
-                                ?? 'Untitled Task' }}
+                            {{ $TaskAssign->task->NameTask ?? $TaskAssign->task->Task_name ?? 'Untitled Task' }}
                         </h4>
-                    </a>
+
+            </a>
+
                 @endif
+
             @empty
+
                 <p class="task-card-desc">No tasks found.</p>
+
             @endforelse
 
             @if ($Tasks->isNotEmpty() && $Tasks->filter(fn ($assignment) => $assignment->task)->isEmpty())

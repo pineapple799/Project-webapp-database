@@ -6,6 +6,7 @@
     <title>Team Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/resource-status.css') }}">
 </head>
 <body>
     @include('MD.nav')
@@ -31,7 +32,7 @@
             <form method="POST" action="{{ route('MDTeamDelete', $team->idTeam) }}" onsubmit="return confirm('Delete this team? Its member and project links will also be removed from active lists.')">
                 @csrf
                 @method('DELETE')
-                <button class="btn btn-danger" type="submit">Delete Team</button>
+                <button class="team-action team-action-delete" type="submit">Delete Team</button>
             </form>
         </div>
         <div class="cards">
@@ -79,9 +80,9 @@
                             <td>{{ $member->employee->phone ?? '-' }}</td>
                             <td>
                                 @if ($member->Is_primary)
-                                    <span class="Status blue">Team Leader</span>
+                                    <x-resource-status status="Team Leader" />
                                 @else
-                                    <span class="Status green">Member</span>
+                                    <x-resource-status status="Member" />
                                 @endif
                             </td>
                         </tr>
@@ -114,14 +115,8 @@
                     @forelse ($team->projectTeams as $projectTeam)
                         <tr>
                             <td>{{ $projectTeam->project->Project_name ?? '-' }}</td>
-                            <td>@php $projectStatus = $projectTeam->project->Status ?? ''; @endphp
-                                @if ($projectStatus == 'Completed')
-                                    <span class="Status green"> Completed </span>
-                                @elseif ($projectStatus == 'Review')
-                                    <span class="Status yellow"> Review</span>
-                                @else
-                                    <span class="Status blue">{{ $projectStatus ?: 'In Progress' }}</span>
-                                @endif
+                            <td>
+                                <x-resource-status :status="$projectTeam->project->Status ?? 'In Progress'" />
                             </td>
                             <td>-</td>
                             <td>{{ $projectTeam->deadline_display }}</td>

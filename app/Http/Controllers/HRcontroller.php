@@ -491,6 +491,11 @@ class HRcontroller
     public function clockIn(Request $request)
     {
         $employeeId = Auth::user()->idEmployee;
+        $clockInTime = Carbon::now()->format('H:i:s');
+
+        if ($clockInTime < '06:00:00' || $clockInTime > '09:00:00') {
+            return back()->with('error', 'Clock-in is available from 06:00 to 09:00.');
+        }
 
         $today = Carbon::today();
 
@@ -521,7 +526,7 @@ class HRcontroller
             'idAttendance' => $newAttendanceId,
             'idEmployee' => $employeeId,
             'Date' => $today,
-            'check_in' => Carbon::now()->format('H:i:s'),
+            'check_in' => $clockInTime,
         ]);
 
         return back()->with('success', 'Clock in successful.');

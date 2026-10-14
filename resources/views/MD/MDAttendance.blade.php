@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My attendance</title>
     <link rel="stylesheet" href="{{ asset('css/MDdashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/attendance-status.css') }}">
 </head>
 <body>
     @include('MD.nav')
@@ -30,13 +31,14 @@
                 <div class="form-actions attendance-actions">
                     <form method="POST" action="{{ route('MDAttendanceClockIn') }}">
                         @csrf
-                        <button class="btn" type="submit" @disabled($todayAttendance?->check_in)>Clock in</button>
+                        <button class="btn" type="submit" @disabled($todayAttendance?->check_in || now()->format('H:i:s') < '06:00:00' || now()->format('H:i:s') > '09:00:00')>Clock in</button>
                     </form>
                     <form method="POST" action="{{ route('MDAttendanceClockOut') }}">
                         @csrf
                         <button class="btn green" type="submit" @disabled(! $todayAttendance?->check_in || $todayAttendance?->check_out)>Clock out</button>
                     </form>
                 </div>
+                <div class="small">Clock-in available from 06:00 to 09:00.</div>
             </div>
             <div class="card">
                 <div class="label">Today's status</div>
@@ -64,13 +66,13 @@
                             <td>{{ $attendance->check_out_display }}</td>
                             <td>
                                     @if(!$attendance->check_in)
-                                        <span class="status absent">Absent</span>
+                                        <x-attendance-status status="Absent" />
                                     @elseif(
                                         \Carbon\Carbon::parse($attendance->check_in)->format('H:i') > '09:00'
                                     )
-                                        <span class="status late">Late</span>
+                                        <x-attendance-status status="Late" />
                                     @else
-                                        <span class="status ontime">On Time</span>
+                                        <x-attendance-status status="On Time" />
                                     @endif
                     @empty
                         <tr><td colspan="4" class="md-inline-2ace62c1">No attendance history yet.</td></tr>
