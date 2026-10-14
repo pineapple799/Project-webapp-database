@@ -49,7 +49,7 @@ class EMPcontroller
             $date = \Carbon\Carbon::parse($atten->Date)->toDateString();
 
             $onLeave = $LeaveRequests->contains(function ($leave) use ($date) {
-                return $leave->status === 'Approved'
+                return $leave->status === 'Leave Approved'
                     && $date >= $leave->start_date
                     && $date <= $leave->end_date;
             });
