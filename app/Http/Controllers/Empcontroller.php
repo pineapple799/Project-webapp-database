@@ -95,14 +95,12 @@ class EMPcontroller
             ->whereDate('Date', $today)
             ->first();
 
-        // Attendance ย้อนหลัง
         $recentAttendance = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->orderBy('Date', 'desc')
             ->limit(4)
             ->get();
 
-        // Attendance สัปดาห์นี้
         $weekAttendance = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->whereBetween('Date', [
@@ -126,13 +124,12 @@ class EMPcontroller
 
                 $totalMinutes += $minutes;
 
-                // ทำงานเกิน 8 ชั่วโมง = Overtime
+ 
                 if ($minutes > 480) {
                     $overtimeMinutes += $minutes - 480;
                 }
             }
 
-            // เข้างานหลัง 09:00 = Late
             if ($attendance->check_in) {
 
                 $checkIn = Carbon::parse($attendance->check_in);
@@ -162,7 +159,6 @@ class EMPcontroller
 
         $today = Carbon::today();
 
-        // เช็กว่าเข้างานวันนี้ไปแล้วหรือยัง
         $existing = DB::table('Attendance')
             ->where('idEmployee', $employeeId)
             ->whereDate('Date', $today)
@@ -172,7 +168,6 @@ class EMPcontroller
             return back()->with('error', 'You have already clocked in.');
         }
 
-        // หา ID ล่าสุด เช่น AD0072
         $lastAttendance = DB::table('Attendance')
             ->where('idAttendance', 'like', 'AD%')
             ->orderByDesc('idAttendance')
@@ -185,7 +180,7 @@ class EMPcontroller
             $newNumber = 1;
         }
 
-        // สร้าง ID เช่น AD0073
+
         $newAttendanceId = 'AD' . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
 
         DB::table('Attendance')->insert([
@@ -254,7 +249,6 @@ class EMPcontroller
                 'LeaveRequest.end_date',
                 'LeaveRequest.Status'
             )
-            // กรองเฉพาะของตัวเอง
             ->where('LeaveRequest.idEmployee', '=', $user->idEmployee);
 
         if ($request->filled('status')) {
@@ -370,7 +364,6 @@ class EMPcontroller
             LeaveDocument::create([
                 'file_name' => $file->getClientOriginalName(),
                 'file_path' => $path,
-                'uploaded_at' => now(),
                 'LeaveRequest_idLeaveRequest' => $leaveRequest->idLeaveRequest,
             ]);
         }
@@ -392,16 +385,14 @@ public function taskShow($id)
         })
         ->firstOrFail();
 
-
     $task = Task::with('project')
         ->where('idTask', $assignment->idTask)
         ->firstOrFail();
 
-        $submission = TaskSubmittion::where('task_id', $task->idTask)
+    $submission = TaskSubmittion::where('task_id', $task->idTask)
         ->where('idEmployee', $user->idEmployee)
         ->first();
 
-    
     $status = $task->Status;
 
     return view('Emp.emp_task_detail', compact(
@@ -431,7 +422,6 @@ public function submitTask(Request $request, $id)
 
     $user = Auth::user();
 
-    
     $assignment = TaskAssignment::with('task')
         ->where('idTask', $id)
         ->whereHas('member', function ($query) use ($user) {
@@ -477,7 +467,6 @@ public function submitTask(Request $request, $id)
         ->update([
             'Status' => 'Submitted',
         ]);
-
 
     $statusAfterUpdate = Task::where('idTask', $taskId)
         ->value('Status');

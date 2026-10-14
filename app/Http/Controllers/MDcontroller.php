@@ -15,7 +15,6 @@ class MDcontroller
     {
         return Auth::user()->Primary_Department_id;
     }
-
     public function dashboard(Request $request)
     {
         $departmentId = $this->departmentId();
@@ -26,7 +25,13 @@ class MDcontroller
             'Primary_Department_id',
             $departmentId
         )->where('idEmployee', '!=', $currentEmployeeId)->count();
-        $query = Attendance::with('employee')
+        $approvedLeaveForAttendanceDate = function ($leave) {
+            $leave->where('Status', 'Approved')
+                ->whereColumn('LeaveRequest.start_date', '<=', 'Attendance.Date')
+                ->whereColumn('LeaveRequest.end_date', '>=', 'Attendance.Date');
+        };
+
+        $query = Attendance::with(['employee.leaveRequests'])
             ->whereHas('employee', function ($q) use (
                 $departmentId,
                 $currentEmployeeId
@@ -61,12 +66,17 @@ class MDcontroller
 
         if ($Status === 'on_time') {
             $query->whereNotNull('check_in')
-                ->whereTime('check_in', '<=', '09:00:00');
+                ->whereTime('check_in', '<=', '09:00:00')
+                ->whereDoesntHave('employee.leaveRequests', $approvedLeaveForAttendanceDate);
         } elseif ($Status === 'late') {
             $query->whereNotNull('check_in')
-                ->whereTime('check_in', '>', '09:00:00');
+                ->whereTime('check_in', '>', '09:00:00')
+                ->whereDoesntHave('employee.leaveRequests', $approvedLeaveForAttendanceDate);
+        } elseif ($Status === 'leave') {
+            $query->whereHas('employee.leaveRequests', $approvedLeaveForAttendanceDate);
         } elseif ($Status === 'absent') {
-            $query->whereNull('check_in');
+            $query->whereNull('check_in')
+                ->whereDoesntHave('employee.leaveRequests', $approvedLeaveForAttendanceDate);
         }
         $attendances = $query
             ->orderByDesc('Date')
@@ -78,6 +88,26 @@ class MDcontroller
             $attendance->date_display = $attendance->Date
                 ? Carbon::parse($attendance->Date)->format('d/m/Y')
                 : '-';
+
+            $onLeave = $attendance->employee?->leaveRequests->contains(
+                function (LeaveRequest $leaveRequest) use ($attendance) {
+                    return $leaveRequest->Status === 'Approved'
+                        && Carbon::parse($leaveRequest->start_date)->startOfDay()->lte($attendance->Date)
+                        && Carbon::parse($leaveRequest->end_date)->startOfDay()->gte($attendance->Date);
+                }
+            );
+
+            $attendance->display_status = $onLeave
+                ? 'Leave'
+                : (!$attendance->check_in
+                    ? 'Absent'
+                    : ($attendance->check_in <= '09:00:00' ? 'On Time' : 'Late'));
+            $attendance->display_status_class = match ($attendance->display_status) {
+                'Leave' => 'blue',
+                'Absent' => 'red',
+                'On Time' => 'green',
+                default => 'yellow',
+            };
         });
 
         $onTimeToday = Attendance::whereDate('Date', today())

@@ -112,7 +112,6 @@ Route::middleware(['auth', 'role:R001'])->group(function () {
             Route::get('/md/employee/info/{id}', [MDEmployeeController::class, 'MDEmployeeInfo'])->name('MDEmployeeInfo');
 });
 
-// -------------------- Employee (R004) --------------------
 Route::middleware(['auth', 'role:R004'])->group(function () {
     Route::get('/emp/dashboard', [EMPcontroller::class, 'attendance'])->name('EmpDashboard');
     Route::get('/emp/attendance', [EMPcontroller::class, 'employeeAttendance'])->name('EmpAttendance');
