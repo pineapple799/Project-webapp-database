@@ -1274,7 +1274,7 @@ dialog textarea {
     background-color: #eaf7ee;
     border-radius: 8px;
     width: 400px;
-    height: auto;
+    
     margin: 8px 0px;
     padding: auto;
     border: 1px solid #b7dfc3;
@@ -1285,7 +1285,7 @@ dialog textarea {
     background-color: #f8d7da;
     border-radius: 8px;
     width: 400px;
-    height: auto;
+    
     margin: 8px 0px;
     padding: 15px;
     border: 1px solid #f5c2c7;

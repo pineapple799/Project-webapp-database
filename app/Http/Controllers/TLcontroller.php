@@ -24,28 +24,31 @@ class TLcontroller
     public function dashboard(Request $request)
     {
         $user = Auth::user();
-        $leaderTeam = Team::where('Employee_idLeader', $user->idEmployee)->first();
-        if (!$leaderTeam) {
+        $Teams = Team::where('Employee_idLeader', $user->idEmployee)->get();
+        if ($Teams->isEmpty()) {
             abort(403, 'Not Found');
         }
-        $teamId = $leaderTeam->idTeam;
-        $members = Member::where('Team_idTeam', $teamId)->with('employee.attendances')->get();
+        $Team = $request->Team;
+        if (!$Team || !$Teams->contains('idTeam', $Team)) {
+            $Team = $Teams->first()->idTeam;
+        }
+        $teamId = $Team;
+        $members = Member::where('Team_idTeam', $teamId)->whereNull('Left_at')->with([
+            'employee.attendances' => function ($query) {
+                $query->whereDate('Date', today());
+            }
+        ])->get();
+
         $member_all_count = $members->count();
-        $member_today_count = Member::where('Team_idTeam', $teamId)->whereHas('employee.attendances', function ($query) {
+        $member_today_count = Member::where('Team_idTeam', $teamId)->whereNull('Left_at')->whereHas('employee.attendances', function ($query) {
             $query->whereDate('Date', today())->whereTime('check_in', '<=', '09:00:00');
         })->count();
 
-        $member_late_count = Member::where('Team_idTeam', $teamId)->whereHas('employee.attendances', function ($query) {
+        $member_late_count = Member::where('Team_idTeam', $teamId)->whereNull('Left_at')->whereHas('employee.attendances', function ($query) {
             $query->whereDate('Date', today())->whereTime('check_in', '>', '09:00:00');
         })->count();
 
-        $members_today = [];
-        foreach ($members as $member) {
-            $attendance = Attendance::where('idEmployee', $member->Employee_idEmployee)->whereDate('Date', today())->first();
-            if ($attendance) {
-                $members_today[] = $member;
-            }
-        }
+        $members_today = $members->filter(fn($m) => $m->employee && $m->employee->attendances->isNotEmpty())->values();
 
         $status = $request->status;
         $Projects = Project::where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->with('tasks')->when($status && $status !== 'All', function ($query) use ($status) {
@@ -54,23 +57,19 @@ class TLcontroller
 
         $totalTasks = 0;
         $completedTasks = 0;
-
         foreach ($Projects as $project) {
+            $totalTasks += $project->tasks->count();
+            $completedTasks += $project->tasks->where('Status', 'Completed')->count();
             $totalWeight = $project->tasks->sum('Weight');
             $completedWeight = $project->tasks->where('Status', 'Completed')->sum('Weight');
             $progress = $totalWeight > 0 ? round(($completedWeight / $totalWeight) * 100, 2) : 0;
-
-            if ($progress == 100) {
-                $project->update([
-                    'Status' => 'Completed',
-                ]);
+            if ($progress == 100 && $project->Status !== 'Completed') {
+                $project->update(['Status' => 'Completed']);
             }
         }
-
-
-
         $pendingTasks = $totalTasks - $completedTasks;
-        return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects', 'user'));
+
+        return view('TeamLeader.TLDashboard', compact('members', 'members_today', 'member_all_count', 'member_today_count', 'member_late_count', 'pendingTasks', 'Projects', 'user', 'Teams', 'Team'));
     }
 
     public function myProject()
@@ -139,7 +138,7 @@ class TLcontroller
         $member = Employee::where('manager_id', $user->idEmployee)->get();
         $leaveRequests = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->orderBy('start_date', 'desc')->get();
         $leaveType = Typeleave::orderBy('type_Leave_idtype_Leave', 'ASC')->get();
-        $taskSubmissions = TaskSubmittion::whereIn('idEmployee',$member->pluck('idEmployee'))->get();
+        $taskSubmissions = TaskSubmittion::whereIn('idEmployee', $member->pluck('idEmployee'))->get();
         $LEQ_count = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->whereNotIn('Status', ['Approved', 'Rejected'])->count();
         $LEQ_approved = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Approved')->count();
         $LEQ_reject = LeaveRequest::whereIn('idEmployee', $member->pluck('idEmployee'))->where('Status', 'Rejected')->count();
@@ -258,7 +257,7 @@ class TLcontroller
                         'Deadline' => $taskData['deadline'],
                         'Description' => $taskData['description'],
                     ]);
-                    }
+                }
             });
 
             return redirect()->route('TLmyProject')->with('success', 'Tasks created successfully.');
@@ -278,16 +277,16 @@ class TLcontroller
             'team_id' => 'nullable|exists:Team,idTeam',
             'employees' => 'required|array|min:1',
             'employees.*' => 'required|distinct|exists:Employee,idEmployee',
-            
+
         ]);
 
         try {
             $user = Auth::user();
             DB::transaction(function () use ($validated, $user) {
                 $task = Task::where('idTask', $validated['task_id'])->firstOrFail();
-                $project = Project::where('idProject', $task->idProject)->where('ProjectleaderByEmployee_idEmployee',$user->idEmployee)->firstOrFail();
+                $project = Project::where('idProject', $task->idProject)->where('ProjectleaderByEmployee_idEmployee', $user->idEmployee)->firstOrFail();
 
-                $teamQuery = Team::where('Employee_idLeader',$user->idEmployee)->whereHas('projects', function ($query) use ($project) {
+                $teamQuery = Team::where('Employee_idLeader', $user->idEmployee)->whereHas('projects', function ($query) use ($project) {
                     $query->where('Project.idProject', $project->idProject);
                 });
 

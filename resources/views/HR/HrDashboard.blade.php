@@ -13,7 +13,10 @@
 <body>
     @include('HR.nav')
 
-    @if (session("success"))
+    
+
+    <main class="main-content">
+        @if (session("success"))
         <div class="flash-success">
             {{session("success")}}
         </div>
@@ -22,8 +25,7 @@
             {{session("error")}}
         </div>
     @endif
-
-    <main class="main-content">
+    
         <header class="header-section">
             <h1>HR Dashboard</h1>
             <p>Overview and detailed employee attendence history.</p>

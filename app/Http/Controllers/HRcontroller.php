@@ -77,8 +77,9 @@ class HRcontroller
         return view('HR.HrEdit', compact('emp', 'managers', 'roles'));
     }
 
-    public function management(Request $request)
-    {
+    public function management(Request $request){
+        
+        
         $query = LeaveRequest::with(['employee', 'typeLeave']);
         if ($request->filled('Status')) {
             $query->where('Status', $request->Status);
@@ -94,7 +95,7 @@ class HRcontroller
         $LEQ_approved = LeaveRequest::where('Status', 'Approved')->count();
         $LEQ_reject = LeaveRequest::where('Status', 'Rejected')->count();
 
-        return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject'));
+        return view('HR.HrManagement', compact('leaveRequests', 'leaveType', 'LEQ_count', 'LEQ_approved', 'LEQ_reject' ));
     }
     public function approved(LeaveRequest $leaveRequest)
     {
@@ -159,7 +160,7 @@ class HRcontroller
     $emp = Employee::where('idEmployee', $Employee)->firstOrFail();
     if ($emp->idEmployee === Auth::user()->idEmployee)
         return back()->with('error', 'You cannot delete your own account.');
-    
+
     $emp->forceDelete();
 
     return redirect()->route('HrDashboard')->with('success', 'Employee deleted successfully.');

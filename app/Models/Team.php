@@ -20,6 +20,7 @@ class Team extends Model
         'TeamName',
         'Department_idDepartment',
         'Employee_idLeader',
+        'CreatedByidEmployee',
     ];
 
     protected static function boot()

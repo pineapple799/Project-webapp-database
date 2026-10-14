@@ -101,6 +101,7 @@
                         <th>Type</th>
                         <th>Reason</th>
                         <th>Status</th>
+                        <th>File</th>
                         <th>Management</th>
                     </tr>
                 </thead>
@@ -125,7 +126,7 @@
                             <td class="text-muted">{{ $leq->reason }}</td>
 
                             <td>{{ $leq->Status }}</td>
-                            @if ($leq->Status === 'Pending' && $leq->idRole === 'R003' )
+                                @if ($leq->Status === 'Pending' && $leq->employee->idRole === 'R003')
                             <td class="management-buttons">
                                 {{-- Approve --}}
                                 <form action="{{ route('leave.approved', $leq->idLeaveRequest) }}" method="POST" 
