@@ -78,19 +78,6 @@
                 </thead>
                 <tbody>
                     @forelse($attendances as $attendance)
-                        @php
-                            if (!$attendance->check_in) {
-                                $Status = 'Absent';
-                                $StatusClass = 'red';
-
-                            } elseif ($attendance->check_in <= '09:00:00') {
-                                $Status = 'On Time';
-                                $StatusClass = 'green';
-                            } else {
-                                $Status = 'Late';
-                                $StatusClass = 'yellow';
-                            }
-                        @endphp
                         <tr>
                             <td>
                                 {{ $attendance->employee->Employee_Fname ?? '-' }}
@@ -106,7 +93,7 @@
                                 {{ $attendance->check_out ?? '-' }}
                             </td>
                             <td>
-                                <span class="Status {{ $StatusClass }}">{{ $Status }}</span>
+                                <span class="Status {{ $attendance->display_status_class }}">{{ $attendance->display_status }}</span>
                             </td>
                             <td>
                                 @if($attendance->employee)
