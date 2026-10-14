@@ -277,9 +277,11 @@ class EMPcontroller
         return view('Emp.EmployeeEmployeeLeaveHistory', compact('attendances'));
     }
     public function tasks(Request $request)
-    {
+        {
+        $user = Auth::user();
+
         $allTasks = TaskAssignment::with('task')
-            ->whereHas('member', fn($q) => $q->where('Employee_idEmployee', Auth::id()))
+            ->whereHas('member', fn($q) => $q->where('Employee_idEmployee', $user->idEmployee))
             ->get()
             ->filter(fn($a) => $a->task !== null)
             ->values();
@@ -289,11 +291,10 @@ class EMPcontroller
             ->unique()
             ->values();
 
-        $submissions = TaskSubmittion::where('user_id', Auth::id())
+        $submissions = TaskSubmittion::where('user_id', $user->id)
             ->whereIn('task_id', $taskIds)
             ->get()
             ->keyBy('task_id');
-
 
         $allTasks->each(function ($assignment) use ($submissions) {
             $submission = $submissions->get($assignment->task->getKey());
@@ -307,32 +308,49 @@ class EMPcontroller
             fn($a) => $a->submissionStatus === 'in progress'
         )->count();
 
-        $rejectCount = $allTasks->filter(
-            fn($a) => $a->submissionStatus === 'reject'
-        )->count();
-
         $submittedCount = $allTasks->filter(
             fn($a) => $a->submissionStatus === 'submitted'
         )->count();
 
-        $approvedCount = $allTasks->filter(
-            fn($a) => $a->submissionStatus === 'approved'
+        $completeCount = $allTasks->filter(
+            fn($a) => in_array($a->submissionStatus, ['complete', 'completed'], true)
         )->count();
 
-        $Tasks = $request->filled('status')
-            ? $allTasks->filter(
-                fn($a) => $a->submissionStatus === strtolower(trim($request->status))
-            )->values()
-            : $allTasks;
+        $rejectCount = $allTasks->filter(
+            fn($a) => in_array($a->submissionStatus, ['reject', 'rejected'], true)
+        )->count();
+
+
+        $currentStatus = strtolower(trim($request->query('status', '')));
+
+
+        $Tasks = $allTasks->filter(function ($assignment) use ($currentStatus) {
+            $status = $assignment->submissionStatus;
+
+            if ($currentStatus === '') {
+                return true;
+            }
+
+            return match ($currentStatus) {
+                'in progress' => $status === 'in progress',
+                'submitted' => $status === 'submitted',
+                'complete', 'completed' => in_array($status, ['complete', 'completed'], true),
+                'reject', 'rejected' => in_array($status, ['reject', 'rejected'], true),
+                default => true,
+            };
+        })->values();
 
         return view('Emp.EmpTasks', compact(
+            'user',
             'Tasks',
             'allTasks',
+            'currentStatus',
             'InProgressCount',
-            'rejectCount',
             'submittedCount',
-            'approvedCount'
+            'completeCount',
+            'rejectCount'
         ));
+
     }
 
     public function leave()

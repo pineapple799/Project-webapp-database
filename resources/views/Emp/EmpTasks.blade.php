@@ -27,50 +27,6 @@
             </div>
         @endif
 
-        @php
-            $user = Auth::user();
-            $currentStatus = strtolower(trim(request('status', '')));
-
-            $allTasks = $allTasks ?? collect();
-
-            $statusOf = function ($assignment) {
-                return strtolower(trim((string) ($assignment->task->Status ?? '')));
-            };
-
-
-            $InProgressCount = $allTasks->filter(function ($assignment) use ($statusOf) {
-                return $statusOf($assignment) === 'in progress';
-            })->count();
-
-
-            $submittedCount = $allTasks->filter(function ($assignment) use ($statusOf) {
-                return $statusOf($assignment) === 'submitted';
-            })->count();
-
-            $completeCount = $allTasks->filter(function ($assignment) use ($statusOf) {
-                return in_array($statusOf($assignment), ['complete', 'completed'], true);
-            })->count();
-
-            $rejectCount = $allTasks->filter(function ($assignment) use ($statusOf) {
-                return in_array($statusOf($assignment), ['reject', 'rejected'], true);
-            })->count();
-
-            $Tasks = $allTasks->filter(function ($assignment) use ($currentStatus, $statusOf) {
-                $status = $statusOf($assignment);
-
-                if ($currentStatus === '') {
-                    return true;
-                }
-
-                return match ($currentStatus) {
-                    'in progress' => $status === 'in progress',
-                    'submitted' => $status === 'submitted',
-                    'complete', 'completed' => in_array($status, ['complete', 'completed'], true),
-                    'reject', 'rejected' => in_array($status, ['reject', 'rejected'], true),
-                    default => true,
-                };
-            })->values();
-        @endphp
 
         <!-- Page Header -->
         <div class="dashboard-header">
