@@ -32,11 +32,8 @@ class MDAttendanceController
                 : '—';
         });
 
-        return view('MD.MDAttendance', compact(
-            'todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'
-        ));
+        return view('MD.MDAttendance', compact('todayAttendance', 'attendances', 'todayDate', 'clockInDisplay', 'clockOutDisplay'));
     }
-
     public function MDAttendanceClockIn()
     {
         $employeeId = Auth::user()->idEmployee;

@@ -57,7 +57,7 @@
             </div>
         </div>
         <div class="table-box">
-            <div style="padding: 17px;">
+            <div class="detail-card-content">
                 <div class="section-title">Team Members</div>
             </div>
             <table>
@@ -97,7 +97,7 @@
         </div>
         <br>
         <div class="table-box">
-            <div style="padding: 17px;">
+            <div class="detail-card-content">
                 <div class="section-title">Team Projects</div>
             </div>
             <table>

@@ -49,12 +49,12 @@
                     <td>{{ $project->deadline_display }}</td>
                     <td><span class="status {{ $project->Status === 'Completed' ? 'green' : ($project->Status === 'Review' ? 'yellow' : 'blue') }}">{{ $project->Status ?? 'In Progress' }}</span></td>
                     <td>
-                        <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="project-row-actions">
                             <a class="link" href="{{ route('MDProjectDetail', $project->idProject) }}">View Details</a>
                             <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="link" style="border:0;background:none;color:#c54a4a;cursor:pointer;padding:0;">Delete</button>
+                                <button type="submit" class="link project-delete-link">Delete</button>
                             </form>
                         </div>
                     </td>

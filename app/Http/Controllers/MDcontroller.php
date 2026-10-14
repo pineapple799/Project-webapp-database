@@ -26,7 +26,6 @@ class MDcontroller
             'Primary_Department_id',
             $departmentId
         )->where('idEmployee', '!=', $currentEmployeeId)->count();
-
         $query = Attendance::with('employee')
             ->whereHas('employee', function ($q) use (
                 $departmentId,
@@ -113,14 +112,6 @@ class MDcontroller
             }
         )->count();
 
-        return view('MD.MdDashboard', compact(
-            'totalEmployee',
-            'onTimeToday',
-            'totalLate',
-            'leave',
-            'attendances',
-            'search',
-            'Status'
-        ));
+        return view('MD.MdDashboard', compact('totalEmployee','onTimeToday','totalLate','leave','attendances','search','Status'));
     }
 }

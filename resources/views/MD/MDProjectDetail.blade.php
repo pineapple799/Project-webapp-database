@@ -141,7 +141,7 @@
         </details>
         <br>
         <div class="table-box">
-            <div style="padding: 17px;">
+            <div class="detail-card-content">
                 <div class="section-title">Project Teams</div>
             </div>
             <table>
@@ -171,7 +171,7 @@
         </div>
         <br>
         <div class="table-box">
-            <div style="padding: 17px;">
+            <div class="detail-card-content">
                 <div class="section-title">Project Tasks</div>
             </div>
             <table>
@@ -203,7 +203,7 @@
             <form method="POST" action="{{ route('MDProjectDelete', $project->idProject) }}" onsubmit="return confirm('Delete this project and its related team and task records?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn" style="background:#c54a4a;border-color:#c54a4a;">Delete Project</button>
+                <button type="submit" class="btn project-delete-button">Delete Project</button>
             </form>
             <a href="{{ route('MDProject') }}" class="btn gray">Back to Projects</a>
         </div>

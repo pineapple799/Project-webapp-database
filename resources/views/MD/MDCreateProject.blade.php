@@ -29,7 +29,7 @@
             </div>
         @endif
     @if($errors->any())
-        <div class="alert" style="background:#ffeded;color:#c54a4a;">
+        <div class="alert leave-error">
             Please check the form and try again.
         </div>
     @endif
