@@ -21,10 +21,7 @@ class MDcontroller
         $currentEmployeeId = Auth::user()->idEmployee;
         $search = trim($request->input('search', ''));
         $Status = $request->input('Status', 'all');
-        $totalEmployee = Employee::where(
-            'Primary_Department_id',
-            $departmentId
-        )->where('idEmployee', '!=', $currentEmployeeId)->count();
+        $totalEmployee = Employee::where('Primary_Department_id',$departmentId)->where('idEmployee', '!=', $currentEmployeeId)->count();
         $approvedLeaveForAttendanceDate = function ($leave) {
             $leave->where('Status', 'Approved')
                 ->whereColumn('LeaveRequest.start_date', '<=', 'Attendance.Date')
