@@ -7,116 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/TL.css') }}">
     <title>Assign Tasks</title>
 
-    <script>
-        let taskIndex = 1;
-
-        function addTask() {
-            const taskList = document.getElementById('taskList');
-            const taskNumber = taskList.children.length + 1;
-            const taskCard = document.createElement('div');
-
-            taskCard.className = 'task-card';
-            taskCard.setAttribute('data-task-index', taskIndex);
-
-            taskCard.innerHTML = `
-                <div class="task-card-header">
-                    <div class="task-number">
-                        <span>${taskNumber}</span>
-                        <strong>Task</strong>
-                    </div>
-                    <button type="button" class="remove-task-btn" onclick="removeTask(this)" title="Remove Task">Delete</button>
-                </div>
-
-                <div class="form-group">
-                    <label>Task Name</label>
-                    <div class="input-box">
-                        <input type="text" name="tasks[${taskIndex}][task_name]" placeholder="Enter task name" required>
-                    </div>
-                </div>
-                <div class="task-bottom-row">
-                    <div class="form-group task-weight">
-                        <label>Weight</label>
-                        <div class="input-box">
-                            <input type="number" name="tasks[${taskIndex}][weight]" placeholder="0-100" min="0" max="100" required>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="task-bottom-row">
-                    <div class="form-group task-weight">
-                        <label>Deadline</label>
-                        <div class="input-box">
-                            <input type="date" name="tasks[${taskIndex}][deadline]" min="{{ today()->toDateString() }}" required>
-                        </div>
-                    </div>
-                </div>
-                <div class="task-bottom-row">
-                        <div class="form-group task-description">
-                            <label>Description</label>
-                            <div class="input-box">
-                            <textarea name="tasks[${taskIndex}][description]" rows="3" placeholder="Enter task description" required></textarea>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            taskList.appendChild(taskCard);
-            taskIndex++;
-            updateTaskNumbers();
-        }
-
-        function removeTask(button) {
-            const taskList = document.getElementById('taskList');
-
-            if (taskList.children.length <= 1) {
-                return;
-            }
-
-            button.closest('.task-card').remove();
-            updateTaskNumbers();
-        }
-
-        function updateTaskNumbers() {
-            const taskCards = document.querySelectorAll('.task-card');
-
-            taskCards.forEach((card, index) => {
-                const number = card.querySelector('.task-number span');
-                number.textContent = index + 1;
-            });
-
-            updateTaskCount();
-        }
-
-        function updateTaskCount() {
-            const taskCount = document.getElementById('taskList').children.length;
-            const taskCountText = document.getElementById('taskCount');
-
-            taskCountText.textContent = taskCount === 1 ? '1 Task' : taskCount + ' Tasks';
-        }
-
-        function resetTasks() {
-            setTimeout(() => {
-                const taskList = document.getElementById('taskList');
-
-                while (taskList.children.length > 1) {
-                    taskList.lastElementChild.remove();
-                }
-
-                const firstTask = taskList.firstElementChild;
-
-                firstTask.querySelectorAll('input, textarea').forEach(input => {
-                    input.value = '';
-                });
-
-                taskIndex = 1;
-                updateTaskNumbers();
-            }, 0);
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            updateTaskCount();
-        });
-    </script>
+    
 </head>
 
 <body>
@@ -263,6 +154,116 @@
         </form>
 
     </main>
+    <script>
+        let taskIndex = 1;
+
+        function addTask() {
+            const taskList = document.getElementById('taskList');
+            const taskNumber = taskList.children.length + 1;
+            const taskCard = document.createElement('div');
+
+            taskCard.className = 'task-card';
+            taskCard.setAttribute('data-task-index', taskIndex);
+
+            taskCard.innerHTML = `
+                <div class="task-card-header">
+                    <div class="task-number">
+                        <span>${taskNumber}</span>
+                        <strong>Task</strong>
+                    </div>
+                    <button type="button" class="remove-task-btn" onclick="removeTask(this)" title="Remove Task">Delete</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Task Name</label>
+                    <div class="input-box">
+                        <input type="text" name="tasks[${taskIndex}][task_name]" placeholder="Enter task name" required>
+                    </div>
+                </div>
+                <div class="task-bottom-row">
+                    <div class="form-group task-weight">
+                        <label>Weight</label>
+                        <div class="input-box">
+                            <input type="number" name="tasks[${taskIndex}][weight]" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="task-bottom-row">
+                    <div class="form-group task-weight">
+                        <label>Deadline</label>
+                        <div class="input-box">
+                            <input type="date" name="tasks[${taskIndex}][deadline]" min="{{ today()->toDateString() }}" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="task-bottom-row">
+                        <div class="form-group task-description">
+                            <label>Description</label>
+                            <div class="input-box">
+                            <textarea name="tasks[${taskIndex}][description]" rows="3" placeholder="Enter task description" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            taskList.appendChild(taskCard);
+            taskIndex++;
+            updateTaskNumbers();
+        }
+
+        function removeTask(button) {
+            const taskList = document.getElementById('taskList');
+
+            if (taskList.children.length <= 1) {
+                return;
+            }
+
+            button.closest('.task-card').remove();
+            updateTaskNumbers();
+        }
+
+        function updateTaskNumbers() {
+            const taskCards = document.querySelectorAll('.task-card');
+
+            taskCards.forEach((card, index) => {
+                const number = card.querySelector('.task-number span');
+                number.textContent = index + 1;
+            });
+
+            updateTaskCount();
+        }
+
+        function updateTaskCount() {
+            const taskCount = document.getElementById('taskList').children.length;
+            const taskCountText = document.getElementById('taskCount');
+
+            taskCountText.textContent = taskCount === 1 ? '1 Task' : taskCount + ' Tasks';
+        }
+
+        function resetTasks() {
+            setTimeout(() => {
+                const taskList = document.getElementById('taskList');
+
+                while (taskList.children.length > 1) {
+                    taskList.lastElementChild.remove();
+                }
+
+                const firstTask = taskList.firstElementChild;
+
+                firstTask.querySelectorAll('input, textarea').forEach(input => {
+                    input.value = '';
+                });
+
+                taskIndex = 1;
+                updateTaskNumbers();
+            }, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateTaskCount();
+        });
+    </script>
 </body>
 
 </html>

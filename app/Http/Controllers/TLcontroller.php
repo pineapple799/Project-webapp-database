@@ -230,14 +230,6 @@ class TLcontroller
             'tasks.*.description' => 'required|string|max:500',
             'tasks.*.weight' => 'required|integer|min:0|max:100',
             'tasks.*.deadline' => 'required|date|after_or_equal:today',
-        ], [
-            'tasks.required' => 'Please add at least one task.',
-            'tasks.min' => 'Please add at least one task.',
-            'tasks.*.task_name.required' => 'Please enter a task name.',
-            'tasks.*.description.required' => 'Please enter a task description.',
-            'tasks.*.weight.required' => 'Please enter the task weight.',
-            'tasks.*.deadline.required' => 'Please select a deadline.',
-            'tasks.*.deadline.after_or_equal' => 'The deadline must be today or a future date.',
         ]);
 
         $existingWeight = Task::where('idProject', $validated['idProject'])->sum('Weight');

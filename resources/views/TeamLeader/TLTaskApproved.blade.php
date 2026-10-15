@@ -74,7 +74,7 @@
                             </td>
                             <td>
                                 <div class="submission-description">
-                                    {{ \Illuminate\Support\Str::limit($submission->submission ?? '-', 80) }}</div>
+                                    {{ Str::limit($submission->submission ?: '-', 80) }}
                             </td>
                             <td>
                                 <span
