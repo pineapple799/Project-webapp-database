@@ -130,22 +130,39 @@
                     </thead>
                     <tbody>
                         @foreach ($attendances as $row)
-                        <tr>
-                            <td class="emp-profile">
-                                <div class="avatar-initials">{{ strtoupper(substr($row->Employee_Fname, 0, 1).substr($row->Employee_Lname, 0, 1)) }}</div>
-                                <span class="emp-name">{{ $row->Employee_Fname }} {{ $row->Employee_Lname }}</span><br>
-                                <span class="emp-role">{{ $row->Role_name }}</span>
-                            </td>
-                            <td class="text-muted">{{ $row->idEmployee }}</td>
-                            <td class="text-muted">{{ $row->Type_Leave_Name }}</td>
-                            <td class="text-muted">{{ $row->start_date }}</td>
-                            <td>
-                                <span class="Status-badge Status-{{ strtolower($row->Status) }}">
-                                    {{ $row->Status }}
-                                </span>
-                            </td>
-                            
-                        </tr>
+                            <tr>
+                                <td>
+                                    <div class="emp-profile">
+                                        <div class="avatar-initials">
+                                            {{ strtoupper(substr($row->Employee_Fname, 0, 1).substr($row->Employee_Lname, 0, 1)) }}
+                                        </div>
+
+                                        <div class="emp-details">
+                                            <span class="emp-name">
+                                                {{ $row->Employee_Fname }} {{ $row->Employee_Lname }}
+                                            </span>
+
+                                            <span class="emp-role">
+                                                {{ $row->Role_name }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted">
+                                    {{ $row->idEmployee }}
+                                </td>
+                                <td class="text-muted">
+                                    {{ $row->Type_Leave_Name }}
+                                </td>
+                                <td class="text-muted">
+                                    {{ \Carbon\Carbon::parse($row->start_date)->format('d/m/Y') }}
+                                </td>
+                                <td>
+                                    <span class="Status-badge Status-{{ strtolower($row->Status) }}">
+                                        {{ $row->Status }}
+                                    </span>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>

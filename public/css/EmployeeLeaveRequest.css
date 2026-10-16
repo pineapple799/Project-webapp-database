@@ -289,56 +289,40 @@ body {
 }
 
 
-/* =========================================
-   TABLE HEADER
-========================================= */
 
-.attendance-table thead {
-    background: #e8e9ff;
-}
-
+/* TABLE HEADER */
 .attendance-table th {
     height: 48px;
-
     padding: 0 14px;
-
     text-align: left;
-
     font-size: 11px;
-
     font-weight: 600;
-
     color: #17295d;
-
-    border-bottom: 1px solid #d9d9e5;
+    background: #e8e9ff;
+    border: 1px solid #c5c9df;
 }
 
-
-/* =========================================
-   TABLE BODY
-========================================= */
-
+/* TABLE BODY */
 .attendance-table td {
     height: 62px;
-
     padding: 8px 14px;
-
     font-size: 11px;
-
     color: #3e4352;
-
-    border-bottom: 1px solid #eeeeF3;
-
+    border: 1px solid #c5c9df;
     vertical-align: middle;
 }
 
-.attendance-table tbody tr:last-child td {
-    border-bottom: none;
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #c5c9df;
 }
 
 .attendance-table tbody tr:hover {
     background: #fafaff;
 }
+
 
 
 /* =========================================
@@ -661,7 +645,7 @@ body {
         align-items: stretch;
     }
 
-    .filter-card > label {
+    .filter-card>label {
         margin-bottom: 5px;
     }
 
@@ -688,8 +672,10 @@ body {
 
 .user-box {
     position: absolute;
-    top: 40px;     /* เท่ากับ padding-top ของ .main */
-    right: 50px;   /* เท่ากับ padding-right ของ .main */
+    top: 40px;
+    /* เท่ากับ padding-top ของ .main */
+    right: 50px;
+    /* เท่ากับ padding-right ของ .main */
 
     display: flex;
     align-items: center;
@@ -717,3 +703,139 @@ body {
     color: #6b7080;
 }
 
+/* ===== Employee Leave History Table ===== */
+.table-card {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #d9deed;
+    border-radius: 9px;
+    box-shadow: 0 2px 5px rgba(30, 50, 100, 0.04);
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Table Header */
+.attendance-table thead th {
+    height: 44px;
+    padding: 12px 16px;
+    background: #eef0ff;
+    color: #173675;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    border: 1px solid #d5daeb;
+}
+
+/* Table Cells */
+.attendance-table tbody td {
+    height: 58px;
+    padding: 10px 16px;
+    color: #4b556b;
+    font-size: 12px;
+    vertical-align: middle;
+    border: 1px solid #e0e4ef;
+}
+
+/* Column Widths */
+.attendance-table th:nth-child(1),
+.attendance-table td:nth-child(1) {
+    width: 30%;
+}
+
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2) {
+    width: 16%;
+}
+
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3) {
+    width: 18%;
+}
+
+.attendance-table th:nth-child(4),
+.attendance-table td:nth-child(4) {
+    width: 20%;
+}
+
+.attendance-table th:nth-child(5),
+.attendance-table td:nth-child(5) {
+    width: 16%;
+}
+
+/* Employee Information */
+.attendance-table td.emp-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+}
+
+.emp-profile .emp-name {
+    color: #263653;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.emp-profile .emp-role {
+    margin-left: auto;
+    color: #7b8294;
+    font-size: 10px;
+    text-align: left;
+}
+
+/* Row Hover */
+.attendance-table tbody tr:hover {
+    background: #f8f9ff;
+}
+
+/* Status Labels */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-approved {
+    background: #dcf5e5;
+    color: #21804a;
+}
+
+.status-rejected {
+    background: #ffe1e1;
+    color: #c63737;
+}
+
+.status-pending {
+    background: #fff0c7;
+    color: #986400;
+}
+
+.emp-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.emp-details .emp-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.emp-details .emp-role {
+    margin: 0;
+    text-align: left;
+}

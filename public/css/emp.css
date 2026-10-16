@@ -717,6 +717,7 @@ a.task-filter-tab {
     text-decoration: none;
     display: inline-block;
 }
+
 /* หัวหน้า: ซ้ายเป็นหัวข้อ ขวาเป็นกล่องผู้ใช้ */
 .dashboard-header {
     display: flex;
@@ -729,8 +730,10 @@ a.task-filter-tab {
 
 .user-box {
     position: static;
-    top: 40px;     /* เท่ากับ padding-top ของ .main */
-    right: 50px;   /* เท่ากับ padding-right ของ .main */
+    top: 40px;
+    /* เท่ากับ padding-top ของ .main */
+    right: 50px;
+    /* เท่ากับ padding-right ของ .main */
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -1057,8 +1060,8 @@ a.task-filter-tab {
     line-height: 1.6;
     outline: none;
     transition: border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                background-color 0.2s ease;
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .task-detail-page textarea.form-control {
@@ -1094,7 +1097,7 @@ a.task-filter-tab {
     text-align: center;
     cursor: pointer;
     transition: border-color 0.2s ease,
-                background-color 0.2s ease;
+        background-color 0.2s ease;
 }
 
 .task-detail-page .task-upload-box:hover {
@@ -1102,7 +1105,7 @@ a.task-filter-tab {
     background: #f7f8ff;
 }
 
-.task-detail-page .task-upload-box > i {
+.task-detail-page .task-upload-box>i {
     color: #7186d4;
     font-size: 28px;
 }
@@ -1208,8 +1211,8 @@ a.task-filter-tab {
     font-weight: 700;
     cursor: pointer;
     transition: background 0.2s ease,
-                box-shadow 0.2s ease,
-                transform 0.2s ease;
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
 .task-detail-page .task-submit-button:hover {
@@ -1357,7 +1360,7 @@ a.task-filter-tab {
     padding-right: 0;
 }
 
-.dashboard-header > div:first-child {
+.dashboard-header>div:first-child {
     min-width: 0;
 }
 
@@ -1382,7 +1385,7 @@ a.task-filter-tab {
     margin-bottom: 24px;
 }
 
-.dashboard-grid > .dashboard-card {
+.dashboard-grid>.dashboard-card {
     width: 100%;
     min-width: 0;
     padding: 28px;
@@ -1399,7 +1402,7 @@ a.task-filter-tab {
 }
 
 /* Assigned Tasks */
-.dashboard-grid > .task-card {
+.dashboard-grid>.task-card {
     align-self: start;
 }
 
@@ -1475,7 +1478,7 @@ a.task-filter-tab {
         font-size: 32px;
     }
 
-    .dashboard-grid > .dashboard-card {
+    .dashboard-grid>.dashboard-card {
         padding: 18px;
     }
 }
@@ -1494,4 +1497,42 @@ a.task-filter-tab {
 
 .delete-submission-btn:hover {
     background: #fecaca;
+}
+
+/* เส้นแบ่งตาราง Employee Leave History */
+.table-card {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #c5c9df;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse !important;
+    border-spacing: 0;
+    table-layout: fixed;
+    border: 1px solid #c5c9df;
+}
+
+.attendance-table th,
+.attendance-table td {
+    border: 1px solid #c5c9df !important;
+}
+
+.attendance-table th {
+    background-color: #e8e9ff;
+    color: #17295d;
+    padding: 12px 14px;
+}
+
+.attendance-table td {
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+
+.attendance-table tbody tr:hover {
+    background-color: #fafaff;
 }

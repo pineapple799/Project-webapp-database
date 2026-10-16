@@ -35,3 +35,47 @@
     background: #eef1f5;
     color: #586579;
 }
+
+.attendance-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 22px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.attendance-status--on-time {
+    background: #e8f8f0;
+    color: #15945d;
+    border-color: #b7e8d0;
+}
+
+.attendance-status--late {
+    background: #fff7df;
+    color: #b98200;
+    border-color: #f1dfa2;
+}
+
+.attendance-status--leave {
+    background: #eaf3ff;
+    color: #2878dc;
+    border-color: #c5dcff;
+}
+
+.attendance-status--absent {
+    background: #ffeded;
+    color: #d05252;
+    border-color: #f5c5c5;
+}
+
+.attendance-status--unknown {
+    background: #eef1f5;
+    color: #586579;
+    border-color: #d5dbe4;
+}

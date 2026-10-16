@@ -81,7 +81,7 @@ a {
     color: #0f172a;
 }
 
-.main-content > hr {
+.main-content>hr {
     margin-bottom: 30px;
 
     border: none;
@@ -751,7 +751,7 @@ a {
    FORM GROUP
 ========================================================= */
 
-.form form > div {
+.form form>div {
     margin-bottom: 18px;
 }
 
@@ -812,7 +812,7 @@ a {
     margin-right: 5px;
 }
 
-.form form input[type="radio"] + label {
+.form form input[type="radio"]+label {
     display: inline;
 }
 
@@ -936,7 +936,7 @@ a {
     margin-bottom: 20px;
 }
 
-.edit-form .form-group > label {
+.edit-form .form-group>label {
     display: block;
 
     margin-bottom: 7px;
@@ -1076,8 +1076,10 @@ dialog textarea {
 
 .user-box {
     position: absolute;
-    top: 40px;     /* เท่ากับ padding-top ของ .main */
-    right: 50px;   /* เท่ากับ padding-right ของ .main */
+    top: 40px;
+    /* เท่ากับ padding-top ของ .main */
+    right: 50px;
+    /* เท่ากับ padding-right ของ .main */
 
     display: flex;
     align-items: center;
@@ -1151,6 +1153,7 @@ dialog textarea {
     background-color: #ffedd5;
     color: #ea580c;
 }
+
 /* Request section heading */
 .request-section h3,
 .request-header {
@@ -1270,11 +1273,12 @@ dialog textarea {
         flex: auto;
     }
 }
+
 .flash-success {
     background-color: #eaf7ee;
     border-radius: 8px;
     width: 400px;
-    
+
     margin: 8px 0px;
     padding: auto;
     border: 1px solid #b7dfc3;
@@ -1285,9 +1289,102 @@ dialog textarea {
     background-color: #f8d7da;
     border-radius: 8px;
     width: 400px;
-    
+
     margin: 8px 0px;
     padding: 15px;
     border: 1px solid #f5c2c7;
     color: #842029;
+}
+
+.table-card {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 750px;
+    margin: 0;
+    border-collapse: collapse;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    font-size: 14px;
+}
+
+.attendance-table thead th {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    padding: 16px 24px;
+}
+
+.attendance-table tbody td {
+    border: 1px solid #cbd5e1;
+    padding: 16px 24px;
+    color: #475569;
+    vertical-align: middle;
+}
+
+.attendance-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+
+/* Employee Table */
+.employee-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.employee-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse !important;
+    border-spacing: 0;
+    table-layout: auto;
+    text-align: left;
+    font-size: 14px;
+    border: 1px solid #d5dbea;
+}
+
+.employee-table thead {
+    background: #f1f5f9;
+}
+
+.employee-table th,
+.employee-table td {
+    padding: 16px 20px;
+    border: 1px solid #d5dbea !important;
+}
+
+.employee-table th {
+    color: #334155;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #eef1ff;
+}
+
+.employee-table td {
+    color: #475569;
+    vertical-align: middle;
+}
+
+.employee-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.employee-table .employee-name {
+    font-weight: 600;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
+.employee-table .empty-row {
+    padding: 32px;
+    text-align: center;
+    color: #94a3b8;
 }
